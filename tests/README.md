@@ -1,0 +1,46 @@
+# Automatski testovi — Obaveze (laptop)
+
+Testovi otvaraju aplikaciju u pravom pregledaču (Chromium, ekran 1536×870 kao laptop sa uvećanjem 125%), sa praznim podacima, i prolaze kroz stvarne tokove rada. Koriste se samo izmišljeni podaci.
+
+## Pravilo
+
+Nijedna verzija ne ide na GitHub dok svi testovi ne prođu. Kad se pronađe greška, dobija svoj test, da se ista greška ne bi vratila.
+
+## Pokretanje
+
+```
+pip install playwright
+python -m playwright install chromium
+python tests/run_tests.py            # svi testovi
+python tests/run_tests.py sastan     # samo testovi čije ime sadrži "sastan"
+```
+
+Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazni kod je 1. Test pada i kad aplikacija u toku rada prijavi JavaScript grešku.
+
+## Šta se provjerava
+
+| Test | Šta provjerava |
+|---|---|
+| new_install_opens_my_week | Nova instalacija se otvara na Mojoj nedjelji, prazno stanje, nema Pregleda |
+| all_screens_render | Svi ekrani, priprema, zapisnik i vođenje uživo se otvaraju bez greške |
+| old_data_without_new_fields_loads | Stari zapisi (bez novih polja, stari ključ) se učitavaju; stari zaključak se pretvara u listu |
+| backup_roundtrip | Backup → potvrda → vraćanje daje identične podatke |
+| offline_start_and_use | Aplikacija se pokreće bez interneta (service worker) |
+| quick_add_mine_and_complete | Brzi unos pravi moju obavezu sa rokom; kružić završava sa datumom; realizacija se ažurira |
+| delegate_with_channel_and_follow_up | Delegiranje sa načinom (telefon/mail) i datumom; završavanje kružićem |
+| ivan_variants_count_as_mine | „Ivan Lero“ se računa kao moja obaveza |
+| private_is_separate | Privatno se ne vidi u Mojoj nedjelji, vidi se u svom tabu |
+| pinned_item_stays_visible_next_week | Ručno uzeta nezavršena obaveza ne nestaje u novoj nedjelji |
+| close_week_snapshot_and_report | Zatvaranje nedjelje (Završeno / Sljedeća / Novi rok / Otkaži), zapis se ne mijenja naknadno, PDF izvještaj |
+| kpi_and_detail_open | Pokazatelji su prisutni (bez ukinutog), detalj se otvara sa stavkama |
+| live_meeting_flow | Tema → diskusija → zaključci i zadaci kao jedna lista (1.1, 1.2), dodjela odgovornog, uklanjanje |
+| minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
+| send_minutes_prepares_mail | Slanje zapisnika priprema mail i pamti adresu |
+| carried_topic_keeps_links | Prenesena tema zadržava vezu sa obavezom |
+| preparation_shows_open_items_per_person | Priprema prikazuje otvoreno po učesniku; „→ na agendu“ pravi povezanu temu |
+| sidebar_series_submenu_toggles | Podmeni Sastanci se otvara, sklapa i zatvara na drugom ekranu |
+| print_minutes_hides_edit_buttons | Pri štampi zapisnika ne vide se dugmad „Ispravi“ |
+
+## GitHub
+
+`.github/workflows/testovi.yml` pokreće testove na svaki push i prikazuje zeleni ili crveni znak uz commit. Objavljivanje na GitHub Pages ide kao i do sada, nezavisno od testova.

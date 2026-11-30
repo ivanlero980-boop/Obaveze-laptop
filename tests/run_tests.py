@@ -1,0 +1,335 @@
+#!/usr/bin/env python3
+"""
+Obaveze (laptop) — automatski testovi (end-to-end, u pravom pregledaču).
+
+Svaki test otvara index.html u čistom pregledaču (prazan localStorage, ekran
+1536×870 kao na Ivanovom laptopu sa uvećanjem 125%), pravi sintetičke podatke i
+provjerava ponašanje aplikacije. Lični podaci se ne koriste.
+
+Pokretanje:
+    pip install playwright && python -m playwright install chromium
+    python tests/run_tests.py             # svi testovi
+    python tests/run_tests.py nedjelj     # samo testovi čije ime sadrži "nedjelj"
+
+Opciono: CHROME_PATH=/putanja/do/chrome za sistemski Chrome umjesto Playwright Chromium-a.
+"""
+import asyncio, datetime, functools, http.server, json, os, pathlib, sys, threading, traceback
+from playwright.async_api import async_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+KEY = "obaveze_laptop_v1"
+
+def serve_repo():
+    """Serves the repository over http://127.0.0.1 (service worker, PDF canvas and offline mode need http)."""
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a, **k): pass
+    handler = functools.partial(Quiet, directory=str(ROOT))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/index.html"
+
+# The app shows an install page in a normal browser tab; tests run it as the installed app.
+STANDALONE = """(()=>{const mm=window.matchMedia.bind(window);
+ window.matchMedia=q=>q.includes('standalone')?{matches:true,media:q,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}:mm(q)})();"""
+
+T = datetime.date.today()
+def d(n): return (T + datetime.timedelta(days=n)).isoformat()
+MON = T - datetime.timedelta(days=T.weekday())
+def pw(n): return (MON - datetime.timedelta(days=7) + datetime.timedelta(days=n)).isoformat()   # previous week
+
+def A(i, z, who, rok, **k):
+    return {"ID": i, "Tip": "Akcija", "Zadatak": z, "Odgovoran": who, "Rok": rok, "Status": "Otvoreno",
+            "Oblast": "Poslovno", "Znacaj": "Operativno", "Prioritet": "Normalan", **k}
+
+def state(items=(), meetings=(), series=(), **extra):
+    s = {"items": list(items), "people": [], "meetings": list(meetings), "meetingSeries": list(series),
+         "lastId": 100, "lastMeetingId": 20, "lastSeriesId": 20, "lastZakljucakId": 50, "_lastBackup": T.isoformat()}
+    s.update(extra); return s
+
+TESTS = []
+def test(fn):
+    TESTS.append(fn); return fn
+
+class Ctx:
+    def __init__(self, page, errors, url): self.pg, self.errors, self.url = page, errors, url
+    async def ev(self, js, arg=None):
+        return await (self.pg.evaluate(js, arg) if arg is not None else self.pg.evaluate(js))
+    async def wait(self, ms=150): await self.pg.wait_for_timeout(ms)
+    async def load(self, s=None, key=KEY):
+        """Seeds localStorage (or leaves it empty) and (re)starts the app."""
+        await self.ev("([k,v])=>{localStorage.clear();if(v!==null)localStorage.setItem(k,v)}", [key, None if s is None else json.dumps(s)])
+        await self.pg.reload(); await self.wait(400)
+    async def nav(self, name): await self.pg.click(f'[data-nav="{name}"]'); await self.wait()
+    async def pdf_bytes(self, click_selector):
+        async with self.pg.expect_download() as dl: await self.pg.click(click_selector)
+        path = await (await dl.value).path(); return pathlib.Path(path).read_bytes()
+
+def check(cond, msg):
+    if not cond: raise AssertionError(msg)
+
+# ---------------------------------------------------------------- osnovno
+
+@test
+async def new_install_opens_my_week(t: Ctx):
+    await t.load(None)
+    check(await t.ev("route") == "nedjelja", "nova instalacija se ne otvara na Mojoj nedjelji")
+    check(await t.pg.locator('[data-nav="pregled"]').count() == 0, "Pregled je i dalje u meniju")
+    check(await t.ev("S.items.length") == 0, "nova instalacija nije prazna")
+    check("Nema obaveza" in await t.pg.inner_text("#view"), "prazno stanje Moje nedjelje nije prikazano")
+
+@test
+async def all_screens_render(t: Ctx):
+    m = {"ID": 1, "SerijaID": None, "Naslov": "Sastanak", "Datum": d(0), "Ucesnici": ["Ana"], "Status": "Aktivan"}
+    await t.load(state([A(1, "Obaveza", "Ivan", d(1))], [m]))
+    for n in ["nedjelja", "akcije", "projekti", "sastanci", "privatno", "beleske"]:
+        await t.nav(n)
+        check(len(await t.pg.inner_text("#view")) > 20, f"ekran {n} je prazan")
+    await t.ev("meetingDialog(1)"); await t.wait()
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    await t.ev("closeDlg();startLive(1)"); await t.wait(300)
+    check(await t.ev("route") == "uzivo", "vođenje uživo se ne otvara")
+
+@test
+async def old_data_without_new_fields_loads(t: Ctx):
+    """Records written by earlier versions (single Zakljucak text, typed series, strategic flag, mobile key)."""
+    old = state(
+        [{"ID": 1, "Tip": "Akcija", "Zadatak": "Stara akcija", "Odgovoran": "Marko", "Rok": d(-3), "Status": "Otvoreno", "Oblast": "Poslovno", "Znacaj": "Strateško", "KolegijumID": 1},
+         {"ID": 2, "Tip": "Beleška", "Zadatak": "Stara tema", "AgendaStavka": True, "KolegijumID": 1, "Status": "Aktivna", "Zakljucak": "Stari zaključak", "Oblast": "Poslovno"},
+         {"ID": 3, "Tip": "Beleška", "Zadatak": "Stara beleška", "Status": "Aktivna"}],
+        [{"ID": 1, "SerijaID": 1, "Datum": d(-7), "Ucesnici": ["Marko"], "Status": "Završen"}],
+        [{"ID": 1, "Naziv": "Kolegijum", "Tip": "Redovna", "Status": "Aktivan", "Ucesnici": []}])
+    await t.load(old, key="obaveze_app_v1")           # migration from the mobile key on first start
+    check(await t.ev("S.items.length") == 3, "podaci iz starog ključa nisu preuzeti")
+    check(await t.ev("(S.items.find(x=>x.ID===2).Zakljucci||[]).length") == 1, "stari tekst zaključka nije pretvoren u listu")
+    for n in ["nedjelja", "akcije", "sastanci", "beleske"]:
+        await t.nav(n)
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    check("Stari zaključak" in await t.pg.inner_text("#dlgBody"), "stari zaključak se ne vidi u zapisniku")
+
+@test
+async def backup_roundtrip(t: Ctx):
+    s = state([A(1, "Za backup", "Ivan", d(2)), A(2, "Delegirano", "Ana", d(3), DelegNacin="Mail", DelegDatum=d(-1))])
+    await t.load(s)
+    before = await t.ev("JSON.stringify(S.items)")
+    async with t.pg.expect_download() as dl: await t.ev("exportData()")
+    path = await (await dl.value).path()
+    await t.wait(500); await t.pg.click("#backupOk"); await t.wait()
+    check(await t.ev("S._lastBackup") == T.isoformat(), "potvrda backupa nije upisana")
+    await t.ev("S.items=[];save()")
+    # the app's file input is not attached to the page; attach it so the test browser delivers the change event
+    await t.ev("(()=>{const c=HTMLInputElement.prototype.click;HTMLInputElement.prototype.click=function(){if(!this.isConnected){this.hidden=true;document.body.appendChild(this)}return c.call(this)}})()")
+    async with t.pg.expect_file_chooser() as fc: await t.ev("importData()")
+    await (await fc.value).set_files(path); await t.wait(500)
+    check(await t.pg.locator("#importYes").count() == 1, "dijalog za vraćanje backupa se nije otvorio: " + (await t.ev("document.getElementById('dlgBody')?.innerText||''"))[:120])
+    await t.pg.click("#importYes"); await t.wait()
+    check(await t.ev("JSON.stringify(S.items)") == before, "vraćeni backup se razlikuje od izvezenog")
+
+@test
+async def offline_start_and_use(t: Ctx):
+    await t.load(state([A(1, "Offline obaveza", "Ivan", d(1))]))
+    await t.ev("navigator.serviceWorker.ready.then(()=>true)"); await t.wait(800)
+    await t.pg.reload(); await t.wait(500)                  # second load is controlled by the service worker
+    await t.pg.context.set_offline(True)
+    try:
+        await t.pg.reload(); await t.wait(600)
+        check("Offline obaveza" in await t.pg.inner_text("#view"), "aplikacija se ne pokreće bez interneta")
+    finally:
+        await t.pg.context.set_offline(False)
+
+# ---------------------------------------------------------------- moja nedjelja
+
+@test
+async def quick_add_mine_and_complete(t: Ctx):
+    await t.load(state())
+    await t.pg.fill("#wkInput", "Napisati tekst plana"); await t.pg.press("#wkInput", "Enter"); await t.wait()
+    x = await t.ev("S.items.find(x=>x.Zadatak==='Napisati tekst plana')")
+    check(x and x["Odgovoran"] == "Ivan" and x["Rok"], "brzi unos ne pravi moju obavezu sa rokom")
+    await t.pg.click(f'[data-wk-done="{x["ID"]}"]'); await t.wait()
+    await t.pg.fill("#cadDate", d(0)); await t.pg.click("#cadSave"); await t.wait()
+    y = await t.ev(f"S.items.find(x=>x.ID==={x['ID']})")
+    check(y["Status"] == "Završeno" and y["ZavrsenDatum"] == d(0), "završavanje sa datumom ne radi")
+    check("100%" in await t.pg.inner_text(".kpiStrip"), "realizacija nedjelje se nije ažurirala")
+
+@test
+async def delegate_with_channel_and_follow_up(t: Ctx):
+    await t.load(state())
+    await t.pg.click('[data-wk-kind="deleg"]'); await t.wait()
+    await t.pg.fill("#wkInput", "Ponuda za tender"); await t.pg.fill("#wkWho", "Marko")
+    await t.pg.click('.wkQuick .delegSeg label:has-text("Telefon")'); await t.pg.press("#wkWho", "Enter"); await t.wait()
+    x = await t.ev("S.items.find(x=>x.Zadatak==='Ponuda za tender')")
+    check(x["DelegNacin"] == "Telefon" and x["DelegDatum"] == d(0), "način i datum delegiranja nisu sačuvani")
+    check("telefonom" in await t.pg.inner_text("#view"), "u redu obaveze ne piše kako je delegirano")
+    await t.pg.click(f'[data-wk-done="{x["ID"]}"]'); await t.wait(); await t.pg.click("#cadSave"); await t.wait()
+    check("završeno" in (await t.pg.inner_text("#view")).lower(), "završena delegirana obaveza nije ostala vidljiva")
+
+@test
+async def ivan_variants_count_as_mine(t: Ctx):
+    await t.load(state([A(1, "Moja sa prezimenom", "Ivan Lero", d(1)), A(2, "Tuđa", "Ana", d(1))]))
+    mine = await t.ev("wkData(wkMonday(today())).mineOpen.map(x=>x.ID)")
+    check(mine == [1], f"'Ivan Lero' se ne računa kao moje: {mine}")
+
+@test
+async def private_is_separate(t: Ctx):
+    await t.load(state([A(1, "Poslovno", "Ivan", d(1)), A(2, "Servis auta", "Ivan", d(1), Oblast="Privatno")]))
+    check("Servis auta" not in await t.pg.inner_text("#view"), "privatna obaveza se vidi u Mojoj nedjelji")
+    await t.nav("privatno")
+    check("Servis auta" in await t.pg.inner_text("#view"), "privatna obaveza nije u tabu Privatno")
+
+@test
+async def pinned_item_stays_visible_next_week(t: Ctx):
+    await t.load(state([A(1, "Uzeta prošle nedjelje", "Ivan", d(40), UNedjelji=pw(0))]))
+    check("ostalo iz nedjelje" in await t.pg.inner_text("#view"), "ručno uzeta nezavršena obaveza nestala je u novoj nedjelji")
+
+@test
+async def close_week_snapshot_and_report(t: Ctx):
+    items = [A(1, "Završiti", "Ivan", pw(4)), A(2, "Sljedeća", "Ivan", pw(4)), A(3, "Novi rok", "Ivan", pw(4)),
+             A(4, "Otkazati", "Ivan", pw(4)), A(5, "Bez odluke", "Ivan", pw(4)), A(6, "Kod Marka", "Marko", pw(3))]
+    await t.load(state(items))
+    await t.pg.click("#wkPrev"); await t.wait(); await t.pg.click("#wkClose"); await t.wait()
+    for i, v in [(1, "done"), (2, "next"), (3, "rok"), (4, "cancel")]: await t.pg.click(f'[data-wc="{i}:{v}"]')
+    await t.pg.fill('[data-wc-date="3"]', d(20)); await t.pg.dispatch_event('[data-wc-date="3"]', "change")
+    await t.pg.click("#wcApply"); await t.wait(300)
+    it = {x["ID"]: x for x in await t.ev("S.items")}
+    check(it[1]["Status"] == "Završeno" and it[4].get("Otkazano"), "Završeno/Otkaži nisu primijenjeni")
+    check(it[2]["Rok"] == pw(4) and it[2]["UNedjelji"] == MON.isoformat(), "'Sljedeća nedjelja' je promijenila rok")
+    check(it[3]["Rok"] == d(20) and len(it[3]["RokIstorija"]) == 1, "'Novi rok' nije upisan u istoriju roka")
+    snap = await t.pg.inner_text(".wkSnapStats")
+    await t.ev("(()=>{const x=S.items.find(z=>z.ID===2);x.Status='Završeno';x.ZavrsenDatum=today();save();vNedjelja()})()")
+    check(await t.pg.inner_text(".wkSnapStats") == snap, "zapis zatvorene nedjelje se mijenja posle kasnijih izmjena")
+    pdf = await t.pdf_bytes("#wkRep")
+    check(pdf[:5] == b"%PDF-" and len(pdf) > 20000, "izvještaj nedjelje nije ispravan PDF")
+
+@test
+async def kpi_and_detail_open(t: Ctx):
+    await t.load(state([A(1, "Kasni", "Ivan", d(-2), PrenosBroj=2)]))
+    strip = await t.pg.inner_text(".kpiStrip")
+    for lbl in ["Realizacija", "Kasni", "Zaglavljeno", "Delegirano do roka"]: check(lbl in strip, f"nema pokazatelja {lbl}")
+    check("Zadaci sa sastanaka" not in strip, "ukinuti pokazatelj je i dalje prikazan")
+    await t.pg.click('[data-kpi="stuck"]'); await t.wait()
+    check("Kasni" in await t.pg.inner_text("#dlgBody"), "detalj pokazatelja ne prikazuje stavke")
+
+# ---------------------------------------------------------------- sastanci
+
+MEET = {"ID": 1, "SerijaID": None, "Naslov": "Plan 2027", "Datum": d(0), "Ucesnici": ["Sanja Lončar", "Ivan Lero"], "Status": "Aktivan"}
+TOPIC = {"ID": 10, "Tip": "Beleška", "Zadatak": "Plan poslovanja", "AgendaStavka": True, "KolegijumID": 1, "Status": "Aktivna", "Oblast": "Poslovno", "Zakljucci": []}
+
+@test
+async def live_meeting_flow(t: Ctx):
+    await t.load(state([dict(TOPIC)], [dict(MEET)]))
+    await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
+    check(await t.ev("document.activeElement.id") == "liveDisc", "pri otvaranju teme fokus nije na diskusiji")
+    await t.pg.fill("#liveDisc", "Prva teza\nDruga teza"); await t.wait(700)
+    await t.pg.fill("#liveNewConcl", "Plan se radi po novoj formi"); await t.pg.press("#liveNewConcl", "Enter"); await t.wait()
+    await t.pg.fill("#liveNewConcl", "Dostaviti premiju po kanalu"); await t.pg.fill("#laWho", "Sanja Lončar")
+    await t.pg.click('[data-live-due="tomorrow"]'); await t.pg.press("#laWho", "Enter"); await t.wait()
+    pts = await t.ev("topicPoints(S.items.find(x=>x.ID===10),1).map(p=>[p.no,p.owner])")
+    check(pts == [["1.1", ""], ["1.2", "Sanja Lončar"]], f"zaključci/zadaci nisu jedna lista: {pts}")
+    check(await t.ev("S.items.filter(x=>x.Tip==='Akcija'&&x.ZakljucakID).length") == 1, "zadatak nije vezan za zaključak")
+    await t.pg.click('[data-lc-assign]'); await t.wait(); await t.pg.fill("#laaWho", "Sanja Lončar"); await t.pg.click("#laaSave"); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.Tip==='Akcija').length") == 2, "dodjela odgovornog odluci ne pravi zadatak")
+    await t.pg.click('[data-lc-del]'); await t.wait()                     # confirm() is auto-accepted
+    check(await t.ev("S.items.filter(x=>x.Tip==='Akcija').length") == 1, "uklanjanje zaključka nije obrisalo njegov zadatak")
+    check(await t.ev("document.getElementById('liveMinutesPane')") is None, "desni sažetak se i dalje prikazuje")
+
+@test
+async def minutes_pdf_and_mail_text(t: Ctx):
+    topic = dict(TOPIC, IzDiskusije="Teza A\nTeza B", Zakljucci=[{"ID": 1, "Tekst": "Odluka"}, {"ID": 2, "Tekst": "Zadatak X"}])
+    act = A(20, "Zadatak X", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=2)
+    await t.load(state([topic, act], [dict(MEET, ZapisnikDraft={"present": "Ivan, Sanja Lončar, Ivan Lero"})]))
+    txt = await t.ev("meetingConclusionsText(meetingById(1))")
+    check("1.1 Odluka" in txt and "1.2 Zadatak X" in txt and txt.count("Zadatak X") == 1, f"tekst zapisnika nije po tačkama: {txt}")
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    check(await t.pg.input_value("#minPresent") == "Sanja Lončar, Ivan Lero", "dupli 'Ivan' u prisutnima")
+    pdf = await t.pdf_bytes("#minPdf")
+    check(pdf[:5] == b"%PDF-" and len(pdf) > 30000, "PDF zapisnika nije ispravan")
+
+@test
+async def send_minutes_prepares_mail(t: Ctx):
+    await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])], [dict(MEET)]))
+    await t.ev("meetingDialog(1)"); await t.wait(); await t.pg.click("#sendMinutes"); await t.wait()
+    await t.pg.fill('[data-sm-mail="0"]', "sanja@example.com")
+    async with t.pg.expect_download(): await t.pg.click("#smGo")
+    await t.wait(700)
+    url = await t.ev("window.__lastMailto||''")
+    check(url.startswith("mailto:sanja%40example.com") and "Zapisnik" in url, f"mail nije pripremljen: {url[:80]}")
+    check(await t.ev("S.contacts['Sanja Lončar']") == "sanja@example.com", "e-mail adresa nije zapamćena")
+
+@test
+async def carried_topic_keeps_links(t: Ctx):
+    m1 = dict(MEET, Status="Završen", Datum=d(-7))
+    topic = dict(TOPIC, PovezanaAkcijaID=20, PrenesiDalje=True)
+    await t.load(state([topic, A(20, "Veza", "Sanja Lončar", d(2))], [m1]))
+    await t.ev("editMeeting(null,true,{carryFromMeetingId:1})"); await t.wait()
+    await t.pg.fill("#kmTitle", "Nastavak"); await t.pg.fill("#kmParticipants", "Sanja Lončar"); await t.pg.click("#kmSave"); await t.wait(300)
+    n = await t.ev("S.items.filter(x=>x.AgendaStavka&&x.ID!==10).map(x=>x.PovezanaAkcijaID)")
+    check(n == [20], f"prenesena tema je izgubila vezu sa obavezom: {n}")
+
+@test
+async def preparation_shows_open_items_per_person(t: Ctx):
+    items = [A(1, "Premija po kanalu", "Sanja Lončar", d(-2), KolegijumID=5), A(2, "Analiza AO", "Sanja Lončar", d(3), DelegNacin="Mail", DelegDatum=d(-4)),
+             A(3, "Odgovoriti Sanji", "Ivan", d(1), Izvor="1-1", **{"Detalj izvora": "Sanja Lončar"})]
+    meets = [{"ID": 5, "SerijaID": None, "Naslov": "Ranije", "Datum": d(-3), "Ucesnici": [], "Status": "Završen"}, dict(MEET, ID=7, Datum=d(2))]
+    await t.load(state(items, meets))
+    await t.ev("meetingDialog(7)"); await t.wait()
+    body = await t.pg.inner_text("#dlgBody")
+    for s in ["Otvoreno sa učesnicima", "Premija po kanalu", "Analiza AO", "Odgovoriti Sanji"]: check(s in body, f"u pripremi nedostaje: {s}")
+    await t.pg.click('[data-prep-agenda="2"]'); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.AgendaStavka&&x.KolegijumID===7&&x.PovezanaAkcijaID===2).length") == 1, "'→ na agendu' ne pravi povezanu temu")
+
+@test
+async def sidebar_series_submenu_toggles(t: Ctx):
+    ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
+    await t.load(state([], [{"ID": 1, "SerijaID": 1, "Datum": d(1), "Ucesnici": [], "Status": "Aktivan"}], ser))
+    hid = lambda: t.ev("document.getElementById('navSubSastanci').hidden")
+    await t.nav("sastanci"); check(not await hid(), "podmeni Sastanci se ne otvara")
+    await t.nav("sastanci"); check(await hid(), "ponovni klik ne sklapa podmeni")
+    await t.nav("akcije"); check(await hid(), "podmeni ostaje otvoren na drugom ekranu")
+
+@test
+async def print_minutes_hides_edit_buttons(t: Ctx):
+    await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])], [dict(MEET)]))
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    await t.pg.emulate_media(media="print")
+    vis = await t.ev("[...document.querySelectorAll('#dlgBody .minutesEdit,#dlgBody button')].some(b=>b.offsetParent!==null)")
+    await t.pg.emulate_media(media="screen")
+    check(not vis, "dugmad 'Ispravi' se vide pri štampi")
+
+# ---------------------------------------------------------------- runner
+
+async def run_one(browser, fn, url):
+    ctx = await browser.new_context(viewport={"width": 1536, "height": 870}, accept_downloads=True)
+    await ctx.add_init_script(STANDALONE)
+    page = await ctx.new_page(); errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("dialog", lambda dlg: asyncio.ensure_future(dlg.accept()))
+    await page.goto(url); await page.wait_for_timeout(300)
+    t = Ctx(page, errors, url)
+    try:
+        await fn(t)
+        if errors: raise AssertionError("JS greške u aplikaciji: " + " | ".join(errors))
+        return None
+    except Exception as e:
+        return f"{type(e).__name__}: {e}" + ("" if isinstance(e, AssertionError) else "\n" + traceback.format_exc(limit=2))
+    finally:
+        await ctx.close()
+
+async def main():
+    flt = sys.argv[1] if len(sys.argv) > 1 else ""
+    sel = [f for f in TESTS if flt in f.__name__]
+    srv, url = serve_repo()
+    async with async_playwright() as p:
+        kw = {"args": ["--no-sandbox"]}
+        if os.environ.get("CHROME_PATH"): kw["executable_path"] = os.environ["CHROME_PATH"]
+        browser = await p.chromium.launch(**kw)
+        failed = 0
+        for fn in sel:
+            err = await run_one(browser, fn, url)
+            print(("  OK   " if not err else "  FAIL ") + fn.__name__ + ("" if not err else "\n         " + err))
+            failed += bool(err)
+        await browser.close()
+    srv.shutdown()
+    print(f"\n{len(sel)-failed}/{len(sel)} testova prošlo")
+    sys.exit(1 if failed else 0)
+
+if __name__ == "__main__":
+    asyncio.run(main())
