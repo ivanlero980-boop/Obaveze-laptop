@@ -1130,6 +1130,22 @@ button.actItem{cursor:pointer;text-decoration:underline;text-decoration-color:#c
 .prepAdd{background:none;border:0;padding:0;font:inherit;font-size:12.5px;color:var(--mute);cursor:pointer;white-space:nowrap}.prepAdd:hover{color:var(--green-deep)}
 .prepOn{font-size:12.5px;color:var(--green-deep);white-space:nowrap}
 .prepSub{font-size:12px;font-weight:600;color:var(--mute);padding:10px 16px 4px;border-top:1px solid #eef0ef;text-transform:uppercase;letter-spacing:.05em}
+/* dizajn paket 3: meni, fokus, hover */
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--green)!important;outline-offset:2px!important;border-radius:6px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none!important;border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(0,133,98,.18)!important}
+.btn:hover{border-color:#b9c3be}
+.btn.pri:hover{background:var(--green-deep)!important;border-color:var(--green-deep)!important}
+.linkBtn:hover,.sectionLink:hover,.seriesLink:hover{color:var(--green-deep)!important;text-decoration:underline}
+.card[data-item]:hover,.card[data-meeting]:hover,.wkRow:hover{background:#fafbfa}
+@media (min-width:1024px){
+  nav{background:#eef5f1!important;border-right:1px solid #d6e3dc!important}
+  nav button:hover,.navSub .mtgSer:hover,.navSub .mtgGroup>summary:hover{background:#e3ede8!important}
+  nav button.on,.navSub .mtgSer.on{background:var(--accent-fill)!important;box-shadow:inset 3px 0 0 var(--green)!important;color:var(--green-deep)!important;font-weight:600!important}
+  nav button.on{background:#d9eae2!important}
+  .navSub .mtgSer.on{background:#d9eae2!important}
+  nav button.on .navCount{color:var(--green-deep)!important}
+}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav">
@@ -1142,7 +1158,7 @@ button.actItem{cursor:pointer;text-decoration:underline;text-decoration-color:#c
 <button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button>
 </div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v107 · 30.11.2026.";
+const APP_VERSION="v108 · 30.11.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -4498,7 +4514,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261130-107").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261130-108").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
