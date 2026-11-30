@@ -1158,7 +1158,7 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none!imp
 <button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button>
 </div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v108 · 30.11.2026.";
+const APP_VERSION="v109 · 30.11.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2466,11 +2466,10 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  const firstPageHeader=()=>{
   newPage();
   const logoW=252,logoH=logo?Math.round(logoW*logo.naturalHeight/logo.naturalWidth):0;
-  if(logo)ctx.drawImage(logo,M,y,logoW,logoH);
-  ctx.textAlign="right";font(17,700);ctx.fillStyle=GREEN;ctx.fillText("ZAPISNIK",W-M,y+18);
-  const title=wrap(d.title||"Sastanak",520,31,700);drawLines(title,W-M,y+55,31,700,DARK,false,37);
-  font(17,400);ctx.fillStyle=MUTED;ctx.fillText(`${d.date||"—"}${meetingNo?` · ${meetingNo}. sastanak`:""}`,W-M,y+61+title.length*37);
-  ctx.textAlign="left";
+  if(logo)ctx.drawImage(logo,W-M-logoW,y,logoW,logoH);
+  ctx.textAlign="left";font(17,700);ctx.fillStyle=GREEN;ctx.fillText("ZAPISNIK",M,y+18);
+  const title=wrap(d.title||"Sastanak",560,31,700);drawLines(title,M,y+55,31,700,DARK,false,37);
+  font(17,400);ctx.fillStyle=MUTED;ctx.fillText(`${d.date||"—"}${meetingNo?` · ${meetingNo}. sastanak`:""}`,M,y+61+title.length*37);
   y+=Math.max(logoH,82+title.length*37)+16;
   ctx.strokeStyle=GREEN;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=21;
 
@@ -2541,12 +2540,11 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  if(unconsideredAgenda.length){
   section("Tačke koje nijesu razmatrane");
   const col1=105,col2=W-2*M-col1,headH=36;
-  ensure(headH+44);ctx.fillStyle=GREEN;ctx.fillRect(M,y,W-2*M,headH);
-  font(16,700);ctx.fillStyle="#fff";ctx.fillText("Tačka",M+12,y+24);ctx.fillText("Tema",M+col1+12,y+24);y+=headH;
+  ensure(headH+44);ctx.fillStyle="#e3efea";ctx.fillRect(M,y,W-2*M,headH);ctx.strokeStyle=GREEN;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.moveTo(M,y+headH);ctx.lineTo(W-M,y+headH);ctx.stroke();
+  font(16,700);ctx.fillStyle=DARK;ctx.fillText("Tačka",M+12,y+24);ctx.fillText("Tema",M+col1+12,y+24);y+=headH;
   unconsideredAgenda.forEach(a=>{
    const ls=wrap(a.title,col2-24,16,400),rh=Math.max(32,ls.length*20+10);ensure(rh);
-   ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.strokeRect(M,y,W-2*M,rh);
-   ctx.beginPath();ctx.moveTo(M+col1,y);ctx.lineTo(M+col1,y+rh);ctx.stroke();
+   ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,y+rh);ctx.lineTo(W-M,y+rh);ctx.stroke();
    font(16,700);ctx.fillStyle=DARK;ctx.fillText(String(a.no),M+22,y+22);
    drawLines(ls,M+col1+12,y+21,16,400,DARK,false,20);y+=rh;
   });
@@ -2571,8 +2569,8 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  if(pdfOutcomeRows.length){
   section("Pregled zadataka");
   const cols=[65,105,330,145,115,115],heads=["Tačka","Tip","Zadatak","Odgovoran","Rok","Status"],headH=38,totalW=cols.reduce((a,b)=>a+b,0);
-  ensure(headH+48);ctx.fillStyle=GREEN;ctx.fillRect(M,y,totalW,headH);let xx=M;heads.forEach((h,i)=>{font(14,700);ctx.fillStyle="#fff";ctx.fillText(h,xx+7,y+24);xx+=cols[i]});y+=headH;
-  pdfOutcomeRows.forEach(x=>{const vals=[x.ref,x.type,x.title,x.owner,x.due,x.status],lines=vals.map((v,i)=>wrap(v,cols[i]-14,13,i===0?700:400)),rh=Math.max(...lines.map(v=>v.length))*17+10;ensure(rh);ctx.strokeStyle=LINE;ctx.strokeRect(M,y,totalW,rh);let cx=M;for(let i=0;i<cols.length;i++){if(i>0){ctx.beginPath();ctx.moveTo(cx,y);ctx.lineTo(cx,y+rh);ctx.stroke()}drawLines(lines[i],cx+7,y+18,13,i===0?700:400,DARK,false,17);cx+=cols[i]}y+=rh;});
+  ensure(headH+48);ctx.fillStyle="#e3efea";ctx.fillRect(M,y,totalW,headH);ctx.strokeStyle=GREEN;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(M+totalW,y);ctx.moveTo(M,y+headH);ctx.lineTo(M+totalW,y+headH);ctx.stroke();let xx=M;heads.forEach((h,i)=>{font(14,700);ctx.fillStyle=DARK;ctx.fillText(h,xx+7,y+24);xx+=cols[i]});y+=headH;
+  pdfOutcomeRows.forEach(x=>{const vals=[x.ref,x.type,x.title,x.owner,x.due,x.status],lines=vals.map((v,i)=>wrap(v,cols[i]-14,13,i===0?700:400)),rh=Math.max(...lines.map(v=>v.length))*17+10;ensure(rh);ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,y+rh);ctx.lineTo(M+totalW,y+rh);ctx.stroke();let cx=M;for(let i=0;i<cols.length;i++){drawLines(lines[i],cx+7,y+18,13,i===0?700:400,DARK,false,17);cx+=cols[i]}y+=rh;});
  }
 
  if(extras.closing){section("Završna napomena");const ls=wrap(extras.closing,W-2*M,18,400);ensure(ls.length*22+6);drawLines(ls,M,y+18,18,400,DARK,false,22);y+=ls.length*22+6}
@@ -2581,7 +2579,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  pages.forEach((c,i)=>{
   const cctx=c.getContext("2d");cctx.strokeStyle=LINE;cctx.lineWidth=1;cctx.beginPath();cctx.moveTo(M,H-49);cctx.lineTo(W-M,H-49);cctx.stroke();
   cctx.font='14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif';cctx.fillStyle=MUTED;
-  cctx.textAlign="left";cctx.fillText("Obaveze",M,H-24);
+  cctx.textAlign="left";cctx.fillText("GRAWE neživotno osiguranje A.D. Podgorica",M,H-24);
   cctx.textAlign="center";cctx.fillText(`Strana ${i+1}/${total}`,W/2,H-24);
   cctx.textAlign="right";cctx.fillText(`Generisano: ${generatedAt}`,W-M,H-24);cctx.textAlign="left";
  });
@@ -3737,6 +3735,7 @@ function closedReportFileName(){
  return raw.replace(/[\\/:*?"<>|]+/g,"-")+".pdf";
 }
 async function buildClosedReportPdfBlob(entries){
+ const rLogo=await loadMinutesLogo();
  const W=1240,H=1754,M=88,FOOT=72,CONTENT_BOTTOM=H-FOOT-24;
  const GREEN="#008562",DARK="#1d2924",MUTED="#68736e",LINE="#c9d1ce",LIGHT="#f1f7f4";
  const pages=[];let c,ctx,y;
@@ -3751,9 +3750,9 @@ async function buildClosedReportPdfBlob(entries){
  const drawLines=(lines,x,yy,size=18,weight=400,color=DARK,lh=23)=>{font(size,weight);ctx.fillStyle=color;lines.forEach((l,i)=>ctx.fillText(l,x,yy+i*lh));return linesH(lines,lh)};
  const ensure=h=>{if(y+h>CONTENT_BOTTOM){newPage();header(false)}};
  const header=(first=true)=>{
-  font(17,700);ctx.fillStyle=GREEN;ctx.fillText("OBAVEZE",M,y+14);
-  ctx.textAlign="right";font(17,700);ctx.fillText("IZVJEŠTAJ ZAVRŠENIH STAVKI",W-M,y+14);ctx.textAlign="left";
-  y+=36;ctx.strokeStyle=GREEN;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=30;
+  font(17,700);ctx.fillStyle=GREEN;ctx.fillText("IZVJEŠTAJ ZAVRŠENIH STAVKI",M,y+20);
+  if(rLogo){const lh=40,lw=Math.round(lh*rLogo.naturalWidth/rLogo.naturalHeight);ctx.drawImage(rLogo,W-M-lw,y-6,lw,lh)}
+  y+=42;ctx.strokeStyle=GREEN;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=30;
   if(first){
    const title=closedReportPeriodLabel();const ls=wrap(title,W-2*M,30,700);drawLines(ls,M,y+26,30,700,DARK,36);y+=linesH(ls,36)+18;
    const counts={Akcija:0,Projekat:0,Beleška:0,Sastanak:0};entries.forEach(x=>{if(counts[x.kind]!==undefined)counts[x.kind]++});
@@ -3789,7 +3788,7 @@ async function buildClosedReportPdfBlob(entries){
  pages.forEach((pg,i)=>{
   const cc=pg.getContext("2d");cc.strokeStyle=LINE;cc.beginPath();cc.moveTo(M,H-52);cc.lineTo(W-M,H-52);cc.stroke();
   cc.font='14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif';cc.fillStyle=MUTED;
-  cc.textAlign="left";cc.fillText("Obaveze",M,H-26);cc.textAlign="center";cc.fillText(`Strana ${i+1}/${pages.length}`,W/2,H-26);cc.textAlign="right";cc.fillText(`Generisano: ${generatedAt}`,W-M,H-26);
+  cc.textAlign="left";cc.fillText("GRAWE neživotno osiguranje A.D. Podgorica",M,H-26);cc.textAlign="center";cc.fillText(`Strana ${i+1}/${pages.length}`,W/2,H-26);cc.textAlign="right";cc.fillText(`Generisano: ${generatedAt}`,W-M,H-26);
  });
  const imgs=pages.map(pg=>({width:pg.width,height:pg.height,bytes:dataUrlBytes(pg.toDataURL("image/jpeg",0.94))}));
  return pdfFromJpegs(imgs);
@@ -4444,13 +4443,14 @@ function weekCloseDialog(st){
  draw();
 }
 async function buildWeekReportPdfBlob(st,log){
+ const rLogo=await loadMinutesLogo();
  const W=1240,H=1754,M=88,CONTENT_BOTTOM=H-96;
  const GREEN="#008562",DARK="#1d2924",MUTED="#68736e",LINE="#c9d1ce",LIGHT="#f1f7f4";
  const L=wkLogNorm(log),G=wkSnapshotGroups(log);
  const pages=[];let c,ctx,y;
  const font=(s,w=400)=>{ctx.font=`${w} ${s}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif`};
  const wrap=(t,maxW,s,w)=>{font(s,w);const out=[];String(t||"").split(/\n/).forEach(p=>{let line="";p.split(/\s+/).filter(Boolean).forEach(word=>{const tt=line?line+" "+word:word;if(line&&ctx.measureText(tt).width>maxW){out.push(line);line=word}else line=tt});out.push(line)});return out.length?out:[""]};
- const head=()=>{font(17,700);ctx.fillStyle=GREEN;ctx.fillText("OBAVEZE",M,y+14);ctx.textAlign="right";ctx.fillText("IZVJEŠTAJ NEDJELJE",W-M,y+14);ctx.textAlign="left";y+=36;ctx.strokeStyle=GREEN;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=30};
+ const head=()=>{font(17,700);ctx.fillStyle=GREEN;ctx.fillText("IZVJEŠTAJ NEDJELJE",M,y+20);if(rLogo){const lh=40,lw=Math.round(lh*rLogo.naturalWidth/rLogo.naturalHeight);ctx.drawImage(rLogo,W-M-lw,y-6,lw,lh)}y+=42;ctx.strokeStyle=GREEN;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=30};
  const newPage=()=>{c=document.createElement("canvas");c.width=W*PDF_SCALE;c.height=H*PDF_SCALE;ctx=c.getContext("2d");ctx.scale(PDF_SCALE,PDF_SCALE);ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);pages.push(c);y=M;head()};
  const ensure=hh=>{if(y+hh>CONTENT_BOTTOM)newPage()};
  newPage();
@@ -4463,7 +4463,7 @@ async function buildWeekReportPdfBlob(st,log){
   g.rows.forEach((r,i)=>{const tl=wrap(r.t,W-2*M-360,18,600),hh=Math.max(48,16+tl.length*24);ensure(hh);if(i%2===1){ctx.fillStyle=LIGHT;ctx.fillRect(M,y,W-2*M,hh)}font(18,600);ctx.fillStyle=DARK;tl.forEach((l,k)=>ctx.fillText(l,M+12,y+30+k*24));font(15,400);ctx.fillStyle=MUTED;ctx.textAlign="right";ctx.fillText(r.info||"",W-M-12,y+30);ctx.textAlign="left";y+=hh;ctx.strokeStyle=LINE;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke()});
   y+=28});
  const gen=new Date().toLocaleString("sr-Latn-ME");
- pages.forEach((pg,i)=>{const cc=pg.getContext("2d");cc.strokeStyle=LINE;cc.beginPath();cc.moveTo(M,H-52);cc.lineTo(W-M,H-52);cc.stroke();cc.font='14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif';cc.fillStyle=MUTED;cc.textAlign="left";cc.fillText("Obaveze",M,H-26);cc.textAlign="center";cc.fillText(`Strana ${i+1}/${pages.length}`,W/2,H-26);cc.textAlign="right";cc.fillText(`Generisano: ${gen}`,W-M,H-26)});
+ pages.forEach((pg,i)=>{const cc=pg.getContext("2d");cc.strokeStyle=LINE;cc.beginPath();cc.moveTo(M,H-52);cc.lineTo(W-M,H-52);cc.stroke();cc.font='14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif';cc.fillStyle=MUTED;cc.textAlign="left";cc.fillText("GRAWE neživotno osiguranje A.D. Podgorica",M,H-26);cc.textAlign="center";cc.fillText(`Strana ${i+1}/${pages.length}`,W/2,H-26);cc.textAlign="right";cc.fillText(`Generisano: ${gen}`,W-M,H-26)});
  return pdfFromJpegs(pages.map(pg=>({width:pg.width,height:pg.height,bytes:dataUrlBytes(pg.toDataURL("image/jpeg",0.94))})));
 }
 async function exportWeekReportPDF(st){
@@ -4514,7 +4514,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261130-108").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261130-109").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
