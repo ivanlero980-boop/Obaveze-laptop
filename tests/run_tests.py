@@ -423,6 +423,33 @@ async def calendar_ics_import_export(t: Ctx):
     txt = pathlib.Path(await (await dl.value).path()).read_text(encoding="utf-8")
     check("BEGIN:VEVENT" in txt and "SUMMARY:Uži kolegijum" in txt and "DTSTART:" in txt and "sanja@example.com" in txt, "izvoz .ics nije ispravan")
 
+FAKE_PICKER = """(()=>{window.__opened=[];window.open=u=>{window.__opened.push(u);return null};
+ window.showOpenFilePicker=async()=>[{name:'Plan_2027.pdf',kind:'file',queryPermission:async()=>'granted',getFile:async()=>new File(['%PDF-1.4 test'],'Plan_2027.pdf',{type:'application/pdf'})},
+  {name:'Premija.xlsx',kind:'file',queryPermission:async()=>'granted',getFile:async()=>new File(['x'],'Premija.xlsx',{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}]})()"""
+
+@test
+async def meeting_materials_from_computer(t: Ctx):
+    """v121: files from the computer attached to a topic and to the meeting; open from meeting and live; listed in the minutes."""
+    await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])], [dict(MEET)]))
+    await t.ev(FAKE_PICKER)
+    await t.ev("meetingDialog(1)"); await t.wait()
+    await t.pg.click('[data-mat-add="t:10"]'); await t.wait(400)
+    names = await t.ev("S.items.find(x=>x.ID===10).Materijali.map(x=>x.Naziv)")
+    check(names == ["Plan_2027.pdf", "Premija.xlsx"], f"fajlovi nisu dodati temi: {names}")
+    await t.pg.click('[data-mat-add="m:1"]'); await t.wait(400)
+    check(len(await t.ev("meetingById(1).Materijali")) == 2, "fajlovi nisu dodati sastanku")
+    await t.pg.click('.mdTopic [data-mat-open]'); await t.wait(300)
+    check(len(await t.ev("window.__opened")) == 1, "PDF se nije otvorio")
+    async with t.pg.expect_download() as dl: await t.pg.click('.mdTopic .matChip:nth-child(2) [data-mat-open]')
+    check((await dl.value).suggested_filename == "Premija.xlsx", "Excel fajl se nije otvorio kao kopija")
+    await t.ev("closeDlg();startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,false)"); await t.wait()
+    check(await t.pg.locator(".lmTop [data-mat-open]").count() == 2, "materijali teme se ne vide u vođenju uživo")
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    body = await t.pg.inner_text("#dlgBody")
+    check("prilozi" in body.lower() and "1. Plan_2027.pdf" in body, "zapisnik nema listu priloga")
+    await t.ev("closeDlg();S.items.find(x=>x.ID===10).Materijali.push({ID:'izgubljen',Naziv:'Stari.docx'});meetingDialog(1)"); await t.wait()
+    await t.pg.click('[data-mat-open="izgubljen"]'); await t.wait(300)
+
 @test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
