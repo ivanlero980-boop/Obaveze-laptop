@@ -1253,11 +1253,19 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .mdFoot{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line-soft)}
 .mdFoot .linkBtn{font-size:var(--fs-sub);color:var(--mute)}
 .mdFoot .linkBtn.danger{color:#a24a3f;margin-left:auto}
+/* v116: lista sastanaka */
+.meetingCard.mtRow{display:flex;align-items:center;gap:14px;padding:12px 16px}
+.mtMain{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.mtMain b{font-size:var(--fs-body);font-weight:600}
+.mtMain small{flex:1 1 100%;font-size:var(--fs-sub);color:var(--mute)}
+.mtMain .chip{font-size:var(--fs-micro)}
+.mtLate{font-style:normal;color:#a24a3f}
+.mtGo{color:var(--mute);font-size:var(--fs-body)}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v115 · 01.12.2026.";
+const APP_VERSION="v116 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -1844,11 +1852,15 @@ function vSastanci(onlyResults=false){
   return [ser?.Naziv,m.Naslov,m.Napomena,fmtDate(m.Datum||""),m.Datum].filter(Boolean).join(" ").toLocaleLowerCase().includes(q);
  };
  const card=m=>{
-  const a=meetingActions(m.ID),allA=meetingItems(m.ID).filter(x=>x.Tip==="Akcija"),late=a.filter(x=>daysTo(x.Rok)<0).length;
-  const status=m.Status==="Završen"?"Završen":(m.Datum<today()?"Za završiti":"");
-  return `<div class="card tight meetingCard" data-meeting="${m.ID}">
-   <div class="row between"><div class="grow"><b>${meetingLabel(m)}</b>${!m.SerijaID&&m.Napomena?`<div class="sm mute">${esc(m.Napomena)}</div>`:""}</div><span>›</span></div>
-   <div class="meta" style="margin-top:7px">${!m.SerijaID?`<span class="chip adhocChip">Ad hoc</span>`:""}${status?`<span class="chip">${status}</span>`:""}<span class="chip">${allA.length} akcija</span>${a.length?`<span class="chip">${a.length} otvoreno</span>`:""}${late?`<span class="chip">${late} kasni</span>`:""}</div>
+  const ph=meetingPhase(m),tp=meetingItems(m.ID).filter(x=>x.Tip==="Beleška"&&x.AgendaStavka&&x.Status!=="Arhivirana");
+  const pts=tp.reduce((n,t)=>n+topicPoints(t,0).length,0),a=meetingActions(m.ID),late=a.filter(x=>x.Rok&&daysTo(x.Rok)<0).length;
+  const n=(k,f)=>`${k} ${plSr(k,f)}`;
+  const state=ph==="prep"?(tp.length?`${n(tp.length,["tema","teme","tema"])} na agendi`:"agenda prazna")
+   :ph==="held"?`<em class="mtLate">održan, nije zatvoren</em>${pts?` · ${n(pts,["zaključak","zaključka","zaključaka"])}`:""}`
+   :`zatvoren${pts?` · ${n(pts,["zaključak","zaključka","zaključaka"])}`:""}${a.length?` · ${a.length} otvoreno`:""}${late?` · <em class="mtLate">${late} kasni</em>`:""}`;
+  const title=selSer?`${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}.`:meetingLabel(m);
+  return `<div class="card tight meetingCard mtRow" data-meeting="${m.ID}">
+   <div class="mtMain"><b>${title}</b>${!selSer&&!m.SerijaID?`<span class="chip adhocChip">Ad hoc</span>`:""}<small>${state}${!m.SerijaID&&m.Napomena?` · ${esc(m.Napomena)}`:""}</small></div><span class="mtGo" aria-hidden="true">›</span>
   </div>`;
  };
  const filtered=all.filter(m=>inScope(m)&&matchesMeeting(m));
@@ -1896,7 +1908,7 @@ function vSastanci(onlyResults=false){
  const sItem=(key,label,sub,count,mark="")=>`<button class="mtgSer${String(selSeries)===String(key)?" on":""}" data-mtg-series="${key}" title="${sub&&mark!=="all"&&mark!=="adhoc"?`Sljedeći termin: ${sub}`:""}"><span class="mtgSerText"><span class="mtgSerName">${label}</span></span>${sub?`<span class="mtgWhen${mark==="soon"?" soon":""}">${sub}</span>`:""}${count?`<span class="mtgCnt" title="Otvorene akcije">${count}</span>`:""}</button>`;
  const act=recurringSeries().filter(z=>z.Status!=="Završen").sort((a,b)=>(a.Naziv||"").localeCompare(b.Naziv||""));
  const fin=recurringSeries().filter(z=>z.Status==="Završen").sort((a,b)=>(a.Naziv||"").localeCompare(b.Naziv||""));
- const serItem=(z,short)=>{const nx=nextOf(z.ID),open=seriesOpenActions(z.ID).length,soon=nx&&daysTo(nx.Datum)<=7;return sItem(z.ID,esc(short?seriesShortName(z):z.Naziv),nx?esc(navRelDay(nx.Datum)):"",open,soon?"soon":nx?"later":"")};
+ const serItem=(z,short)=>{const nx=nextOf(z.ID),open=seriesOpenActions(z.ID).length,soon=nx&&daysTo(nx.Datum)<=7;return sItem(z.ID,esc(short?seriesShortName(z):z.Naziv),nx?esc(navRelDay(nx.Datum)):"",0,soon?"soon":nx?"later":"")};
  let closedGroups=[];try{closedGroups=JSON.parse(localStorage.getItem("obaveze_laptop_closed_groups")||"[]")}catch(e){}
  const nextDate=z=>nextOf(z.ID)?.Datum||"";
  const byDate=(a,b)=>{const da=a.d,db=b.d;if(da&&db&&da!==db)return da.localeCompare(db);if(da&&!db)return -1;if(!da&&db)return 1;return a.name.localeCompare(b.name)};
@@ -1919,17 +1931,16 @@ function vSastanci(onlyResults=false){
  }
  const adhocUpcoming=all.filter(m=>!m.SerijaID&&m.Status!=="Završen"&&m.Datum>=today()).length;
  const upAll=all.filter(m=>m.Status!=="Završen"&&m.Datum>=today()).length;
- const asideHTML=`${sItem("all","Svi sastanci",upAll?`${upAll} zakazano`:"",0,"all")}
+ const asideHTML=`${sItem("all","Svi sastanci",upAll?`${upAll} zakazano`:"",0,"all")}${sItem("adhoc","Ad hoc",adhocUpcoming?`${adhocUpcoming} zakazano`:"",0,"adhoc")}
    <div class="mtgSerHead mtgSec">Redovni<button class="mtgSerAdd" id="newSeriesSide" title="Nova serija" aria-label="Nova serija">+</button></div>
    ${groupedHTML||`<div class="sm mute" style="padding:8px 10px">Još nema serija.</div>`}
-   <div class="mtgSerHead mtgSec">Ad hoc</div>
-   ${sItem("adhoc","Ad hoc sastanci",adhocUpcoming?`${adhocUpcoming} zakazano`:"",0,"adhoc")}
+
    ${fin.length?`<details class="mtgSerDone"><summary>Završene serije (${fin.length})</summary>${fin.map(z=>serItem(z,false)).join("")}</details>`:""}`;
  const serHeadHTML=selSer?`<div class="mtgSerTitle"><div><h2>${esc(seriesFullName(selSer))}</h2><div class="sm mute">${esc(participantText(selSer.Ucesnici)||"Učesnici nijesu određeni")} · ${seriesMeetings(selSer.ID).length} termina · ${seriesOpenActions(selSer.ID).length} otvorenih akcija</div></div><button class="btn" id="mtgSerDetail">Detalji serije ›</button></div>`:selSeries==="adhoc"?`<div class="mtgSerTitle"><div><h2>Ad hoc sastanci</h2><div class="sm mute">Sastanci bez serije</div></div></div>`:"";
  const navSub=$("#navSubSastanci");
  if(desk&&navSub){navSub.innerHTML=asideHTML;navSub.hidden=navSubClosed()}
  {const nb=document.querySelector('[data-nav="sastanci"]');if(nb)nb.classList.toggle("subOpen",desk&&!navSubClosed())}
- $("#view").innerHTML=head("Sastanci",`${all.length} sačuvanih`)+(desk?`<div class="mtgMain">${serHeadHTML}${mainHTML}</div>`:mainHTML);
+ $("#view").innerHTML=head("Sastanci",(()=>{const up=all.filter(m=>m.Status!=="Završen"&&m.Datum>=today()).length,tc=all.filter(m=>meetingPhase(m)==="held").length;return `${up} zakazano${tc?` · ${tc} čeka zatvaranje`:""}`})())+(desk?`<div class="mtgMain">${serHeadHTML}${mainHTML}</div>`:mainHTML);
  document.querySelectorAll("[data-mtg-series]").forEach(b=>b.onclick=()=>{meetingsView.series=b.dataset.mtgSeries;meetingsView.search="";vSastanci()});
  document.querySelectorAll("#navSubSastanci [data-mtg-group]").forEach(d=>d.addEventListener("toggle",()=>{const g=d.dataset.mtgGroup;let c=[];try{c=JSON.parse(localStorage.getItem("obaveze_laptop_closed_groups")||"[]")}catch(e){}c=c.filter(x=>x!==g);if(!d.open)c.push(g);try{localStorage.setItem("obaveze_laptop_closed_groups",JSON.stringify(c))}catch(e){}}));
  if($("#newSeriesSide"))$("#newSeriesSide").onclick=()=>editSeries(null,false);
@@ -4606,7 +4617,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-115").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-116").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

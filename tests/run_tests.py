@@ -328,6 +328,19 @@ async def meeting_screen_by_phase(t: Ctx):
     check(await t.pg.locator("#sendMinutes.pri").count() == 1, "zatvoren sastanak nema 'Pošalji zapisnik' kao glavno dugme")
 
 @test
+async def meetings_list_shows_state(t: Ctx):
+    """v116: each meeting row says where it stands; in a series the date is the title."""
+    ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
+    meets = [{"ID": 6, "SerijaID": 1, "Datum": d(-1), "Ucesnici": [], "Status": "Aktivan"}, {"ID": 7, "SerijaID": 1, "Datum": d(3), "Ucesnici": [], "Status": "Aktivan"}]
+    await t.load(state([dict(TOPIC, KolegijumID=7)], meets, ser))
+    await t.ev("route='sastanci';meetingsView.series='1';render()"); await t.wait()
+    up = await t.pg.inner_text('[data-meeting="7"]')
+    check("1 tema na agendi" in up and "Uži kolegijum" not in up, f"red predstojećeg sastanka: {up}")
+    check("čeka zatvaranje" in await t.pg.inner_text("#view"), "zaglavlje ne kaže da sastanak čeka zatvaranje")
+    order = await t.ev("[...document.querySelectorAll('#navSubSastanci [data-mtg-series]')].map(b=>b.dataset.mtgSeries)")
+    check(order[:2] == ["all", "adhoc"], f"Ad hoc nije odmah ispod 'Svi sastanci': {order}")
+
+@test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
     await t.load(state([], [{"ID": 1, "SerijaID": 1, "Datum": d(1), "Ucesnici": [], "Status": "Aktivan"}], ser))
