@@ -1297,7 +1297,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v118 · 01.12.2026.";
+const APP_VERSION="v119 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2007,6 +2007,7 @@ function meetingSystem(m){
  return m.Sistem||s?.Sistem||"Osiguranje";
 }
 function actionStatusLabel(x){
+ if(x.Status==="Završeno"&&x.PrebacenoNaTemuID)return "Prebačeno na sastanak";
  if(x.Status==="Završeno")return "Završeno";
  if(x.Rok&&daysTo(x.Rok)<0)return "Kasni";
  return "Otvoreno";
@@ -4143,9 +4144,9 @@ function wkMeetTargetsHTML(ser,sel){
 function wkAgendaTopic(t,m){return {ID:++S.lastId,Tip:"Beleška",Status:"Aktivna",Zadatak:t,Oblast:"Poslovno",KolegijumID:m.ID,SerijaID:m.SerijaID||null,Odgovoran:"",Rok:"",Projekat:"",ProjectID:null,Znacaj:"Operativno",Prioritet:"Normalan",Sistem:"",Izvor:"","Detalj izvora":"","Detalji dogovora":"",Napomena:"",Tekst:"",AgendaStavka:true,Zakljucak:"",Zakljucci:[],PrenesiDalje:false,ZaSledeciSastanak:false}}
 function agendaTopicRecord(t,m,link={}){return {...wkAgendaTopic(t,m),...link}}
 function seriesTopicRecord(t,sid,link={}){return {ID:++S.lastId,Tip:"Beleška",Status:"Aktivna",Zadatak:t,Oblast:"Poslovno",KolegijumID:null,SerijaID:sid,Odgovoran:"",Rok:"",Projekat:"",ProjectID:null,Znacaj:"Operativno",Prioritet:"Normalan",Sistem:"",Izvor:"","Detalj izvora":"","Detalji dogovora":"",Napomena:"",Tekst:"",AgendaStavka:true,ZaSledeciSastanak:true,Zakljucak:"",Zakljucci:[],IzDiskusije:"",Obradjeno:false,PrenesiDalje:false,...link}}
-function newAdhocForTopic(t,link={},people=[]){
+function newAdhocForTopic(t,link={},people=[],onPlaced=null){
  const ppl=[...new Set(["Ivan",...people].filter(Boolean))];
- editMeeting({ID:0,Datum:today(),Naslov:t,Napomena:"",SerijaID:null,Ucesnici:ppl,Sistem:"Osiguranje"},true,{openAfter:true,onCreated:m=>{S.items.push(agendaTopicRecord(t,m,link))}});
+ editMeeting({ID:0,Datum:today(),Naslov:t,Napomena:"",SerijaID:null,Ucesnici:ppl,Sistem:"Osiguranje"},true,{openAfter:true,onCreated:m=>{const rec=agendaTopicRecord(t,m,link);if(onPlaced)onPlaced(rec,meetingLabel(m).replace(/<[^>]+>/g,""));S.items.push(rec)}});
 }
 function agendaTargetDialog(t,link={},opts={}){
  const ms=(S.meetings||[]).filter(m=>m.Status!=="Završen"&&m.Datum>=today()&&Number(m.ID)!==Number(opts.excludeMeetingId||0)).sort((a,b)=>(a.Datum||"").localeCompare(b.Datum||""));
@@ -4157,9 +4158,10 @@ function agendaTargetDialog(t,link={},opts={}){
   ${ser.length?`<div class="sectionHead" style="margin-top:14px"><h2>Sljedeći termin serije</h2></div><div class="list">${ser.map(s=>`<button class="card tight" data-at-series="${s.ID}"><div class="row between"><b>${esc(seriesFullName(s))}</b><span>›</span></div></button>`).join("")}</div>`:""}`,
   `agendaTarget:${link.PovezanaAkcijaID||link.IzvornaTemaID||link.IzvornaBeleskaID||0}`,{dedupe:false});
  $("#atClose").onclick=navBack;
- $("#atNew").onclick=()=>{navBack();newAdhocForTopic(t,link,opts.people||[])};
- $("#dlgBody").querySelectorAll("[data-at-meeting]").forEach(b=>b.onclick=()=>{const m=meetingById(Number(b.dataset.atMeeting));if(!m)return;S.items.push(agendaTopicRecord(t,m,link));save();norm();render();navBack()});
- $("#dlgBody").querySelectorAll("[data-at-series]").forEach(b=>b.onclick=()=>{const sid=Number(b.dataset.atSeries);S.items.push(seriesTopicRecord(t,sid,link));save();norm();render();navBack()});
+ const placed=(rec,where)=>{if(opts.onPlaced)opts.onPlaced(rec,where);return rec};
+ $("#atNew").onclick=()=>{navBack();newAdhocForTopic(t,link,opts.people||[],opts.onPlaced)};
+ $("#dlgBody").querySelectorAll("[data-at-meeting]").forEach(b=>b.onclick=()=>{const m=meetingById(Number(b.dataset.atMeeting));if(!m)return;S.items.push(placed(agendaTopicRecord(t,m,link),meetingLabel(m).replace(/<[^>]+>/g,"")));save();norm();render();navBack()});
+ $("#dlgBody").querySelectorAll("[data-at-series]").forEach(b=>b.onclick=()=>{const sid=Number(b.dataset.atSeries),s=seriesById(sid);S.items.push(placed(seriesTopicRecord(t,sid,link),s?seriesFullName(s):"serija"));save();norm();render();navBack()});
 }
 function liveFollowUpHTML(n,locked){
  const a=n.PovezanaAkcijaID?S.items.find(x=>Number(x.ID)===Number(n.PovezanaAkcijaID)):null;
@@ -4176,7 +4178,13 @@ function topicLinkTags(n){
  const sm=src&&src.KolegijumID?meetingById(src.KolegijumID):null;
  return [a?`<span class="projTag">Obaveza: ${esc(a.Odgovoran||"")}${a.Rok?` · rok ${esc(fmtDate(a.Rok))}`:""}${a.Status==="Završeno"?" · završena":""}</span>`:"",sm?`<span class="projTag">Iz teme sa: ${meetingLabel(sm)}</span>`:""].filter(Boolean).join(" ");
 }
-function actionToMeeting(id){const x=S.items.find(z=>Number(z.ID)===Number(id));if(!x)return;agendaTargetDialog(x.Zadatak,{PovezanaAkcijaID:x.ID},{people:[x.Odgovoran],note:"Obaveza ostaje otvorena sa istim rokom i odgovornim; tema u agendi je povezana sa njom."})}
+function actionToMeeting(id){const x=S.items.find(z=>Number(z.ID)===Number(id));if(!x)return;
+ if(wkIsMine(x)){agendaTargetDialog(x.Zadatak,{IzvornaAkcijaID:x.ID},{people:[],note:"Obaveza se premješta na sastanak: nestaje iz Moje nedjelje i dalje se vodi kao tema. Zaključci sa sastanka prave nove zadatke sa rokom.",onPlaced:(rec,where)=>moveActionToTopic(x,rec,where)});return}
+ agendaTargetDialog(x.Zadatak,{PovezanaAkcijaID:x.ID},{people:[x.Odgovoran],note:"Obaveza ostaje otvorena kod "+(x.Odgovoran||"odgovornog")+" sa istim rokom; tema u agendi je povezana sa njom (follow-up)."})}
+function moveActionToTopic(x,rec,where){
+ x.Status="Završeno";x.Otkazano=true;x.ZavrsenDatum=today();x.PrebacenoNaTemuID=rec.ID;x.ZavrsniKomentar=`Prebačeno na sastanak: ${where}`;
+ rec.Napomena=[rec.Napomena,x.Rok?`Prvobitni rok obaveze: ${fmtDate(x.Rok)}`:""].filter(Boolean).join("\n");
+}
 
 function bizItem(x){return (x.Oblast||"Poslovno")!=="Privatno"}
 function origDue(x){const h=Array.isArray(x.RokIstorija)&&x.RokIstorija.length?x.RokIstorija[0].Od:"";return h||x.Rok||""}
@@ -4328,8 +4336,8 @@ function vNedjelja(){
  const meta=x=>{const p=x.ProjekatID?projectById(x.ProjekatID):null;return [p?projectLabel(p):"",x.PrenosBroj?`preneseno ${x.PrenosBroj}×`:""].filter(Boolean).join(" · ")};
  const pin=x=>wkPinned(x,st,d.end)?`<span class="wkTag">${x.UNedjelji<st?`ostalo iz nedjelje ${esc(wkShort(x.UNedjelji).replace(/^\S+ /,""))}`:"uzeto u ovu nedjelju"} · rok ${esc(wkShort(x.Rok).replace(/^\S+ /,""))}</span>`:"";
  const mineRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno"></button><span class="wkText"><b>${esc(x.Zadatak)}</b>${meta(x)||src(x)||pin(x)?`<small>${src(x)}${src(x)&&meta(x)?" · ":""}${esc(meta(x))}${pin(x)}</small>`:""}</span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${wkPinned(x,st,d.end)?`<button class="wkUnpin" data-wk-unpin="${x.ID}" title="Vrati iz ove nedjelje">Ukloni iz nedjelje</button>`:due(x)}</div>`;
- const doneRowD=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${esc(x.Odgovoran||"")} · ${x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
- const doneRow=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
+ const doneRowD=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${esc(x.Odgovoran||"")} · ${x.PrebacenoNaTemuID?"prebačeno na sastanak":x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
+ const doneRow=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${x.PrebacenoNaTemuID?"prebačeno na sastanak":x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
  const delegRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno" title="${esc(x.Odgovoran||"")} je završio/la"></button><span class="wkText"><b>${esc(x.Zadatak)}</b><small><span class="wkOwner">${esc(x.Odgovoran||"")}</span>${src(x)?` · ${src(x)}`:""}${meta(x)?` · ${esc(meta(x))}`:""}</small></span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${due(x)}</div>`;
  const people=[...new Set(S.people||[])].filter(p=>!isMe(p));
  const ser=recurringSeries().filter(s=>s.Status!=="Završen");
@@ -4357,7 +4365,7 @@ function vNedjelja(){
    ${extra?`<div class="wkQuickRow wkQuickExtra">${extra}</div>`:""}
   </section>
   <div class="wkGrid">
-   <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!x.Otkazano).length?`${d.mineDone.filter(x=>!x.Otkazano).length} realizovano · `:""}${d.mineDone.some(x=>x.Otkazano)?`${d.mineDone.filter(x=>x.Otkazano).length} otkazano · `:""}${d.mineOpen.length} otvoreno</span></div>
+   <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!x.Otkazano).length?`${d.mineDone.filter(x=>!x.Otkazano).length} realizovano · `:""}${d.mineDone.some(x=>x.Otkazano&&!x.PrebacenoNaTemuID)?`${d.mineDone.filter(x=>x.Otkazano&&!x.PrebacenoNaTemuID).length} otkazano · `:""}${d.mineDone.some(x=>x.PrebacenoNaTemuID)?`${d.mineDone.filter(x=>x.PrebacenoNaTemuID).length} na sastanku · `:""}${d.mineOpen.length} otvoreno</span></div>
     ${d.mineOpen.map(mineRow).join("")}${d.mineDone.map(doneRow).join("")}${!d.mineOpen.length&&!d.mineDone.length?`<div class="wkEmpty">Nema obaveza za ovu nedjelju.</div>`:""}
     <div class="wkFoot"><button class="linkBtn" id="wkPick">+ Uzmi iz kasnijih</button></div></section>
    <section class="wkPanel"><div class="wkHead"><h2>Delegirano</h2><span>${d.delegDone.length?`${d.delegDone.length} završeno · `:""}${d.deleg.length} otvoreno</span></div>
@@ -4575,7 +4583,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-118").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-119").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

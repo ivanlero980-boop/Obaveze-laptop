@@ -200,6 +200,26 @@ async def close_week_snapshot_and_report(t: Ctx):
     check(pdf[:5] == b"%PDF-" and len(pdf) > 20000, "izvještaj nedjelje nije ispravan PDF")
 
 @test
+async def move_my_obligation_to_meeting(t: Ctx):
+    """v119: my obligation put on a meeting leaves Moja nedjelja and lives on as a topic; a delegated one stays open as follow-up."""
+    meet = dict(MEET, Datum=d(2), Status="Aktivan")
+    await t.load(state([A(1, "Moja tema", "Ivan", d(1)), A(2, "Markova", "Marko", d(1))], [meet]))
+    await t.pg.hover('[data-wk-item="1"]'); await t.pg.click('[data-wk-actmeet="1"]'); await t.wait()
+    await t.pg.click('[data-at-meeting="1"]'); await t.wait(300)
+    x = await t.ev("S.items.find(x=>x.ID===1)")
+    topic = await t.ev("S.items.find(x=>x.AgendaStavka&&x.IzvornaAkcijaID===1)")
+    check(topic and topic["KolegijumID"] == 1 and x["PrebacenoNaTemuID"] == topic["ID"], "obaveza nije premještena u temu")
+    check(x["Status"] == "Završeno" and x.get("Otkazano"), "premještena obaveza je i dalje otvorena")
+    view = await t.pg.inner_text("#view")
+    check("prebačeno na sastanak" in view and "1 na sastanku" in view, "Moja nedjelja ne pokazuje da je obaveza premještena")
+    check(await t.pg.locator('[data-wk-done="1"]').count() == 0, "premještena obaveza se i dalje može čekirati")
+    await t.pg.hover('[data-wk-item="2"]'); await t.pg.click('[data-wk-actmeet="2"]'); await t.wait()
+    await t.pg.click("#atNew"); await t.wait()
+    await t.pg.fill("#kmParticipants", "Marko"); await t.pg.click("#kmSave"); await t.wait(400)
+    y = await t.ev("S.items.find(x=>x.ID===2)")
+    check(y["Status"] == "Otvoreno" and await t.ev("S.items.some(x=>x.AgendaStavka&&x.PovezanaAkcijaID===2)"), "delegirana obaveza nije ostala otvorena kao follow-up")
+
+@test
 async def kpi_and_detail_open(t: Ctx):
     await t.load(state([A(1, "Kasni", "Ivan", d(-2), PrenosBroj=2)]))
     strip = await t.pg.inner_text(".wkKpis")
