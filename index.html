@@ -606,7 +606,7 @@ nav button.on:after{
   /* Sastanak: kompaktno zaglavlje */
   .meetingTopActions{display:flex;gap:8px;align-items:stretch;margin-top:10px}
   .meetingTopActions .btnrow{margin-top:0!important;flex:2;max-width:none}
-  .meetingTopActions #meetingMinutes{margin-top:0!important;width:auto!important;flex:1}
+  .meetingTopActions #meetingMinutes{margin-top:0!important;width:auto;flex:1}
   .sheet .meetingKpis{display:flex;gap:8px;max-width:none;margin:12px 0 0!important}
   .sheet .meetingKpis .kpi{display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:10px;box-shadow:none}
   .sheet .meetingKpis .num{font-size:var(--fs-section);margin:0}
@@ -645,20 +645,20 @@ nav button.on:after{
 .conclRow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
 .conclRow:first-child{border-top:0}
 .conclNo{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-caption);font-weight:800;background:var(--green-soft);color:var(--green-deep);margin-top:8px}
-.conclText{min-height:44px!important;padding:9px 10px}
+.conclText{min-height:44px;padding:9px 10px}
 .conclTools{display:flex;flex-direction:column;gap:2px;padding-top:4px}
 .conclTools button{border:0;background:none;padding:3px 2px;font-size:var(--fs-sub);font-weight:700;color:var(--green-deep);text-align:right}
 .conclTools .conclDel{color:var(--mute);font-weight:600}
 .conclActions{grid-column:2/-1;display:flex;flex-direction:column;gap:3px}
 .conclAction{font-size:var(--fs-sub);padding:4px 8px;border-radius:8px;background:var(--paper-soft);cursor:pointer}
 .conclAction span{color:var(--mute);font-size:var(--fs-caption)}
-.conclNew{margin-top:8px;border-style:dashed!important;background:var(--paper-soft)!important}
+.conclNew{margin-top:8px;border-style:dashed;background:var(--paper-soft)}
 .proConcl{margin-bottom:2px}
 
 /* ===== v71: Sastanak uživo ===== */
-body.liveMode nav,body.liveMode .fab{display:none!important}
-body.liveMode .app{margin:0!important;padding:0!important;max-width:none!important}
-body.liveMode #view{max-width:none!important}
+body.liveMode nav,body.liveMode .fab{display:none}
+body.liveMode .app{margin:0;padding:0;max-width:none}
+body.liveMode #view{max-width:none}
 .live{min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
 .liveHead{display:flex;align-items:center;gap:12px;padding:10px 22px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6;flex-wrap:wrap}
 .liveBack{border:0;background:none;font-weight:700;color:var(--mute);font-size:var(--fs-row);padding:6px 4px}
@@ -682,7 +682,7 @@ body.liveMode #view{max-width:none!important}
 .liveTopic.on .ltNum{outline:2px solid var(--green);outline-offset:1px}
 .ltText{font-weight:650;line-height:1.3;min-width:0;overflow-wrap:anywhere}
 .ltText small{display:block;font-size:var(--fs-caption);font-weight:500;color:var(--mute);margin-top:2px}
-.liveNewTopic{margin-top:8px;border:1px dashed #c9d3cd!important;background:transparent!important;font-size:var(--fs-row)!important;padding:9px 10px!important}
+.liveNewTopic{margin-top:8px;border:1px dashed #c9d3cd;background:transparent;font-size:var(--fs-row);padding:9px 10px}
 .lmTop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .lmIdx{font-size:var(--fs-caption);font-weight:700;color:var(--green-deep)}
 .lmTop h1{margin:4px 0 0;font-size:var(--fs-title);letter-spacing:-.02em;line-height:1.2}
@@ -696,23 +696,23 @@ body.liveMode #view{max-width:none!important}
 .lcRow{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:8px;align-items:start;padding:7px 0;border-top:1px solid var(--line-soft)}
 .lcRow:first-of-type{border-top:0}
 .lcNo{font-size:var(--fs-row);color:var(--green-deep);padding-top:9px;text-align:center}
-.lcText{min-height:0!important;resize:none;border-color:transparent!important;background:transparent!important;font-size:var(--fs-body)!important;line-height:1.45;padding:8px 8px!important;overflow:hidden}
+.lcText{min-height:0;resize:none;border-color:transparent;background:transparent;font-size:var(--fs-body);line-height:1.45;padding:8px 8px;overflow:hidden}
 .lcText:hover{background:var(--paper-soft)!important}
 .lcText:focus{border-color:var(--green)!important;background:#fff!important}
 .lcDel{border:0;background:none;color:var(--mute);font-size:var(--fs-sub);padding:9px 2px}
 .lcAct{grid-column:2/-1;font-size:var(--fs-row);padding:5px 9px;border-radius:8px;background:var(--paper-soft);cursor:pointer;margin-top:2px}
 .lcAct span{color:var(--mute);font-size:var(--fs-sub)}
-.lcNew{margin-top:6px;border:1px dashed #9fcbb1!important;background:var(--paper-soft)!important;font-size:var(--fs-body)!important}
+.lcNew{margin-top:6px;border:1px dashed #9fcbb1;background:var(--paper-soft);font-size:var(--fs-body)}
 .lmDisc summary{font-size:var(--fs-row);font-weight:600;color:var(--mute);cursor:pointer}.lmDisc summary span{font-weight:400}
 .lmDisc textarea{margin-top:8px;min-height:70px;background:var(--paper-soft);font-size:var(--fs-row)}
 .laRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .laRow+.laRow{margin-top:8px}
-.laWhat{flex:1 1 260px;min-width:0;font-size:var(--fs-body)!important;padding:10px 12px!important}
-.laWho{flex:0 0 150px;font-size:var(--fs-body)!important;padding:10px 12px!important}
-.laConcl{flex:0 0 150px;font-size:var(--fs-row)!important;padding:9px 10px!important}
+.laWhat{flex:1 1 260px;min-width:0;font-size:var(--fs-body);padding:10px 12px}
+.laWho{flex:0 0 150px;font-size:var(--fs-body);padding:10px 12px}
+.laConcl{flex:0 0 150px;font-size:var(--fs-row);padding:9px 10px}
 .laDueBtn{border:1px solid #d5ddd8;background:#fff;border-radius:8px;padding:8px 11px;font-size:var(--fs-row)}
 .laDueBtn.on{border-color:var(--green);background:var(--green-soft);color:var(--green-deep);font-weight:700}
-.laDate{width:auto!important;flex:0 0 160px;font-size:var(--fs-row)!important;padding:8px 10px!important}
+.laDate{width:auto;flex:0 0 160px;font-size:var(--fs-row);padding:8px 10px!important}
 .laDueRow .btn.pri{margin-left:auto;font-size:var(--fs-row);padding:9px 16px}
 .laLoose{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:4px}
 .laLoose .lcAct{grid-column:auto}
@@ -737,10 +737,10 @@ body.liveMode #view{max-width:none!important}
 #meetingLive{white-space:nowrap}
 @media(max-width:1180px){.liveBody{grid-template-columns:240px minmax(0,1fr)}.liveMinutes{display:none}}
 @media(max-width:760px){.liveBody{grid-template-columns:1fr}.liveAgenda{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.liveMain{padding:16px}}
-@media (min-width:1024px){.meetingTopActions #meetingLive{margin-top:0!important;width:auto!important;flex:1}}
+@media (min-width:1024px){.meetingTopActions #meetingLive{margin-top:0!important;width:auto;flex:1}}
 
 /* v72: nacrti */
-.isDraft{border-color:var(--warn)!important;background:var(--amber-soft)!important}
+.isDraft{border-color:var(--warn);background:var(--amber-soft)}
 .draftNote{font-size:var(--fs-caption);color:var(--warn);margin-top:5px}
 .ltDraft{color:var(--warn);font-style:normal;font-weight:700}
 
@@ -790,7 +790,7 @@ body.liveMode #view{max-width:none!important}
 
 /* v78: vidljiva veza teme sa projektom */
 .projTag{color:var(--green-deep);font-weight:700}
-.projChip{background:var(--green-soft)!important;border-color:var(--accent-3)!important;color:var(--green-deep)!important;font-weight:650}
+.projChip{background:var(--green-soft);border-color:var(--accent-3);color:var(--green-deep);font-weight:650}
 .ltProj{display:block;color:var(--green-deep);font-weight:600;margin-top:1px}
 
 .headAction{display:none}
@@ -799,54 +799,54 @@ body.liveMode #view{max-width:none!important}
   :root{--line:#e6e9e7;--mute:var(--mute);--bg:#f6f7f6}
   body{background:var(--bg)}
   .headAction{display:inline-flex}
-  .fab{display:none!important}
+  .fab{display:none}
   /* bočni meni */
   nav{background:#fff}
   nav button{font-weight:500;color:var(--text);border-radius:8px}
   nav button.on{background:var(--accent-fill);color:var(--green-deep);font-weight:600}
   nav button.on:after{display:none}
   /* zaglavlje ekrana umjesto zelenog banera */
-  .top{background:none!important;color:var(--ink)!important;box-shadow:none!important;border-radius:0!important;margin:0 0 18px!important;padding:28px 0 0!important;align-items:flex-end}
+  .top{background:none;color:var(--ink);box-shadow:none;border-radius:0;margin:0 0 18px;padding:28px 0 0;align-items:flex-end}
   .top h1{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em}
-  .top .sm{color:var(--mute)!important;margin-top:4px}
-  .top .btn{width:auto!important;height:auto!important;padding:9px 16px!important;display:inline-flex!important;color:#fff!important;background:var(--green)!important;border-color:var(--green)!important;font-size:var(--fs-row);font-weight:600;border-radius:8px}
+  .top .sm{color:var(--mute);margin-top:4px}
+  .top .btn{width:auto;height:auto;padding:9px 16px;display:inline-flex;color:#fff;background:var(--green);border-color:var(--green);font-size:var(--fs-row);font-weight:600;border-radius:8px}
   /* Pregled */
-  .dashboardHero{background:none!important;color:var(--ink)!important;box-shadow:none!important;border-radius:0!important;margin:0 0 6px!important;padding:28px 0 0!important}
+  .dashboardHero{background:none;color:var(--ink);box-shadow:none;border-radius:0;margin:0 0 6px;padding:28px 0 0}
   .heroTop{gap:10px;justify-content:flex-end}
   .heroTop .headAction{padding:9px 16px;font-size:var(--fs-row);font-weight:600;border-radius:8px}
-  .menuCircle{border:1px solid var(--line)!important;background:#fff!important;color:var(--ink)!important;border-radius:8px!important;width:40px;height:40px}
-  .greeting{font-size:var(--fs-title)!important;color:var(--ink)}
+  .menuCircle{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;width:40px;height:40px}
+  .greeting{font-size:var(--fs-title);color:var(--ink)}
   .greeting b{font-weight:700}
-  .heroSub{color:var(--mute)!important}
-  .dashboardHero{display:flex!important;align-items:flex-end;gap:14px}
+  .heroSub{color:var(--mute)}
+  .dashboardHero{display:flex;align-items:flex-end;gap:14px}
   .heroTop{order:2;margin:0}
-  .heroBody{order:1;flex:1;margin:0!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:end!important}
-  .priorityCard{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink);border-radius:8px;min-height:0!important;padding:6px 12px!important;flex-direction:row!important;align-items:baseline;gap:8px}
-  .priorityNumber{font-size:var(--fs-section)!important;margin:0!important}
-  .priorityLabel,.priorityFoot{color:var(--mute)!important}
-  .dashboardContent .areaTabs{margin:14px 0 14px!important;justify-content:flex-start;background:var(--line-soft);border-radius:8px;padding:3px!important;width:max-content}
+  .heroBody{order:1;flex:1;margin:0;grid-template-columns:minmax(0,1fr) auto;align-items:end}
+  .priorityCard{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-height:0;padding:6px 12px;flex-direction:row;align-items:baseline;gap:8px}
+  .priorityNumber{font-size:var(--fs-section);margin:0}
+  .priorityLabel,.priorityFoot{color:var(--mute)}
+  .dashboardContent .areaTabs{margin:14px 0 14px;justify-content:flex-start;background:var(--line-soft);border-radius:8px;padding:3px;width:max-content}
   .dashboardContent .areaTabs .btn{border:0;background:transparent;border-radius:6px;padding:6px 14px;font-size:var(--fs-sub)}
   .dashboardContent .areaTabs .btn.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06);font-weight:600}
-  .dashboardKpis{gap:0!important;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .summaryTile{background:transparent!important;border:0!important;border-right:1px solid var(--line-soft)!important;border-radius:0!important;box-shadow:none!important;align-items:flex-start!important;text-align:left!important;padding:14px 18px!important;min-height:0!important}
-  .summaryTile:last-child{border-right:0!important}
+  .dashboardKpis{gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .summaryTile{background:transparent;border:0;border-right:1px solid var(--line-soft);border-radius:0;box-shadow:none;align-items:flex-start;text-align:left;padding:14px 18px;min-height:0}
+  .summaryTile:last-child{border-right:0}
   .summaryTile.zero{opacity:1}
   .summaryIcon{display:none}
-  .summaryTitle{order:2;font-size:var(--fs-sub)!important;color:var(--mute)!important;min-height:0!important;justify-content:flex-start!important}
-  .summaryValue{order:1;font-size:var(--fs-title)!important;color:var(--ink)!important;margin:0 0 2px!important}
+  .summaryTitle{order:2;font-size:var(--fs-sub);color:var(--mute);min-height:0;justify-content:flex-start}
+  .summaryValue{order:1;font-size:var(--fs-title);color:var(--ink);margin:0 0 2px}
   .summaryFoot{display:none}
-  .summaryTile.due .summaryValue{color:#b86e00!important}
-  .summaryTile.zero .summaryValue{color:#a0a8a4!important}
+  .summaryTile.due .summaryValue{color:#b86e00}
+  .summaryTile.zero .summaryValue{color:#a0a8a4}
   .sectionHead h2{font-size:var(--fs-body);font-weight:700}
   .sectionLink{font-weight:600}
-  .sectionCard{border-color:var(--line)!important;box-shadow:none!important;border-radius:12px!important}
+  .sectionCard{border-color:var(--line);box-shadow:none;border-radius:12px}
   .todayRow:before,.upcomingRow:before{width:3px}
   .todayRow:not(.late):not(.soon):before{background:transparent}
-  .rowTitle{font-weight:600!important}
+  .rowTitle{font-weight:600}
   .rowDue{font-weight:600}
   /* liste kao redovi u jednom panelu */
-  .app .list,.sheet .list{gap:0!important;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-  .app .list>.card,.sheet .list>.card,.app .list>button.card,.sheet .list>button.card{border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;border-top:1px solid var(--line-soft)!important}
+  .app .list,.sheet .list{gap:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .app .list>.card,.sheet .list>.card,.app .list>button.card,.sheet .list>button.card{border:0!important;border-radius:0;box-shadow:none;margin:0;border-top:1px solid var(--line-soft)!important}
   .app .list>.card:first-child,.sheet .list>.card:first-child{border-top:0!important}
   .app .list>.empty,.sheet .list>.empty{border:0}
   .card{box-shadow:none;border-color:var(--line);border-radius:12px}
@@ -854,15 +854,15 @@ body.liveMode #view{max-width:none!important}
   .secondaryCard:before{background:transparent}
   .secondaryCard.late:before{background:var(--red)}
   .secondaryCard.soon:before{background:var(--amber)}
-  .card.tight[style*="border-left"]{border-left-width:3px!important}
+  .card.tight[style*="border-left"]{border-left-width:3px}
   .taskTitle{font-weight:600}
   .chip{background:var(--line-soft);border-color:transparent;color:var(--text)}
   .chip.person{background:transparent;border-color:transparent;color:var(--text);padding-left:0}
   .chip.date{background:transparent;color:var(--text)}
   .secondaryIcon{display:none}
   .projectLead,.noteLead{gap:0}
-  .countBadge{min-width:0!important;min-height:0!important;padding:2px 8px!important;background:#f0f2f1!important;color:var(--text)!important;font-weight:600!important}
-  .subProject{margin-left:0!important;border-left:0!important;padding-left:40px!important}
+  .countBadge{min-width:0;min-height:0;padding:2px 8px;background:#f0f2f1;color:var(--text);font-weight:600!important}
+  .subProject{margin-left:0;border-left:0;padding-left:40px}
   /* filteri */
   .tabs .btn{border-radius:8px}
   .tabs .btn.on{background:var(--accent-fill);border-color:#d6eadf}
@@ -873,12 +873,12 @@ body.liveMode #view{max-width:none!important}
   .mtgSeries{border-color:var(--line)}
   .mtgSer.on{background:var(--accent-fill);border-color:transparent}
   /* sastanak: jedna glavna komanda */
-  .meetingTopActions{gap:8px;margin-top:12px!important;flex-wrap:wrap}
-  .meetingTopActions .btnrow{flex:0 0 auto!important;gap:8px}
-  .meetingTopActions .btn{flex:0 0 auto!important;width:auto!important;padding:8px 13px!important;font-size:var(--fs-row);border-radius:8px}
-  .meetingTopActions #meetingLive{margin-left:auto!important;padding:9px 18px!important;font-weight:600}
-  .sheet .meetingKpis{gap:18px!important;border-bottom:1px solid var(--line);padding-bottom:12px}
-  .sheet .meetingKpis .kpi{background:none!important;border:0!important;padding:0!important}
+  .meetingTopActions{gap:8px;margin-top:12px;flex-wrap:wrap}
+  .meetingTopActions .btnrow{flex:0 0 auto;gap:8px}
+  .meetingTopActions .btn{flex:0 0 auto!important;width:auto!important;padding:8px 13px;font-size:var(--fs-row);border-radius:8px}
+  .meetingTopActions #meetingLive{margin-left:auto;padding:9px 18px;font-weight:600}
+  .sheet .meetingKpis{gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .sheet .meetingKpis .kpi{background:none;border:0;padding:0}
   .sheet .meetingKpis .xs{letter-spacing:.02em;text-transform:none;font-size:var(--fs-sub);font-weight:500}
   .sheet .seriesReview{background:var(--paper-soft);border-color:var(--line)}
   .meetingAddGrid .btn{padding:8px 12px;font-size:var(--fs-row);border-radius:8px}
@@ -891,17 +891,17 @@ body.liveMode #view{max-width:none!important}
 /* v80: sastanci na Pregledu neutralno, osim kašnjenja */
 @media (min-width:1024px){
   .dashboardContent [data-dashboard-meeting]:not(.late) .rowDue{color:var(--text)}
-  .dateDay{color:var(--ink)!important}
+  .dateDay{color:var(--ink)}
 }
 
 /* v81 */
-.adhocChip{background:var(--line-soft)!important;color:#26292c!important}
+.adhocChip{background:var(--line-soft);color:#26292c}
 
 /* ===== v82: Moja nedjelja ===== */
 .wkNav{display:flex;gap:6px;margin-left:auto}
-.wkNav .btn{padding:8px 12px!important;background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;font-weight:500!important;font-size:var(--fs-row)}
+.wkNav .btn{padding:8px 12px;background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:var(--fs-row)}
 .wkNav .btn:disabled{opacity:.5}
-.top .wkCloseBtn{background:#fff!important;color:var(--green-deep)!important;border:1px solid var(--green)!important}
+.top .wkCloseBtn{background:#fff;color:var(--green-deep);border:1px solid var(--green)}
 .top{gap:12px;flex-wrap:wrap}
 .wkQuick{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
 .wkQuickRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -961,7 +961,7 @@ body.liveMode #view{max-width:none!important}
 .wkLiveToggle{margin:-6px 0 14px}
 .wcDate{display:inline-flex;gap:8px;align-items:center;white-space:nowrap;margin-top:6px;font-size:var(--fs-sub);color:var(--text)}.wcDate input{padding:4px 8px}
 .wkSummary{flex-wrap:wrap}
-.smRow{display:grid;grid-template-columns:auto 160px 1fr;gap:10px;align-items:center}.smRow input[type=email]{width:100%}.smCheck{display:flex!important;gap:8px;align-items:center;margin-top:12px}.smCheck input{width:auto!important;margin:0}.ptRow{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:4px 0}.ptNo{color:var(--green)}.ptSub{color:var(--mute);font-size:var(--fs-sub)}.ptMeta{color:var(--mute);font-size:var(--fs-sub);font-weight:600}
+.smRow{display:grid;grid-template-columns:auto 160px 1fr;gap:10px;align-items:center}.smRow input[type=email]{width:100%}.smCheck{display:flex;gap:8px;align-items:center;margin-top:12px}.smCheck input{width:auto;margin:0}.ptRow{display:grid;grid-template-columns:44px 1fr;gap:6px;padding:4px 0}.ptNo{color:var(--green)}.ptSub{color:var(--mute);font-size:var(--fs-sub)}.ptMeta{color:var(--mute);font-size:var(--fs-sub);font-weight:600}
 .discList{margin:0;padding-left:18px}.discList li{margin:2px 0}.discPara{white-space:pre-wrap}
 .lcNewRow{display:grid;grid-template-columns:1fr 220px;gap:8px;margin-top:6px}.lcWho{border:1px solid var(--line);background:#f6f9f7;border-radius:7px;padding:4px 9px;font-size:var(--fs-sub);white-space:nowrap;align-self:start;margin-top:6px}.lcAssign{border:1px dashed var(--line);background:#fff;border-radius:7px;padding:4px 9px;font-size:var(--fs-sub);color:var(--mute);white-space:nowrap;align-self:start;margin-top:6px}
 .lcTask{cursor:pointer;padding:6px 0}.lmDisc textarea{width:100%;min-height:70px;resize:vertical;font-size:var(--fs-body);line-height:1.5}
@@ -988,7 +988,7 @@ body.liveMode #view{max-width:none!important}
 @media (min-width:1024px){
   nav{overflow-y:auto}
   nav:before,nav .inner{flex:0 0 auto}
-  nav:after{position:static!important;display:block;margin:auto 14px 0;padding-top:18px;flex:0 0 auto}
+  nav:after{position:static;display:block;margin:auto 14px 0;padding-top:18px;flex:0 0 auto}
   .navSub:not([hidden]){display:block;margin:2px 0 8px;padding:4px 0 6px}
   .navSub .mtgSer{padding:6px 8px 6px 46px;border-radius:8px;margin:0;font-size:var(--fs-row);border:0}
   .navSub .mtgSer.on{background:var(--accent-fill);color:var(--green-deep);box-shadow:inset 3px 0 0 var(--green)}
@@ -1007,35 +1007,35 @@ body.liveMode #view{max-width:none!important}
 }
 .navCount{display:none}.navChev{display:none}
 @media (min-width:1024px){
-  nav{background:#f7f8f7!important;border-right:1px solid #e7eae8!important;padding:18px 12px 14px!important}
-  nav:before{height:38px!important;margin:0 8px 22px!important}
-  nav{width:268px!important}
-  body:not(.liveMode) .app{margin-left:268px!important}
+  nav{background:#f7f8f7;border-right:1px solid #e7eae8;padding:18px 12px 14px}
+  nav:before{height:38px;margin:0 8px 22px}
+  nav{width:268px}
+  body:not(.liveMode) .app{margin-left:268px}
   .navSub .mtgSer{min-height:0!important;line-height:1.3}
   .navSub .mtgGroup>summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  nav .inner{gap:1px!important}
-  nav button{min-height:36px!important;padding:7px 10px!important;border-radius:7px!important;font-size:var(--fs-row)!important;font-weight:500!important;color:var(--text)!important;gap:11px!important;background:none}
+  nav .inner{gap:1px}
+  nav button{min-height:36px!important;padding:7px 10px!important;border-radius:7px!important;font-size:var(--fs-row);font-weight:500;color:var(--text);gap:11px!important;background:none}
   nav button:hover{background:var(--line-soft)!important}
-  nav button.on{background:#e6ebe8!important;color:#14201a!important;font-weight:600!important}
+  nav button.on{background:#e6ebe8;color:#14201a;font-weight:600}
   nav button.on .navIcon{color:var(--green)}
-  nav button.on:after{display:none!important}
-  .navIcon{width:19px!important;height:19px!important;flex:0 0 19px!important;color:var(--mute)}
+  nav button.on:after{display:none}
+  .navIcon{width:19px;height:19px;flex:0 0 19px;color:var(--mute)}
   .navCount{display:inline-block;margin-left:auto;font-size:var(--fs-caption);font-weight:500;color:var(--mute);min-width:18px;text-align:right}
   .navCount.late{color:var(--red);font-weight:600}
   .navChev{display:inline-block;font-size:var(--fs-row);color:var(--mute);width:10px;text-align:center;transition:transform .12s;margin-left:2px}
   nav button:not(.on) .navChev{opacity:.6}
   nav button.subOpen .navChev{transform:rotate(90deg)}
   [data-navcount="sastanci"][hidden]+.navChev{margin-left:auto}
-  nav:after{color:#6f7a74!important}
-  .navSub:not([hidden]){margin:2px 0 10px 19px!important;padding:2px 0 2px 0!important;border-left:1px solid var(--line)}
-  .navSub .mtgSerHead{padding:12px 10px 4px 14px!important;font-size:var(--fs-micro)!important;letter-spacing:.09em;color:var(--mute)}
-  .navSub .mtgSec{margin-top:4px!important;padding-top:6px!important}
-  .navSub .mtgSer{display:flex;align-items:center;gap:8px;min-height:30px;padding:5px 8px 5px 14px!important;border-radius:6px;margin:0 0 0 0!important;font-size:var(--fs-row)!important;color:var(--text);box-shadow:none!important;border:0!important}
+  nav:after{color:#6f7a74}
+  .navSub:not([hidden]){margin:2px 0 10px 19px;padding:2px 0 2px 0;border-left:1px solid var(--line)}
+  .navSub .mtgSerHead{padding:12px 10px 4px 14px;font-size:var(--fs-micro);letter-spacing:.09em;color:var(--mute)}
+  .navSub .mtgSec{margin-top:4px;padding-top:6px}
+  .navSub .mtgSer{display:flex;align-items:center;gap:8px;min-height:30px;padding:5px 8px 5px 14px!important;border-radius:6px;margin:0 0 0 0;font-size:var(--fs-row);color:var(--text);box-shadow:none;border:0}
   .navSub .mtgSer:hover{background:var(--line-soft)}
-  .navSub .mtgSer.on{background:#e6ebe8!important;color:#14201a!important}
-  .navSub .mtgSer.on .mtgSerName{font-weight:600!important}
+  .navSub .mtgSer.on{background:#e6ebe8;color:#14201a}
+  .navSub .mtgSer.on .mtgSerName{font-weight:600}
   .navSub .mtgSerText{flex:1;min-width:0}
-  .navSub .mtgSerName{font-weight:500!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .navSub .mtgSerName{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
   .mtgDot{width:7px;height:7px;border-radius:50%;flex:0 0 7px;box-sizing:border-box;border:1.5px solid #b9c1bd}
   .mtgDot.soon{background:var(--green);border-color:var(--green)}
   .mtgDot.later{border-color:var(--green)}
@@ -1044,33 +1044,33 @@ body.liveMode #view{max-width:none!important}
   .mtgWhen{font-size:var(--fs-caption);color:var(--mute);white-space:nowrap}
   .mtgSer.on .mtgWhen{color:var(--text)}
   .mtgCnt{font-size:var(--fs-micro);font-weight:600;color:var(--text);background:#e3e7e5;border-radius:999px;padding:1px 6px;min-width:10px;text-align:center}
-  .navSub .mtgGroup{margin:1px 0!important}
-  .navSub .mtgGroup>summary{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 14px!important;border-radius:6px;font-size:var(--fs-row)!important;font-weight:600!important;color:#152019}
-  .navSub .mtgGroup>summary:before{content:"›"!important;font-size:var(--fs-sub);color:var(--mute);width:7px;display:inline-block;transition:transform .12s;margin:0!important}
+  .navSub .mtgGroup{margin:1px 0}
+  .navSub .mtgGroup>summary{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 14px;border-radius:6px;font-size:var(--fs-row);font-weight:600;color:#152019}
+  .navSub .mtgGroup>summary:before{content:"›";font-size:var(--fs-sub);color:var(--mute);width:7px;display:inline-block;transition:transform .12s;margin:0}
   .navSub .mtgGroup[open]>summary:before{transform:rotate(90deg)}
   .navSub .mtgGroup>summary small{margin-left:auto;font-size:var(--fs-caption);font-weight:500;color:var(--mute)}
   .mtgFold{width:15px;height:15px;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linejoin:round;flex:0 0 15px}
   .navSub .mtgKids{margin-left:17px;border-left:1px solid var(--line)}
-  .navSub .mtgGroup .mtgSer{padding-left:12px!important}
-  .navSub .mtgSerNew{display:block;width:auto;margin:2px 0 0 14px!important;border:0;background:none;padding:5px 0!important;color:#5f6a65!important;font-weight:500!important;font-size:var(--fs-sub)!important;min-height:0;cursor:pointer}
+  .navSub .mtgGroup .mtgSer{padding-left:12px}
+  .navSub .mtgSerNew{display:block;width:auto;margin:2px 0 0 14px;border:0;background:none;padding:5px 0!important;color:#5f6a65!important;font-weight:500;font-size:var(--fs-sub);min-height:0;cursor:pointer}
   .navSub .mtgSerNew:hover{color:var(--green-deep)!important}
-  .navSub .mtgSerDone summary{padding:6px 8px 6px 14px!important;font-size:var(--fs-sub)!important;color:var(--mute)}
+  .navSub .mtgSerDone summary{padding:6px 8px 6px 14px;font-size:var(--fs-sub);color:var(--mute)}
 }
 @media (min-width:1024px){
-  nav{background:#e5eee8!important;border-right:1px solid #d2e0d7!important}
+  nav{background:#e5eee8;border-right:1px solid #d2e0d7}
   nav button.on .navIcon{color:var(--green)!important}
   nav button:hover,.navSub .mtgSer:hover,.navSub .mtgGroup>summary:hover{background:#dde9e2!important}
-  nav button.on,.navSub .mtgSer.on{background:#ffffff!important;box-shadow:0 1px 2px rgba(16,40,26,.08),0 0 0 1px #d5e2da!important}
-  .navSub:not([hidden]),.navSub .mtgKids{border-left-color:#c9d9cf!important}
+  nav button.on,.navSub .mtgSer.on{background:#ffffff!important;box-shadow:0 1px 2px rgba(16,40,26,.08),0 0 0 1px #d5e2da}
+  .navSub:not([hidden]),.navSub .mtgKids{border-left-color:#c9d9cf}
   .navCount,.mtgWhen,.navSub .mtgSerHead,.navSub .mtgGroup>summary small{color:#4a5d52!important}
-  .mtgCnt{background:#d7e5dc!important}
-  .navIcon{color:#3f5247!important}
+  .mtgCnt{background:#d7e5dc}
+  .navIcon{color:#3f5247}
 }
 body{color:var(--text);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.lmLabel,.mtgSerTitle h2{font-family:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink)}
 .sm,.mute{color:var(--mute)}
 @media (min-width:1024px){
-  nav button{color:var(--text)!important}
+  nav button{color:var(--text)}
   .navSub .mtgSer,.navSub .mtgSerName{color:var(--text)}
   .navSub .mtgNoDate{padding:10px 10px 3px 14px;font-size:var(--fs-micro);color:var(--mute)}
 }
@@ -1099,7 +1099,7 @@ label:has(#eImportance),label:has(#topicImportance),label:has(#crImportance){dis
 .kpiRow:hover{border-color:var(--accent-3)}
 .kpiRowMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kpiRowMain b{font-size:var(--fs-body);font-weight:600}.kpiRowMain span{font-size:var(--fs-sub);color:var(--mute)}
 .kpiVerdict{font-size:var(--fs-sub);font-weight:600;white-space:nowrap;color:var(--mute)}.kpiVerdict.ok{color:var(--green-deep)}.kpiVerdict.mid{color:var(--warn)}.kpiVerdict.bad{color:var(--red)}
-.kpiTile{position:relative;overflow:hidden;padding:12px 15px 13px 18px!important}
+.kpiTile{position:relative;overflow:hidden;padding:12px 15px 13px 18px}
 .kpiTile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
 .kpiTile.k-ok:before{background:var(--green)}.kpiTile.k-mid:before{background:var(--amber)}.kpiTile.k-bad:before{background:var(--red)}
 .kpiTile.k-ok{background:var(--accent-fill-2)}.kpiTile.k-mid{background:var(--amber-soft)}.kpiTile.k-bad{background:var(--red-soft)}
@@ -1114,7 +1114,7 @@ label:has(#eImportance),label:has(#topicImportance),label:has(#crImportance){dis
 .actItem{background:none;border:0;padding:0;font:inherit;color:inherit}.actItem b{font-weight:700;color:var(--ink)}
 button.actItem{cursor:pointer;text-decoration:underline;text-decoration-color:#c9d4ce;text-underline-offset:3px}
 .actItem em{font-style:normal;color:var(--red)}
-.wkRow .wkToMeet{opacity:0;pointer-events:none;color:var(--mute)!important;font-weight:500!important;transition:opacity .12s}
+.wkRow .wkToMeet{opacity:0;pointer-events:none;color:var(--mute);font-weight:500;transition:opacity .12s}
 .wkRow:hover .wkToMeet,.wkRow:focus-within .wkToMeet{opacity:1;pointer-events:auto}
 .wkRow .wkToMeet:hover{color:var(--green-deep)!important}
 .wkSrc{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#cdd6d1;text-underline-offset:2px}.wkSrc:hover{color:var(--green-deep)}
@@ -1141,9 +1141,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none!imp
 .linkBtn:hover,.sectionLink:hover,.seriesLink:hover{color:var(--green-deep)!important;text-decoration:underline}
 .card[data-item]:hover,.card[data-meeting]:hover,.wkRow:hover{background:var(--paper-soft)}
 @media (min-width:1024px){
-  nav{background:#eef5f1!important;border-right:1px solid #d6e3dc!important}
+  nav{background:#eef5f1;border-right:1px solid #d6e3dc}
   nav button:hover,.navSub .mtgSer:hover,.navSub .mtgGroup>summary:hover{background:#e3ede8!important}
-  nav button.on,.navSub .mtgSer.on{background:var(--accent-fill)!important;box-shadow:inset 3px 0 0 var(--green)!important;color:var(--green-deep)!important;font-weight:600!important}
+  nav button.on,.navSub .mtgSer.on{background:var(--accent-fill);box-shadow:inset 3px 0 0 var(--green);color:var(--green-deep);font-weight:600}
   nav button.on{background:#d9eae2!important}
   .navSub .mtgSer.on{background:#d9eae2!important}
   nav button.on .navCount{color:var(--green-deep)!important}
@@ -1163,7 +1163,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button>
 </div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v110 · 30.11.2026.";
+const APP_VERSION="v111 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -4519,7 +4519,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261130-110").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-111").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
