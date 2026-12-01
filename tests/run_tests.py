@@ -299,6 +299,22 @@ async def sidebar_series_submenu_toggles(t: Ctx):
     await t.nav("akcije"); check(await hid(), "podmeni ostaje otvoren na drugom ekranu")
 
 @test
+async def sidebar_tools_and_counts(t: Ctx):
+    """v113: Backup, history, people and update are reachable from the sidebar; counts turn red when something is late."""
+    await t.load(state([A(1, "Kasni", "Ivan", d(-1)), A(2, "Uredu", "Ivan", d(2))], _lastBackup=d(-20)))
+    cnt = t.pg.locator('[data-navcount="nedjelja"]')
+    check(await cnt.inner_text() == "1" and "late" in await cnt.get_attribute("class"), "broj ne pokazuje crveno ono što kasni")
+    check("kasni" in (await cnt.get_attribute("title") or ""), "broj nema objašnjenje")
+    check(await t.pg.is_visible('[data-tool="backup"] .navDot'), "nema podsjetnika za backup")
+    await t.pg.click('[data-tool="backup"]'); await t.wait()
+    check(await t.pg.is_visible("#mExport") and await t.pg.is_visible("#mImport"), "Backup nije dostupan iz menija")
+    await t.ev("closeDlg()"); await t.pg.click('[data-tool="history"]'); await t.wait()
+    check(await t.pg.locator("#crPeriod").count() == 1, "Istorija se ne otvara iz menija")
+    await t.ev("closeDlg()"); await t.pg.click('[data-tool="people"]'); await t.wait()
+    check(await t.ev("document.getElementById('dlg').open"), "Osobe se ne otvaraju iz menija")
+    check("v1" in await t.pg.inner_text("#navVerTxt"), "verzija nije prikazana u meniju")
+
+@test
 async def print_minutes_hides_edit_buttons(t: Ctx):
     await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])], [dict(MEET)]))
     await t.ev("meetingMinutesDialog(1)"); await t.wait()
