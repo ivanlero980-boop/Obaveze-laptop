@@ -228,6 +228,30 @@ async def move_my_obligation_to_meeting(t: Ctx):
     check(y["Status"] == "Otvoreno" and await t.ev("S.items.some(x=>x.AgendaStavka&&x.PovezanaAkcijaID===2)"), "delegirana obaveza nije ostala otvorena kao follow-up")
 
 @test
+async def delete_meeting_or_series_with_moved_topic(t: Ctx):
+    """v125: deleting a meeting (only unprocessed topics) or a series with queued topics offers to bring moved obligations back."""
+    ser = [{"ID": 3, "Naziv": "Projekt X", "Status": "Aktivan", "Ucesnici": []}]
+    meets = [dict(MEET, ID=1, Naslov="Otkazani ad hoc", Datum=d(2)), dict(MEET, ID=2, Naslov="Održan", Datum=d(-1))]
+    items = [A(1, "Za ad hoc", "Ivan", d(1)), A(2, "Za seriju", "Ivan", d(4)), dict(TOPIC, ID=30, KolegijumID=2, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])]
+    await t.load(state(items, meets, ser))
+    await t.ev("actionToMeeting(1)"); await t.wait(); await t.pg.click('[data-at-meeting="1"]'); await t.wait()
+    await t.ev("actionToMeeting(2)"); await t.wait(); await t.pg.click('[data-at-series="3"]'); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.PrebacenoNaTemuID).length") == 2, "obaveze nisu premještene")
+    await t.ev("meetingDialog(1)"); await t.wait(); await t.pg.click("#kmDelete"); await t.wait()
+    check(await t.pg.is_checked("#rtRestore"), "brisanje sastanka ne nudi vraćanje obaveze")
+    await t.pg.click("#rtYes"); await t.wait(300)
+    check(await t.ev("!meetingById(1)") and await t.ev("S.items.find(x=>x.ID===1).Status") == "Otvoreno", "sastanak nije obrisan ili obaveza nije vraćena")
+    check(await t.ev("!S.items.some(x=>x.AgendaStavka&&x.KolegijumID===1)"), "teme obrisanog sastanka su ostale")
+    await t.ev("closeDlg();seriesDialog(3)"); await t.wait(); await t.pg.click("#seriesDelete"); await t.wait()
+    await t.pg.uncheck("#rtRestore"); await t.pg.click("#rtYes"); await t.wait(300)
+    x2 = await t.ev("S.items.find(x=>x.ID===2)")
+    check(await t.ev("!seriesById(3)") and x2["Status"] == "Završeno" and "tema obrisana" in x2["ZavrsniKomentar"], f"serija/obaveza posle brisanja: {x2}")
+    check(await t.ev("!S.items.some(x=>x.SerijaID===3&&x.AgendaStavka)"), "teme obrisane serije su ostale")
+    await t.ev("closeDlg();meetingDialog(2)"); await t.wait()
+    if await t.pg.locator("#kmDelete").count(): await t.pg.click("#kmDelete"); await t.wait()
+    check(await t.ev("!!meetingById(2)"), "sastanak sa zapisom je obrisan")
+
+@test
 async def kpi_and_detail_open(t: Ctx):
     await t.load(state([A(1, "Kasni", "Ivan", d(-2), PrenosBroj=2)]))
     strip = await t.pg.inner_text(".wkKpis")

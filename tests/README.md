@@ -34,6 +34,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | close_week_snapshot_and_report | Zatvaranje nedjelje (Završeno / Sljedeća / Novi rok / Otkaži), zapis se ne mijenja naknadno, PDF izvještaj |
 | week_layout_calm | Red delegiranja pokazuje ko i kako, broj zatvorenih sastanaka, „Zatvori nedjelju“ istaknuto tek od petka |
 | move_my_obligation_to_meeting | Moja obaveza na sastanku: ishod „Prebačeno u temu“ (nije otkazano, ne ulazi u realizaciju); brisanje teme vraća obavezu; delegirana ostaje follow-up |
+| delete_meeting_or_series_with_moved_topic | Brisanje sastanka (samo neobrađene teme) ili serije sa temama na čekanju nudi vraćanje premještenih obaveza; sastanak sa zapisom se ne briše |
 | kpi_and_detail_open | Pokazatelji su prisutni (bez ukinutog), detalj se otvara sa stavkama |
 | live_meeting_flow | Tema → diskusija → zaključci i zadaci kao jedna lista (1.1, 1.2), dodjela odgovornog, uklanjanje |
 | live_reorder_conclusions | Promjena redoslijeda zaključaka uživo (dugmad i Alt+Shift+↑/↓); brojevi, zadatak i zapisnik prate |
