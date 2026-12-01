@@ -303,9 +303,29 @@ async def preparation_shows_open_items_per_person(t: Ctx):
     await t.load(state(items, meets))
     await t.ev("meetingDialog(7)"); await t.wait()
     body = await t.pg.inner_text("#dlgBody")
-    for s in ["Otvoreno sa učesnicima", "Premija po kanalu", "Analiza AO", "Odgovoriti Sanji"]: check(s in body, f"u pripremi nedostaje: {s}")
+    for s in ["Za follow-up", "Premija po kanalu", "Analiza AO", "Odgovoriti Sanji"]: check(s in body, f"u pripremi nedostaje: {s}")
     await t.pg.click('[data-prep-agenda="2"]'); await t.wait()
     check(await t.ev("S.items.filter(x=>x.AgendaStavka&&x.KolegijumID===7&&x.PovezanaAkcijaID===2).length") == 1, "'→ na agendu' ne pravi povezanu temu")
+
+@test
+async def meeting_screen_by_phase(t: Ctx):
+    """v115: one main action per phase, agenda first with inline add, previous-meeting actions shown once."""
+    ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": ["Marko Petrović"]}]
+    meets = [{"ID": 5, "SerijaID": 1, "Datum": d(-7), "Ucesnici": ["Marko Petrović"], "Status": "Završen"},
+             {"ID": 6, "SerijaID": 1, "Datum": d(-1), "Ucesnici": ["Marko Petrović"], "Status": "Aktivan"},
+             {"ID": 7, "SerijaID": 1, "Datum": d(3), "Ucesnici": ["Marko Petrović"], "Status": "Aktivan"}]
+    await t.load(state([A(1, "Analiza racija", "Marko Petrović", d(-2), KolegijumID=5, SerijaID=1)], meets, ser))
+    await t.ev("meetingDialog(7)"); await t.wait()
+    body = await t.pg.inner_text("#dlgBody")
+    check(await t.pg.locator("#meetingLive.pri").count() == 1 and "Pošalji agendu" in body, "priprema nema 'Vodi uživo' kao glavno dugme")
+    check("Podijeli zaključke" not in body and "Akcije sa prethodnog sastanka" not in body, "stari elementi su i dalje na ekranu")
+    check(body.count("Analiza racija") == 1 and "sa prošlog sastanka" in body, "akcija sa prošlog sastanka nije prikazana tačno jednom")
+    await t.pg.fill("#mdNewTopic", "Budžet 2027"); await t.pg.press("#mdNewTopic", "Enter"); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.AgendaStavka&&x.KolegijumID===7).map(x=>x.Zadatak)") == ["Budžet 2027"], "nova tema nije dodata na agendu")
+    await t.ev("closeDlg();meetingDialog(6)"); await t.wait()
+    check(await t.pg.locator("#kmFinish.pri").count() == 1, "održan sastanak nema 'Završi sastanak' kao glavno dugme")
+    await t.ev("closeDlg();meetingDialog(5)"); await t.wait()
+    check(await t.pg.locator("#sendMinutes.pri").count() == 1, "zatvoren sastanak nema 'Pošalji zapisnik' kao glavno dugme")
 
 @test
 async def sidebar_series_submenu_toggles(t: Ctx):

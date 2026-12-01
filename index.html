@@ -557,9 +557,6 @@ nav button.on:after{
   .sheet .minutesFreeText{min-height:110px}
 
   /* Sastanak: agenda lijevo, akcije desno */
-  .meetingCols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:4px}
-  .meetingColSide{padding-left:22px;border-left:1px solid var(--line)}
-  .meetingColSide .meetingActionsHead{margin-top:18px}
   .meetingAddGrid{grid-template-columns:repeat(3,minmax(0,180px))}
   .sheet .meetingKpis{max-width:560px}
 
@@ -600,20 +597,15 @@ nav button.on:after{
 
   /* Forme: uži panel; sastanak i tema: široki radni prostor */
   dialog{width:min(780px,calc(100vw - 260px))}
-  dialog:has(.meetingCols),dialog:has(.topicWorkspace){width:calc(100vw - 232px)}
+  dialog:has(.mdCols),dialog:has(.topicWorkspace){width:calc(100vw - 268px)}
   dialog:has(.proMinutesPreview),dialog:has(.minutesPreview){width:min(980px,calc(100vw - 260px))}
 
   /* Sastanak: kompaktno zaglavlje */
-  .meetingTopActions{display:flex;gap:8px;align-items:stretch;margin-top:10px}
-  .meetingTopActions .btnrow{margin-top:0!important;flex:2;max-width:none}
-  .meetingTopActions #meetingMinutes{margin-top:0!important;width:auto;flex:1}
   .sheet .meetingKpis{display:flex;gap:8px;max-width:none;margin:12px 0 0!important}
   .sheet .meetingKpis .kpi{display:flex;align-items:baseline;gap:8px;padding:6px 12px;border-radius:10px;box-shadow:none}
   .sheet .meetingKpis .num{font-size:var(--fs-section);margin:0}
   .sheet .seriesReview{margin:10px 0 0;padding:9px 12px}
   .meetingAddGrid{margin-top:10px}
-  .meetingCols{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
-  .meetingColMain .list,.meetingColSide .list{gap:7px}
 
   /* Tema: agenda sastanka lijevo, tema desno */
   .topicWorkspace{display:grid;grid-template-columns:290px minmax(0,1fr);gap:28px;align-items:start;min-height:100%}
@@ -736,7 +728,6 @@ body.liveMode #view{max-width:none}
 #meetingLive{white-space:nowrap}
 @media(max-width:1180px){.liveBody{grid-template-columns:240px minmax(0,1fr)}.liveMinutes{display:none}}
 @media(max-width:760px){.liveBody{grid-template-columns:1fr}.liveAgenda{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.liveMain{padding:16px}}
-@media (min-width:1024px){.meetingTopActions #meetingLive{margin-top:0!important;width:auto;flex:1}}
 
 /* v72: nacrti */
 .isDraft{border-color:var(--warn);background:var(--amber-soft)}
@@ -872,10 +863,6 @@ body.liveMode #view{max-width:none}
   .mtgSeries{border-color:var(--line)}
   .mtgSer.on{background:var(--accent-fill);border-color:transparent}
   /* sastanak: jedna glavna komanda */
-  .meetingTopActions{gap:8px;margin-top:12px;flex-wrap:wrap}
-  .meetingTopActions .btnrow{flex:0 0 auto;gap:8px}
-  .meetingTopActions .btn{flex:0 0 auto!important;width:auto!important;padding:8px 13px;font-size:var(--fs-row);border-radius:8px}
-  .meetingTopActions #meetingLive{margin-left:auto;padding:9px 18px;font-weight:600}
   .sheet .meetingKpis{gap:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
   .sheet .meetingKpis .kpi{background:none;border:0;padding:0}
   .sheet .meetingKpis .xs{letter-spacing:.02em;text-transform:none;font-size:var(--fs-sub);font-weight:500}
@@ -1221,11 +1208,56 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .lcMove button{width:24px;height:15px;padding:0;border:1px solid var(--line);background:#fff;border-radius:4px;font-size:10px;line-height:1;color:var(--text);cursor:pointer}
 .lcMove button:hover:not(:disabled){border-color:var(--green);color:var(--green-deep)}
 .lcMove button:disabled{opacity:.35;cursor:default}
+/* v115: ekran sastanka po fazama */
+.mdHead{display:flex;align-items:flex-start;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line-soft);margin-bottom:18px}
+.mdTitle{flex:1;min-width:0}
+.mdKicker{display:flex;white-space:nowrap;align-items:center;gap:8px;font-size:var(--fs-caption);color:var(--mute);margin-bottom:2px}
+.mdPhase{display:inline-block;white-space:nowrap;padding:1px 8px;border-radius:999px;font-size:var(--fs-micro);font-weight:600;background:var(--line-soft);color:var(--text)}
+.mdPhase.prep{background:var(--accent-fill);color:var(--green-deep)}.mdPhase.held{background:var(--red-soft,#f7e6e3);color:#a24a3f}
+.mdTitle h2{font-size:var(--fs-title);margin:0}
+.mdTitle h2:focus,.mdTitle h2:focus-visible{outline:none!important}
+.mdMeta{font-size:var(--fs-sub);color:var(--mute);margin-top:4px}
+.mdMeta .seriesLink{font-size:var(--fs-sub)}
+.mdActions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.mdActions .btn{width:auto;height:36px;padding:0 14px;font-size:var(--fs-sub);margin:0}
+.mdActions .mdClose{width:36px;padding:0}
+.mdCols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1100px){.mdCols{grid-template-columns:1fr}}
+.mdSecHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.mdSecHead h3{margin:0;font-size:var(--fs-body);font-weight:650}
+.mdSecHead span{font-size:var(--fs-caption);color:var(--mute)}
+.mdSecHead .sectionLink{font-size:var(--fs-caption)}
+.mdTopic{background:#fff;border:1px solid #e4e9e6;border-radius:12px;padding:12px 16px;margin-bottom:8px;cursor:pointer}
+.mdTopic:hover{border-color:var(--accent-3)}
+.mdTopicHead{display:flex;align-items:baseline;gap:10px}
+.mdTopicHead b{flex:1;min-width:0;font-size:var(--fs-body);font-weight:600}
+.mdNo{flex:0 0 auto;min-width:18px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.mdChips{display:flex;gap:4px;flex-wrap:wrap}.mdChips .chip{font-size:var(--fs-micro)}
+.mdDisc{margin:6px 0 0 28px;font-size:var(--fs-sub);color:var(--text)}
+.mdPts{margin:8px 0 0 28px;border-top:1px solid var(--line-soft)}
+.mdPt{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line-soft);font-size:var(--fs-sub)}
+.mdPt:last-child{border-bottom:0}
+.mdPtNo{flex:0 0 28px;color:var(--green-deep);font-weight:600;font-variant-numeric:tabular-nums}
+.mdPtText{flex:1;min-width:0}
+.mdPtWho{white-space:nowrap;color:var(--mute)}
+.mdTopic.agendaUnprocessed{border-left:3px solid var(--amber)}
+.mdAddTopic{display:flex;align-items:center;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:4px 14px;background:#fff}
+.mdAddTopic input{flex:1;border:0!important;box-shadow:none!important;outline:0!important;background:transparent;padding:8px 0;font-size:var(--fs-body)}
+.mdAddTopic:focus-within{border-color:var(--green);border-style:solid}
+.mdAddTopic .sectionLink{font-size:var(--fs-caption);white-space:nowrap}
+.mdAside{display:flex;flex-direction:column;gap:20px}
+.prepRow.done .prepMain b{color:#8a938e;text-decoration:line-through;font-weight:500}
+.fuPrev{font-style:normal;color:var(--green-deep);font-weight:600}
+.fuDone summary{padding:9px 16px;border-top:1px solid var(--line-soft);font-size:var(--fs-caption);color:var(--mute);cursor:pointer}
+.fuSer{font-size:var(--fs-caption);color:var(--mute);margin:2px 4px 0}.fuSer b{color:var(--ink);font-weight:650}.fuSer b.bad{color:#a24a3f}
+.mdFoot{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.mdFoot .linkBtn{font-size:var(--fs-sub);color:var(--mute)}
+.mdFoot .linkBtn.danger{color:#a24a3f;margin-left:auto}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v114 · 01.12.2026.";
+const APP_VERSION="v115 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2154,19 +2186,6 @@ function prepPersonData(m,name){
  const mine=open.filter(x=>isMe(x.Odgovoran)&&Number(x.KolegijumID)!==Number(m.ID)&&((x.Izvor==="1-1"&&nameMatch(x["Detalj izvora"],name))||nameMatch(x["Detalj izvora"],name))).sort((a,b)=>(a.Rok||"9").localeCompare(b.Rok||"9"));
  return {theirs,mine};
 }
-function prepPeopleCount(m){return prepPeople(m).filter(n=>{const d=prepPersonData(m,n);return d.theirs.length||d.mine.length}).length}
-function prepPeopleHTML(m){
- const onAgenda=new Set(meetingItems(m.ID).filter(x=>x.Tip==="Beleška"&&x.AgendaStavka&&x.PovezanaAkcijaID).map(x=>Number(x.PovezanaAkcijaID)));
- const verdict=x=>{if(!x.Rok)return ["",""];const k=daysTo(x.Rok);return k<0?[`kasni ${-k} d`,"bad"]:k===0?["danas","mid"]:[wkShort(x.Rok),""]};
- const srcOf=x=>{const mm=x.KolegijumID?meetingById(x.KolegijumID):null;return mm?`sa sastanka: ${meetingLabel(mm).replace(/<[^>]+>/g,"")}`:(delegLabel(x)||"")};
- const row=x=>{const [v,c]=verdict(x);return `<div class="prepRow" data-prep-item="${x.ID}"><button class="wkCheck" data-prep-done="${x.ID}" aria-label="Označi kao završeno"></button><div class="prepMain"><b>${esc(x.Zadatak)}</b>${srcOf(x)?`<span>${esc(srcOf(x))}</span>`:""}</div>${onAgenda.has(Number(x.ID))?`<span class="prepOn">na agendi</span>`:`<button class="prepAdd" data-prep-agenda="${x.ID}">→ na agendu</button>`}<span class="kpiVerdict ${c}">${esc(v)}</span></div>`};
- const blocks=prepPeople(m).map(n=>{const d=prepPersonData(m,n);if(!d.theirs.length&&!d.mine.length)return "";const late=d.theirs.filter(x=>x.Rok&&x.Rok<today()).length;
-  return `<div class="prepPerson"><div class="prepHead"><b>${esc(n)}</b><span>${d.theirs.length} otvoreno kod ${esc(n.split(" ")[0])}${late?` · <em>${late} kasni</em>`:""}${d.mine.length?` · ${d.mine.length} duguješ ti`:""}</span></div>
-   ${d.theirs.map(row).join("")}
-   ${d.mine.length?`<div class="prepSub">Ti duguješ — obaveze kojima je izvor ${esc(n)}</div>${d.mine.map(row).join("")}`:""}</div>`}).join("");
- if(!blocks)return "";
- return `<section class="prepSection"><div class="sectionHead" style="margin-top:18px"><h2>Otvoreno sa učesnicima</h2><span class="sm mute">sve što je otvoreno, odakle god da je došlo</span></div>${blocks}</section>`;
-}
 function confirmRemoveConclusion(cid){
  const la=S.items.filter(a=>a.Tip==="Akcija"&&Number(a.ZakljucakID)===Number(cid));
  if(!la.length)return confirm("Ukloniti ovaj zaključak?");
@@ -2895,94 +2914,88 @@ function seriesReviewData(m){
  const doneSince=previous?actions.filter(x=>x.Status==="Završeno"&&x.ZavrsenDatum&&x.ZavrsenDatum>=previous.Datum).sort((a,b)=>(b.ZavrsenDatum||"").localeCompare(a.ZavrsenDatum||"")):[];
  return {previous,previousActions,late,open:current,done:doneSince};
 }
-function seriesReviewHTML(m){
- const r=seriesReviewData(m);if(!r)return"";
- const row=x=>`<div class="seriesReviewItem" data-review-action="${x.ID}"><div class="row between" style="gap:10px"><div class="grow"><b>${esc(x.Zadatak)}</b><div class="sm mute">${esc(x.Odgovoran||"—")}${x.Rok?` · rok ${esc(fmtDate(x.Rok))}`:""}</div></div><span class="chip">${esc(actionStatusLabel(x))}</span></div></div>`;
- const group=(title,arr)=>arr.length?`<details class="seriesReviewList"><summary><b>${title}</b> · ${arr.length}</summary><div>${arr.map(row).join("")}</div></details>`:"";
- return `<div class="seriesReview">
-  <div><b>${r.previous?"Akcije sa prethodnog sastanka":"Realizacija serije"}</b><div class="sm mute">${r.previous?`${esc(fmtDate(r.previous.Datum))} · presjek šta je završeno, otvoreno i kasni`:"Nema prethodnog termina ove serije."}</div></div>
-  ${r.previous?`<div class="seriesReviewList">${r.previousActions.length?r.previousActions.map(row).join(""):`<div class="empty" style="margin-top:8px">Prethodni sastanak nije imao akcije.</div>`}</div>`:""}
-  <details style="margin-top:10px"><summary><b>Stanje cijele serije</b></summary>
-   <div class="seriesReviewGrid"><div class="seriesReviewStat"><b>${r.late.length}</b><span class="xs">Kasni</span></div><div class="seriesReviewStat"><b>${r.open.length}</b><span class="xs">Otvoreno</span></div><div class="seriesReviewStat"><b>${r.done.length}</b><span class="xs">Završeno od prošlog</span></div></div>
-   ${group("Kasni",r.late)}${group("Otvoreno",r.open)}${group("Završeno od prethodnog termina",r.done)}
-  </details>
- </div>`;
+function meetingPhase(m){
+ if(m.Status==="Završen")return "closed";
+ const T=today();if((m.Datum||"")>T)return "prep";
+ if((m.Datum||"")<T)return "held";
+ return meetingItems(m.ID).some(x=>x.Tip==="Akcija"||(x.Zakljucci||[]).length||x.IzDiskusije||x.Obradjeno)?"held":"prep";
+}
+function followUpHTML(m){
+ const r=m.SerijaID?seriesReviewData(m):null,prevId=r?.previous?Number(r.previous.ID):null;
+ const onAgenda=new Set(meetingItems(m.ID).filter(x=>x.Tip==="Beleška"&&x.AgendaStavka&&x.PovezanaAkcijaID).map(x=>Number(x.PovezanaAkcijaID)));
+ const verdict=x=>{if(x.Status==="Završeno")return ["završeno","ok"];if(!x.Rok)return ["",""];const k=daysTo(x.Rok);return k<0?[`kasni ${-k} d`,"bad"]:k===0?["danas","mid"]:[wkShort(x.Rok),""]};
+ const srcOf=x=>{if(prevId&&Number(x.KolegijumID)===prevId)return "";const mm=x.KolegijumID?meetingById(x.KolegijumID):null;return mm?`sa sastanka ${wkShort(mm.Datum).replace(/^\S+ /,"")}`:(delegLabel(x)||"")};
+ const row=(x,who)=>{const [v,c]=verdict(x),open=x.Status!=="Završeno";return `<div class="prepRow${open?"":" done"}" data-prep-item="${x.ID}">${open?`<button class="wkCheck" data-prep-done="${x.ID}" aria-label="Označi kao završeno"></button>`:`<span class="wkCheck on" aria-hidden="true">✓</span>`}<div class="prepMain"><b>${esc(x.Zadatak)}</b><span>${[who?esc(x.Odgovoran||""):"",prevId&&Number(x.KolegijumID)===prevId?'<em class="fuPrev">sa prošlog sastanka</em>':"",esc(srcOf(x))].filter(Boolean).join(" · ")}</span></div>${!open?"":onAgenda.has(Number(x.ID))?`<span class="prepOn">na agendi</span>`:`<button class="prepAdd" data-prep-agenda="${x.ID}">→ na agendu</button>`}<span class="kpiVerdict ${c}">${esc(v)}</span></div>`};
+ const shown=new Set();
+ const blocks=prepPeople(m).map(n=>{const d=prepPersonData(m,n);if(!d.theirs.length&&!d.mine.length)return "";d.theirs.forEach(x=>shown.add(x.ID));d.mine.forEach(x=>shown.add(x.ID));const late=d.theirs.filter(x=>x.Rok&&x.Rok<today()).length;
+  return `<div class="prepPerson"><div class="prepHead"><b>${esc(n)}</b><span>${d.theirs.length} otvoreno${late?` · <em>${late} kasni</em>`:""}${d.mine.length?` · ${d.mine.length} duguješ ti`:""}</span></div>${d.theirs.map(x=>row(x,false)).join("")}${d.mine.length?`<div class="prepSub">Ti duguješ</div>${d.mine.map(x=>row(x,false)).join("")}`:""}</div>`}).join("");
+ const prevRest=r?.previous?r.previousActions.filter(x=>!shown.has(x.ID)):[];
+ const prevOpen=prevRest.filter(x=>x.Status!=="Završeno"),prevDone=prevRest.filter(x=>x.Status==="Završeno");
+ const prevBlock=prevOpen.length||prevDone.length?`<div class="prepPerson"><div class="prepHead"><b>Sa prošlog sastanka</b><span>${esc(fmtDate(r.previous.Datum))}${prevDone.length?` · ${prevDone.length} završeno`:""}</span></div>${prevOpen.map(x=>row(x,true)).join("")}${prevDone.length?`<details class="fuDone"><summary>Završeno od prošlog sastanka · ${prevDone.length}</summary>${prevDone.map(x=>row(x,true)).join("")}</details>`:""}</div>`:"";
+ const serLine=r?`<div class="fuSer">Cijela serija: <b class="${r.late.length?"bad":""}">${r.late.length}</b> kasni · <b>${r.open.length}</b> otvoreno${r.previous?` · <b>${r.done.length}</b> završeno od prošlog termina`:""}</div>`:"";
+ if(!blocks&&!prevBlock)return `<div class="empty">Nema otvorenih stvari sa učesnicima ni sa prošlog sastanka.</div>${serLine}`;
+ return blocks+prevBlock+serLine;
 }
 function meetingDialog(id){
  const m=meetingById(id);if(!m)return;
- const linked=meetingItems(id), openA=meetingActions(id).slice().sort(attentionSort), allA=linked.filter(x=>x.Tip==="Akcija"), done=allA.filter(x=>x.Status==="Završeno").length;
+ const linked=meetingItems(id), openA=meetingActions(id).slice().sort(attentionSort);
  const allNotes=linked.filter(x=>x.Tip==="Beleška"&&x.Status!=="Arhivirana");
  const agenda=allNotes.filter(x=>x.AgendaStavka).slice().sort((a,b)=>(a.ID||0)-(b.ID||0));
  const meetingNotes=allNotes.filter(x=>!x.AgendaStavka).slice().sort((a,b)=>(a.ID||0)-(b.ID||0));
- const late=openA.filter(x=>daysTo(x.Rok)<0), todayA=openA.filter(x=>x.Rok===today()), week=openA.filter(x=>daysTo(x.Rok)>=1&&daysTo(x.Rok)<=7), later=openA.filter(x=>daysTo(x.Rok)>7);
- const group=(title,arr)=>arr.length?`<div class="meetingGroup"><div class="projectActionHead"><span>${title}</span><span>${arr.length}</span></div><div class="list">${arr.map(taskCard).join("")}</div></div>`:"";
  const ser=m.SerijaID?seriesById(m.SerijaID):null;
- const finished=m.Status==="Završen";
- const agendaCard=n=>{
-  const rel=agendaRelatedItems(n.ID),processed=agendaProcessed(n),transferred=!!n.PrenesenoNaSastanakID;
-  const a=rel.filter(x=>x.Tip==="Akcija").length,p=rel.filter(x=>x.Tip==="Projekat").length;
-  const cls=transferred?" agendaTransferred":(!processed?" agendaUnprocessed":"");
-  return `<div class="card tight${cls}" data-meeting-note="${n.ID}"><b>${esc(n.Zadatak)}</b>${n.Zakljucak?`<div class="agendaConclusion">${esc(n.Zakljucak)}</div>`:""}${n.IzDiskusije?`<div class="sm mute" style="margin-top:5px"><i>${esc(n.IzDiskusije)}</i></div>`:""}<div class="agendaMeta">${processed?`<span class="chip">Obrađeno</span>`:`<span class="chip">Bez ishoda</span>`}${a?`<span class="chip">${a} ${a===1?"akcija":"akcije"}</span>`:""}${n.PovezaniProjekatID&&projectById(n.PovezaniProjekatID)?`<span class="chip projChip">${esc(projectLabel(projectById(n.PovezaniProjekatID)))}</span>`:p?`<span class="chip">${p} ${p===1?"projekat":"projekta"}</span>`:""}${n.PrenesiDalje&&!transferred?`<span class="chip">Prenesi dalje</span>`:""}${transferred?`<span class="chip">Preneseno · ${esc(fmtDate(meetingById(n.PrenesenoNaSastanakID)?.Datum||""))}</span>`:""}${n.PrenosOdluka==="Ne prenosi"&&!processed?`<span class="chip">Nije preneseno</span>`:""}</div></div>`;
+ const phase=meetingPhase(m),finished=phase==="closed";
+ const phaseLbl={prep:"priprema",held:"održan, nije zatvoren",closed:"zatvoren"}[phase];
+ const chip=t=>`<span class="chip">${t}</span>`;
+ const agendaCard=(n,k)=>{
+  const processed=agendaProcessed(n),transferred=!!n.PrenesenoNaSastanakID,pts=topicPoints(n,k+1),rel=agendaRelatedItems(n.ID),p=rel.filter(x=>x.Tip==="Projekat").length;
+  const pr=n.PovezaniProjekatID&&projectById(n.PovezaniProjekatID);
+  const chips=[phase!=="prep"&&!processed&&!transferred?chip("bez ishoda"):"",pr?`<span class="chip projChip">${esc(projectLabel(pr))}</span>`:p?chip(`${p} ${p===1?"projekat":"projekta"}`):"",n.PrenesiDalje&&!transferred?chip("prenosi se dalje"):"",transferred?chip(`preneseno · ${esc(fmtDate(meetingById(n.PrenesenoNaSastanakID)?.Datum||""))}`):"",n.PrenosOdluka==="Ne prenosi"&&!processed?chip("nije preneseno"):"",n.PovezanaAkcijaID?chip("follow-up"):""].filter(Boolean).join("");
+  const cls=transferred?" agendaTransferred":(phase!=="prep"&&!processed?" agendaUnprocessed":"");
+  return `<div class="mdTopic${cls}" data-meeting-note="${n.ID}"><div class="mdTopicHead"><span class="mdNo">${k+1}</span><b>${esc(n.Zadatak)}</b>${chips?`<span class="mdChips">${chips}</span>`:""}</div>
+   ${n.IzDiskusije?`<div class="mdDisc">${discHTML(n.IzDiskusije)}</div>`:""}
+   ${pts.length?`<div class="mdPts">${pts.map(q=>`<div class="mdPt"><span class="mdPtNo">${q.no}</span><span class="mdPtText">${esc(q.text)}</span>${q.owner?`<span class="mdPtWho">${esc(q.owner)}${q.due?` · ${esc(q.due)}`:""}${q.done?" · ✓":""}</span>`:""}</div>`).join("")}</div>`:""}
+  </div>`;
  };
- navOpen(`<div class="row between"><div><h2>${ser?esc(seriesFullName(ser)):esc(m.Naslov||"Sastanak")}</h2><div class="sm mute">${esc(fmtDate(m.Datum))}${finished?" · Završen":""}</div></div><button class="btn" id="kdc">×</button></div>
-  <div class="row" style="gap:14px;align-items:center;flex-wrap:wrap">
-   ${ser?`<button class="seriesLink" id="openSeries">Prikaži seriju ›</button>`:""}
-   ${m.Napomena?`<button class="seriesLink" id="openMeetingNote">Napomena ›</button>`:""}
-  </div>
-  <div class="sm" style="margin-top:8px"><span class="mute">Učesnici:</span> ${esc(participantText(m.Ucesnici)||"—")} <span class="mute">· Sistem:</span> ${esc(meetingSystem(m))}</div>
-  <div class="meetingTopActions"><div class="btnrow" style="margin-top:10px"><button class="btn grow" id="shareAgenda">Podijeli agendu</button><button class="btn grow" id="shareConclusions">Podijeli zaključke</button><button class="btn grow" id="sendMinutes">Pošalji zapisnik</button></div>
-  <button class="btn ${isDesktop()&&!finished?"":"pri"}" style="width:100%;margin-top:8px" id="meetingMinutes">Pregled zapisnika</button>${isDesktop()&&!finished?`<button class="btn pri" style="width:100%;margin-top:8px" id="meetingLive">▶ Vodi uživo</button>`:""}</div>
-  <div class="kpis meetingKpis" style="margin-top:14px">
-   <div class="kpi"><div class="xs">Akcije</div><div class="num">${allA.length}</div></div>
-   <div class="kpi"><div class="xs">Završeno</div><div class="num">${done}</div></div>
-   <div class="kpi"><div class="xs">Otvoreno</div><div class="num">${openA.length}</div></div>
-   <div class="kpi"><div class="xs">Kasni</div><div class="num">${late.length}</div></div>
-  </div>
-  ${!finished&&prepPeopleCount(m)===1?prepPeopleHTML(m):""}
-  ${ser&&!finished?seriesReviewHTML(m):""}
-  ${!finished&&prepPeopleCount(m)>1?prepPeopleHTML(m):""}
-  ${!finished?`<div class="meetingAddGrid">
-   <button class="btn pri" id="kmAddAgenda">+ Agenda</button>
-   <button class="btn" id="kmAddAction">+ Akcija</button>
-   <button class="btn" id="kmAddNote">+ Beleška</button>
-  </div>`:""}
-  <div class="meetingCols"><div class="meetingColMain">
-  <div class="sectionHead" style="margin-top:18px"><h2>Agenda</h2><div class="row"><span class="countBadge">${agenda.length}</span>${!finished?`<button class="sectionLink" id="kmManageAgenda">Uredi agendu</button>`:""}</div></div>
-  ${agenda.length?`<div class="list">${agenda.map(agendaCard).join("")}</div>`:`<div class="empty">Nema stavki agende.</div>`}
-  ${meetingNotes.length?`<div class="sectionHead"><h2>Beleške</h2><span class="countBadge">${meetingNotes.length}</span></div><div class="list">${meetingNotes.map(n=>`<div class="card tight" data-meeting-note="${n.ID}"><b>${esc(n.Zadatak)}</b></div>`).join("")}</div>`:""}
-  </div><div class="meetingColSide">
-  <div class="sectionHead meetingActionsHead"><h2>Akcije</h2></div>
-  ${group("Kasni",late)}${group("Danas",todayA)}${group("Dospijeva u narednih 7 dana",week)}${group("Kasnije",later)}${!openA.length?`<div class="empty">Nema otvorenih akcija sa ovog sastanka.</div>`:""}
-  </div></div>
-  ${finished&&ser?`<button class="btn pri" style="width:100%;margin-top:18px" id="kmNextMeeting">Zakaži sljedeći sastanak iste serije</button>`:""}
-  ${!finished?`<button class="btn pri" style="width:100%;margin-top:18px" id="kmFinish">Završi sastanak</button>`:""}
-  <div class="btnrow" style="margin-top:8px"><button class="btn grow" id="kmEdit">Uredi sastanak</button>${finished?`<button class="btn grow" id="kmReopen">Ponovo otvori</button>`:`<button class="btn danger grow" id="kmDelete">Obriši</button>`}</div>`,`meeting:${id}`,{refresh:()=>meetingDialog(id)});
- $("#kdc").onclick=navBack;
- if($("#openSeries"))$("#openSeries").onclick=()=>seriesDialog(m.SerijaID);
- if($("#openMeetingNote"))$("#openMeetingNote").onclick=()=>meetingNoteDialog(m.ID);
- $("#shareAgenda").onclick=()=>shareText(`${ser?.Naziv||m.Naslov||"Sastanak"} — agenda`,meetingAgendaText(m));
- if($("#sendMinutes"))$("#sendMinutes").onclick=()=>sendMinutesDialog(m.ID);
- $("#shareConclusions").onclick=()=>shareText(`${ser?.Naziv||m.Naslov||"Sastanak"} — zaključci`,meetingConclusionsText(m));
- $("#meetingMinutes").onclick=()=>meetingMinutesDialog(m.ID);
- if($("#meetingLive"))$("#meetingLive").onclick=()=>startLive(m.ID);
- if($("#kmAddAgenda"))$("#kmAddAgenda").onclick=()=>agendaDialog(m.ID);
- if($("#kmManageAgenda"))$("#kmManageAgenda").onclick=()=>agendaManageDialog(m.ID);
- $("#kmEdit").onclick=()=>editMeeting(m);
- if($("#kmAddAction"))$("#kmAddAction").onclick=()=>editItem(null,"Akcija",{KolegijumID:m.ID,SerijaID:m.SerijaID||null,Oblast:"Poslovno",Sistem:meetingSystem(m)});
- if($("#kmAddNote"))$("#kmAddNote").onclick=()=>editItem(null,"Beleška",{KolegijumID:m.ID,SerijaID:m.SerijaID||null,Oblast:"Poslovno",AgendaStavka:false});
- if($("#kmFinish"))$("#kmFinish").onclick=()=>finishMeetingDialog(m.ID);
+ const taskRow=x=>{const k=x.Rok?daysTo(x.Rok):null,[v,c]=k===null?["",""]:k<0?[`kasni ${-k} d`,"bad"]:k===0?["danas","mid"]:[wkShort(x.Rok),""];return `<div class="prepRow" data-prep-item="${x.ID}"><button class="wkCheck" data-prep-done="${x.ID}" aria-label="Označi kao završeno"></button><div class="prepMain"><b>${esc(x.Zadatak)}</b><span>${esc(x.Odgovoran||"")}</span></div><span class="kpiVerdict ${c}">${esc(v)}</span></div>`};
+ const primary=phase==="prep"?(isDesktop()?`<button class="btn pri" id="meetingLive">▶ Vodi uživo</button>`:""):phase==="held"?`<button class="btn pri" id="kmFinish">Završi sastanak</button>`:`<button class="btn pri" id="sendMinutes">Pošalji zapisnik</button>`;
+ const secondary=[phase==="prep"?`<button class="btn" id="shareAgenda">Pošalji agendu</button>`:"",phase==="held"&&isDesktop()?`<button class="btn" id="meetingLive">▶ Nastavi uživo</button>`:"",phase!=="prep"?`<button class="btn" id="meetingMinutes">Zapisnik</button>`:"",phase==="held"?`<button class="btn" id="sendMinutes">Pošalji zapisnik</button>`:"",finished&&ser?`<button class="btn" id="kmNextMeeting">Zakaži sljedeći</button>`:""].filter(Boolean).join("");
+ const follow=!finished?`<section class="mdSide"><div class="mdSecHead"><h3>Za follow-up</h3><span>otvoreno sa učesnicima i sa prošlog sastanka</span></div>${followUpHTML(m)}</section>`:"";
+ const tasks=openA.length?`<section class="mdSide"><div class="mdSecHead"><h3>Zadaci sa ovog sastanka</h3><span>${openA.length} otvoreno</span></div><div class="prepPerson">${openA.map(taskRow).join("")}</div></section>`:"";
+ navOpen(`<div class="mdHead"><div class="mdTitle"><div class="mdKicker">${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}. <span class="mdPhase ${phase}">${phaseLbl}</span></div><h2 tabindex="-1" autofocus>${ser?esc(seriesFullName(ser)):esc(m.Naslov||"Sastanak")}</h2>
+   <div class="mdMeta">${esc(participantText(m.Ucesnici)||"bez učesnika")} · ${esc(meetingSystem(m))}${ser?` · <button class="seriesLink" id="openSeries">serija ›</button>`:""}${m.Napomena?` · <button class="seriesLink" id="openMeetingNote">napomena ›</button>`:""}</div></div>
+   <div class="mdActions">${secondary}${primary}<button class="btn mdClose" id="kdc" aria-label="Zatvori">×</button></div></div>
+  <div class="mdCols"><section class="mdMain">
+   <div class="mdSecHead"><h3>Agenda</h3><span>${agenda.length?`${agenda.length} ${plSr(agenda.length,["tema","teme","tema"])}`:""}${!finished&&agenda.length>1?` · <button class="sectionLink" id="kmManageAgenda">uredi redoslijed</button>`:""}</span></div>
+   ${agenda.map(agendaCard).join("")}
+   ${!finished?`<div class="mdAddTopic"><input id="mdNewTopic" placeholder="${agenda.length+1}  Nova tema — Enter" aria-label="Nova tema na agendi"><button class="sectionLink" id="kmAddAgenda">iz beleški…</button></div>`:(agenda.length?"":`<div class="empty">Sastanak nije imao agendu.</div>`)}
+   ${meetingNotes.length?`<div class="mdSecHead" style="margin-top:22px"><h3>Beleške</h3><span>${meetingNotes.length}</span></div>${meetingNotes.map(n=>`<div class="mdTopic" data-meeting-note="${n.ID}"><b>${esc(n.Zadatak)}</b></div>`).join("")}`:""}
+  </section><div class="mdAside">${tasks}${follow}</div></div>
+  <div class="mdFoot"><button class="linkBtn" id="kmEdit">Uredi sastanak</button>${!finished?`<button class="linkBtn" id="kmAddAction">+ Akcija van agende</button><button class="linkBtn" id="kmAddNote">+ Beleška</button>`:""}${finished?`<button class="linkBtn" id="kmReopen">Ponovo otvori</button>`:`<button class="linkBtn danger" id="kmDelete">Obriši sastanak</button>`}</div>`,`meeting:${id}`,{refresh:()=>meetingDialog(id)});
+ const on=(sel,fn)=>{const el=$(sel);if(el)el.onclick=fn};
+ on("#kdc",navBack);
+ on("#openSeries",()=>seriesDialog(m.SerijaID));
+ on("#openMeetingNote",()=>meetingNoteDialog(m.ID));
+ on("#shareAgenda",()=>shareText(`${ser?.Naziv||m.Naslov||"Sastanak"} — agenda`,meetingAgendaText(m)));
+ on("#sendMinutes",()=>sendMinutesDialog(m.ID));
+ on("#meetingMinutes",()=>meetingMinutesDialog(m.ID));
+ on("#meetingLive",()=>startLive(m.ID));
+ on("#kmAddAgenda",()=>agendaDialog(m.ID));
+ on("#kmManageAgenda",()=>agendaManageDialog(m.ID));
+ on("#kmEdit",()=>editMeeting(m));
+ on("#kmAddAction",()=>editItem(null,"Akcija",{KolegijumID:m.ID,SerijaID:m.SerijaID||null,Oblast:"Poslovno",Sistem:meetingSystem(m)}));
+ on("#kmAddNote",()=>editItem(null,"Beleška",{KolegijumID:m.ID,SerijaID:m.SerijaID||null,Oblast:"Poslovno",AgendaStavka:false}));
+ on("#kmFinish",()=>finishMeetingDialog(m.ID));
+ on("#kmNextMeeting",()=>scheduleNextMeeting(m.ID));
+ on("#kmReopen",()=>{m.Status="Aktivan";delete m.ZavrsenDatum;save();norm();render();meetingDialog(m.ID)});
+ on("#kmDelete",()=>{
+   if(linked.length){alert("Sastanak ima povezane stavke i ne može se obrisati.");return}
+   if(confirm("Obriši ovaj sastanak?")){S.meetings=S.meetings.filter(x=>x.ID!==m.ID);save();meetingsDialog()}
+ });
+ const nt=$("#mdNewTopic");if(nt)nt.onkeydown=e=>{if(e.key!=="Enter")return;e.preventDefault();const t=nt.value.trim();if(!t)return;S.items.push(agendaTopicRecord(t,m));save();norm();meetingDialog(m.ID);setTimeout(()=>$("#mdNewTopic")?.focus(),0)};
  $("#dlgBody").querySelectorAll("[data-prep-done]").forEach(b=>b.onclick=e=>{e.stopPropagation();completeActionDialog(Number(b.dataset.prepDone))});
  $("#dlgBody").querySelectorAll("[data-prep-agenda]").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=S.items.find(z=>z.ID===Number(b.dataset.prepAgenda));if(!x)return;S.items.push(agendaTopicRecord(x.Zadatak,m,{PovezanaAkcijaID:x.ID}));save();norm();meetingDialog(m.ID)});
  $("#dlgBody").querySelectorAll("[data-prep-item]").forEach(el=>el.onclick=()=>itemDialog(Number(el.dataset.prepItem)));
- if($("#kmNextMeeting"))$("#kmNextMeeting").onclick=()=>scheduleNextMeeting(m.ID);
- if($("#kmReopen"))$("#kmReopen").onclick=()=>{m.Status="Aktivan";delete m.ZavrsenDatum;save();norm();render();meetingDialog(m.ID)};
- if($("#kmDelete"))$("#kmDelete").onclick=()=>{
-   if(linked.length){alert("Sastanak ima povezane stavke i ne može se obrisati.");return}
-   if(confirm("Obriši ovaj sastanak?")){S.meetings=S.meetings.filter(x=>x.ID!==m.ID);save();meetingsDialog()}
- };
  $("#dlgBody").querySelectorAll("[data-meeting-note]").forEach(b=>b.onclick=()=>noteDialog(Number(b.dataset.meetingNote)));
- $("#dlgBody").querySelectorAll("[data-review-action]").forEach(b=>b.onclick=()=>itemDialog(Number(b.dataset.reviewAction)));
- bindCards($("#dlgBody"));
 }
 function peopleDialog(){
  const ppl=S.people;
@@ -4593,7 +4606,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-114").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-115").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
