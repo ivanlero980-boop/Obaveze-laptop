@@ -13,7 +13,7 @@ Pokretanje:
 
 Opciono: CHROME_PATH=/putanja/do/chrome za sistemski Chrome umjesto Playwright Chromium-a.
 """
-import asyncio, datetime, functools, http.server, json, os, pathlib, sys, threading, traceback
+import asyncio, datetime, functools, http.server, json, os, pathlib, sys, tempfile, threading, traceback
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -399,6 +399,29 @@ async def meetings_list_shows_state(t: Ctx):
     check("čeka zatvaranje" in await t.pg.inner_text("#view"), "zaglavlje ne kaže da sastanak čeka zatvaranje")
     order = await t.ev("[...document.querySelectorAll('#navSubSastanci [data-mtg-series]')].map(b=>b.dataset.mtgSeries)")
     check(order[:2] == ["all", "adhoc"], f"Ad hoc nije odmah ispod 'Svi sastanci': {order}")
+
+OUTLOOK_ICS = """BEGIN:VCALENDAR\r\nPRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN\r\nVERSION:2.0\r\nMETHOD:REQUEST\r\nBEGIN:VEVENT\r\nATTENDEE;CN="Sanja Lončar";RSVP=TRUE:mailto:sanja@example.com\r\nATTENDEE;CN=Marko Petrović;RSVP=TRUE:mailto:marko@example.com\r\nATTENDEE;CUTYPE=RESOURCE;CN="Sala 1":mailto:sala1@example.com\r\nORGANIZER;CN="Ivan Lero":mailto:ivan@example.com\r\nDTSTART;TZID="Central Europe Standard Time":{d}T100000\r\nDTEND;TZID="Central Europe Standard Time":{d}T113000\r\nLOCATION:Sala 1\r\nSUMMARY:Uži kolegijum\r\nUID:outlook-uid-1\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"""
+
+@test
+async def calendar_ics_import_export(t: Ctx):
+    """v120: Outlook invitation (.ics) becomes a meeting of the right series; re-import updates it; meeting exports as .ics."""
+    ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
+    await t.load(state([], [], ser))
+    f = pathlib.Path(tempfile.mkdtemp()) / "poziv.ics"; f.write_text(OUTLOOK_ICS.replace("{d}", d(7).replace("-", "")), encoding="utf-8")
+    await t.ev("route='sastanci';render()"); await t.wait()
+    for _ in range(2):
+        async with t.pg.expect_file_chooser() as fc: await t.pg.click("#importIcsMain")
+        await (await fc.value).set_files(str(f)); await t.wait(400); await t.ev("closeDlg()")
+    ms = await t.ev("S.meetings")
+    check(len(ms) == 1, f"ponovni uvoz je napravio duplikat: {len(ms)}")
+    m = ms[0]
+    check(m["SerijaID"] == 1 and m["Datum"] == d(7) and m["Vrijeme"] == "10:00" and m["Trajanje"] == 90, f"termin nije dobro uvezen: {m}")
+    check("Sanja Lončar" in m["Ucesnici"] and not any("Sala" in p for p in m["Ucesnici"]), f"učesnici: {m['Ucesnici']}")
+    check(await t.ev("S.contacts['Sanja Lončar']") == "sanja@example.com", "e-mail adresa učesnika nije zapamćena")
+    await t.ev(f"meetingDialog({m['ID']})"); await t.wait()
+    async with t.pg.expect_download() as dl: await t.pg.click("#mdIcs")
+    txt = pathlib.Path(await (await dl.value).path()).read_text(encoding="utf-8")
+    check("BEGIN:VEVENT" in txt and "SUMMARY:Uži kolegijum" in txt and "DTSTART:" in txt and "sanja@example.com" in txt, "izvoz .ics nije ispravan")
 
 @test
 async def sidebar_series_submenu_toggles(t: Ctx):

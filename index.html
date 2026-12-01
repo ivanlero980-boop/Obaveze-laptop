@@ -1293,11 +1293,17 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .lvP:hover{border-color:var(--green)}
 .lvP.off{background:#fff;border-style:dashed;border-color:var(--line);color:var(--mute);text-decoration:line-through}
 .lvP:disabled{cursor:default}
+/* v120: kalendar */
+.headBtns{display:flex;gap:8px;align-items:center;margin-left:auto}
+.headImport{display:none}
+@media (min-width:1024px){.top .headImport{display:inline-flex;width:auto;height:auto;padding:9px 14px;background:#fff;color:var(--text);border:1px solid var(--line);font-size:var(--fs-row);font-weight:500;border-radius:8px}}
+.kmTimeRow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mtTime{font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v119 · 01.12.2026.";
+const APP_VERSION="v120 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -1570,7 +1576,7 @@ function render(){
 }
 function head(title,sub=""){
  const lbl={akcije:"+ Nova akcija",projekti:"+ Novi projekat",sastanci:"+ Novi sastanak",beleske:"+ Nova beleška"}[route];
- return `<div class="top"><div><h1>${esc(title)}</h1>${sub?`<div class="sm mute">${esc(sub)}</div>`:""}</div>${lbl?`<button class="btn pri headAction">${lbl}</button>`:""}</div>`;
+ return `<div class="top"><div><h1>${esc(title)}</h1>${sub?`<div class="sm mute">${esc(sub)}</div>`:""}</div><div class="headBtns">${title==="Sastanci"?`<button class="btn headImport" id="importIcsMain" title="Pozivnica iz Outlooka sačuvana kao .ics — može i prevlačenjem fajla u aplikaciju">Uvezi iz Outlooka</button>`:""}${lbl?`<button class="btn pri headAction">${lbl}</button>`:""}</div></div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".headAction");if(!b)return;if(route==="sastanci"&&$("#newMeetingMain"))$("#newMeetingMain").click();else $("#fab").click()});
 function vPregled(){
@@ -1890,7 +1896,7 @@ function vSastanci(onlyResults=false){
   const state=ph==="prep"?(tp.length?`${n(tp.length,["tema","teme","tema"])} na agendi`:"agenda prazna")
    :ph==="held"?`<em class="mtLate">održan, nije zatvoren</em>${pts?` · ${n(pts,["zaključak","zaključka","zaključaka"])}`:""}`
    :`zatvoren${pts?` · ${n(pts,["zaključak","zaključka","zaključaka"])}`:""}${a.length?` · ${a.length} otvoreno`:""}${late?` · <em class="mtLate">${late} kasni</em>`:""}`;
-  const title=selSer?`${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}.`:meetingLabel(m);
+  const title=(selSer?`${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}.`:meetingLabel(m))+(m.Vrijeme?` <span class="mtTime">${esc(m.Vrijeme)}</span>`:"");
   return `<div class="card tight meetingCard mtRow" data-meeting="${m.ID}">
    <div class="mtMain"><b>${title}</b>${!selSer&&!m.SerijaID?`<span class="chip adhocChip">Ad hoc</span>`:""}<small>${state}${!m.SerijaID&&m.Napomena?` · ${esc(m.Napomena)}`:""}</small></div><span class="mtGo" aria-hidden="true">›</span>
   </div>`;
@@ -1976,6 +1982,7 @@ function vSastanci(onlyResults=false){
  document.querySelectorAll("[data-mtg-series]").forEach(b=>b.onclick=()=>{meetingsView.series=b.dataset.mtgSeries;meetingsView.search="";vSastanci()});
  document.querySelectorAll("#navSubSastanci [data-mtg-group]").forEach(d=>d.addEventListener("toggle",()=>{const g=d.dataset.mtgGroup;let c=[];try{c=JSON.parse(localStorage.getItem("obaveze_laptop_closed_groups")||"[]")}catch(e){}c=c.filter(x=>x!==g);if(!d.open)c.push(g);try{localStorage.setItem("obaveze_laptop_closed_groups",JSON.stringify(c))}catch(e){}}));
  if($("#newSeriesSide"))$("#newSeriesSide").onclick=()=>editSeries(null,false);
+ if($("#importIcsMain"))$("#importIcsMain").onclick=pickICS;
  if($("#mtgSerDetail"))$("#mtgSerDetail").onclick=()=>seriesDialog(selSer.ID,{fromMeetingsTab:true});
  $("#newMeetingMain").onclick=()=>selSer&&selSer.Status!=="Završen"?editMeeting({ID:0,Datum:today(),Naslov:"",Napomena:"",SerijaID:selSer.ID,Sistem:selSer.Sistem||"Osiguranje",Ucesnici:(selSer.Ucesnici||[]).slice()},true):editMeeting();
  if($("#newSeriesMain"))$("#newSeriesMain").onclick=()=>editSeries(null,false);
@@ -2778,6 +2785,7 @@ function editMeeting(m=null,forceNew=false,options={}){
  const initialSystem=meetingSystem(m);
  navOpen(`<h2>${isNew?"Novi":"Uredi"} sastanak</h2>
   <label class="f"><span class="sm mute">Datum *</span><input type="date" id="kmDate" value="${esc(m.Datum||today())}"></label>
+  <div class="kmTimeRow"><label class="f"><span class="sm mute">Početak</span><input type="time" id="kmTime" value="${esc(m.Vrijeme||"")}"></label><label class="f"><span class="sm mute">Trajanje</span><select id="kmDur">${[30,45,60,90,120,180].map(v=>`<option value="${v}" ${Number(m.Trajanje||60)===v?"selected":""}>${v<60?`${v} min`:`${String(v/60).replace(".",",")} h`}</option>`).join("")}</select></label></div>
   <label class="f"><span class="sm mute">Serija</span><select id="kmSeries"><option value="">Bez serije — ad hoc</option>${seriesOptionsHTML(series,m.SerijaID)}</select></label>
   <div class="btnrow" style="margin-top:6px"><button class="btn grow" id="kmNewSeries">+ Nova serija</button><button class="btn grow" id="kmManageSeries">Uredi serije</button></div>
   <label class="f" id="kmTitleWrap"><span class="sm mute">Naslov *</span><input id="kmTitle" value="${esc(m.Naslov||"")}" placeholder="Naziv ad hoc sastanka"></label>
@@ -2819,7 +2827,7 @@ function editMeeting(m=null,forceNew=false,options={}){
   const participants=parseParticipants($("#kmParticipants").value);if(!participants.length){alert("Unesi najmanje jednog učesnika.");return}
   const sid=Number($("#kmSeries").value)||null;
   const title=$("#kmTitle").value.trim();if(!sid&&!title){alert("Unesi naslov ad hoc sastanka.");return}
-  const vals={Datum:d,SerijaID:sid,Sistem:$("#kmSystem").value||"Osiguranje",Naslov:sid?(isNew?"":m.Naslov||""):title,Napomena:$("#kmNote").value.trim(),Ucesnici:participants};
+  const vals={Datum:d,Vrijeme:$("#kmTime")?.value||"",Trajanje:Number($("#kmDur")?.value)||60,SerijaID:sid,Sistem:$("#kmSystem").value||"Osiguranje",Naslov:sid?(isNew?"":m.Naslov||""):title,Napomena:$("#kmNote").value.trim(),Ucesnici:participants};
   let target;
   if(isNew){
    target={ID:++S.lastMeetingId,Status:"Aktivan",...vals};
@@ -2858,6 +2866,78 @@ function seriesReviewData(m){
  const doneSince=previous?actions.filter(x=>x.Status==="Završeno"&&x.ZavrsenDatum&&x.ZavrsenDatum>=previous.Datum).sort((a,b)=>(b.ZavrsenDatum||"").localeCompare(a.ZavrsenDatum||"")):[];
  return {previous,previousActions,late,open:current,done:doneSince};
 }
+function icsEsc(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function icsFold(line){const out=[];let s=line;while(s.length>73){out.push(s.slice(0,73));s=" "+s.slice(73)}out.push(s);return out.join("\r\n")}
+function icsUtc(d){return d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}
+function meetingICS(m){
+ const ser=m.SerijaID?seriesById(m.SerijaID):null,title=(ser?seriesFullName(ser):"")||m.Naslov||"Sastanak";
+ const agenda=liveTopics(m).map((t,i)=>`${i+1}. ${t.Zadatak}`).join("\n");
+ const desc=[agenda?`Dnevni red:\n${agenda}`:"",participantText(m.Ucesnici)?`Učesnici: ${participantText(m.Ucesnici)}`:"",m.Napomena||""].filter(Boolean).join("\n\n");
+ const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Obaveze//Sastanci//SR","METHOD:PUBLISH","BEGIN:VEVENT",`UID:${m.KalendarUID||`obaveze-sastanak-${m.ID}@obaveze-laptop`}`,`DTSTAMP:${icsUtc(new Date())}`];
+ if(m.Vrijeme){const st=new Date(`${m.Datum}T${m.Vrijeme}:00`),en=new Date(st.getTime()+(Number(m.Trajanje)||60)*60000);L.push(`DTSTART:${icsUtc(st)}`,`DTEND:${icsUtc(en)}`)}
+ else{const d=m.Datum.replace(/-/g,""),n=wkAdd(m.Datum,1).replace(/-/g,"");L.push(`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n}`)}
+ L.push(`SUMMARY:${icsEsc(title)}`);if(desc)L.push(`DESCRIPTION:${icsEsc(desc)}`);
+ (m.Ucesnici||[]).filter(p=>!isMe(p)).forEach(p=>{const e=(S.contacts||{})[p];if(e)L.push(`ATTENDEE;CN="${String(p).replace(/"/g,"")}";ROLE=REQ-PARTICIPANT:mailto:${e}`)});
+ L.push("END:VEVENT","END:VCALENDAR");
+ return L.map(icsFold).join("\r\n")+"\r\n";
+}
+function downloadMeetingICS(m){
+ const blob=new Blob([meetingICS(m)],{type:"text/calendar;charset=utf-8"}),a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=`${minutesFileName({title:((m.SerijaID&&seriesById(m.SerijaID))?seriesFullName(seriesById(m.SerijaID)):m.Naslov)||"Sastanak",date:fmtDate(m.Datum)}).replace(/^Zapisnik-/,"Sastanak-")}.ics`;
+ document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},30000);
+}
+function parseICS(text){
+ const lines=String(text||"").replace(/\r\n[ \t]/g,"").replace(/\n[ \t]/g,"").split(/\r?\n/);
+ const evs=[];let cur=null;
+ const unesc=s=>String(s||"").replace(/\\n/gi,"\n").replace(/\\([,;\\])/g,"$1");
+ for(const ln of lines){
+  if(ln==="BEGIN:VEVENT"){cur={att:[]};continue}
+  if(ln==="END:VEVENT"){if(cur)evs.push(cur);cur=null;continue}
+  if(!cur)continue;
+  const i=ln.indexOf(":");if(i<0)continue;
+  const head=ln.slice(0,i),val=ln.slice(i+1),[name,...ps]=head.split(";"),par={};
+  ps.forEach(p=>{const j=p.indexOf("=");if(j>0)par[p.slice(0,j).toUpperCase()]=p.slice(j+1).replace(/^"|"$/g,"")});
+  const N=name.toUpperCase();
+  if(N==="SUMMARY")cur.summary=unesc(val);
+  else if(N==="UID")cur.uid=val.trim();
+  else if(N==="LOCATION")cur.location=unesc(val);
+  else if(N==="DTSTART")cur.start={val,par};
+  else if(N==="DTEND")cur.end={val,par};
+  else if(N==="RRULE")cur.recurring=true;
+  else if(N==="ATTENDEE"||N==="ORGANIZER"){if(par.CUTYPE&&/ROOM|RESOURCE/i.test(par.CUTYPE))continue;const mail=val.replace(/^mailto:/i,"").trim();const nm=(par.CN||mail.split("@")[0]||"").trim();if(nm)cur.att.push({name:nm,mail})}
+ }
+ const toLocal=x=>{if(!x)return null;const v=x.val.trim();
+  if(/^\d{8}$/.test(v)||x.par.VALUE==="DATE")return {date:`${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6,8)}`,time:"",ms:null};
+  const mm=v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);if(!mm)return null;
+  const dt=mm[7]?new Date(Date.UTC(+mm[1],+mm[2]-1,+mm[3],+mm[4],+mm[5],+mm[6])):new Date(+mm[1],+mm[2]-1,+mm[3],+mm[4],+mm[5],+mm[6]);
+  return {date:iso(dt),time:`${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`,ms:dt.getTime()}};
+ return evs.map(e=>{const s=toLocal(e.start),en=toLocal(e.end);return s?{...e,date:s.date,time:s.time,duration:s.ms&&en?.ms?Math.max(15,Math.round((en.ms-s.ms)/60000)):60}:null}).filter(Boolean);
+}
+function importICSFile(file){
+ const r=new FileReader();
+ r.onload=()=>{
+  const evs=parseICS(r.result);
+  if(!evs.length){openDlg(`<h2>Pozivnica nije prepoznata</h2><p class="mute" style="margin:10px 0 16px">U fajlu ${esc(file.name)} nema kalendarskog termina. U Outlooku otvori termin i sačuvaj ga kao iCalendar (.ics).</p><button class="btn pri" style="width:100%" id="icsErr">Zatvori</button>`);$("#icsErr").onclick=closeDlg;return}
+  const norm_=s=>String(s||"").toLocaleLowerCase().replace(/\s+/g," ").trim();
+  const done=evs.map(e=>{
+   const people=[...new Set(e.att.map(a=>a.name))];
+   e.att.forEach(a=>{if(a.mail&&a.mail.includes("@")&&!isMe(a.name)){S.contacts=S.contacts||{};S.contacts[a.name]=a.mail}});
+   const ser=recurringSeries().find(s=>[s.Naziv,seriesFullName(s)].some(n=>norm_(n)===norm_(e.summary)));
+   let m=e.uid?(S.meetings||[]).find(x=>x.KalendarUID===e.uid&&(!e.recurring||x.Datum===e.date)):null,updated=!!m;
+   if(m){Object.assign(m,{Datum:e.date,Vrijeme:e.time,Trajanje:e.duration});const known=new Set((m.Ucesnici||[]).map(norm_));people.forEach(p=>{if(!known.has(norm_(p)))m.Ucesnici.push(p)})}
+   else{m={ID:++S.lastMeetingId,SerijaID:ser?ser.ID:null,Naslov:ser?"":(e.summary||"Sastanak"),Datum:e.date,Vrijeme:e.time,Trajanje:e.duration,Ucesnici:people,Napomena:e.location?`Mjesto: ${e.location}`:"",Status:"Aktivan",Sistem:ser?.Sistem||"Osiguranje",KalendarUID:e.uid||""};S.meetings.push(m)}
+   return {m,updated,recurring:e.recurring};
+  });
+  save();norm();render();
+  openDlg(`<h2>Uvezeno iz kalendara</h2><div class="list" style="margin-top:12px">${done.map(x=>`<button class="card tight" data-ics-open="${x.m.ID}" style="text-align:left"><b>${meetingLabel(x.m)}${x.m.Vrijeme?` · ${esc(x.m.Vrijeme)}`:""}</b><div class="sm mute">${x.updated?"postojeći sastanak ažuriran":"novi sastanak"}${x.m.SerijaID?" · prepoznata serija":""} · ${(x.m.Ucesnici||[]).length} učesnika${x.recurring?" · ponavljajući termin: uvezen je samo ovaj termin":""}</div></button>`).join("")}</div><button class="btn" style="width:100%;margin-top:12px" id="icsOk">U redu</button>`);
+  $("#icsOk").onclick=closeDlg;
+  $("#dlgBody").querySelectorAll("[data-ics-open]").forEach(b=>b.onclick=()=>{closeDlg();meetingDialog(Number(b.dataset.icsOpen))});
+ };
+ r.readAsText(file);
+}
+function pickICS(){const i=document.createElement("input");i.type="file";i.accept=".ics,text/calendar";i.onchange=()=>{const f=i.files&&i.files[0];if(f)importICSFile(f)};i.click()}
+document.addEventListener("dragover",e=>{if([...(e.dataTransfer?.items||[])].some(it=>it.kind==="file")){e.preventDefault()}});
+document.addEventListener("drop",e=>{const f=[...(e.dataTransfer?.files||[])].find(x=>/\.ics$/i.test(x.name)||x.type==="text/calendar");if(!f)return;e.preventDefault();importICSFile(f)});
 function meetingPhase(m){
  if(m.Status==="Završen")return "closed";
  const T=today();if((m.Datum||"")>T)return "prep";
@@ -2902,10 +2982,10 @@ function meetingDialog(id){
  };
  const taskRow=x=>{const k=x.Rok?daysTo(x.Rok):null,[v,c]=k===null?["",""]:k<0?[`kasni ${-k} d`,"bad"]:k===0?["danas","mid"]:[wkShort(x.Rok),""];return `<div class="prepRow" data-prep-item="${x.ID}"><button class="wkCheck" data-prep-done="${x.ID}" aria-label="Označi kao završeno"></button><div class="prepMain"><b>${esc(x.Zadatak)}</b><span>${esc(x.Odgovoran||"")}</span></div><span class="kpiVerdict ${c}">${esc(v)}</span></div>`};
  const primary=phase==="prep"?(isDesktop()?`<button class="btn pri" id="meetingLive">▶ Vodi uživo</button>`:""):phase==="held"?`<button class="btn pri" id="kmFinish">Završi sastanak</button>`:`<button class="btn pri" id="sendMinutes">Pošalji zapisnik</button>`;
- const secondary=[phase==="prep"?`<button class="btn" id="shareAgenda">Pošalji agendu</button>`:"",phase==="held"&&isDesktop()?`<button class="btn" id="meetingLive">▶ Nastavi uživo</button>`:"",phase!=="prep"?`<button class="btn" id="meetingMinutes">Zapisnik</button>`:"",phase==="held"?`<button class="btn" id="sendMinutes">Pošalji zapisnik</button>`:"",finished&&ser?`<button class="btn" id="kmNextMeeting">Zakaži sljedeći</button>`:""].filter(Boolean).join("");
+ const secondary=[phase==="prep"?`<button class="btn" id="mdIcs" title="Preuzmi termin kao .ics i otvori ga u Outlooku">Dodaj u Outlook</button>`:"",phase==="prep"?`<button class="btn" id="shareAgenda">Pošalji agendu</button>`:"",phase==="held"&&isDesktop()?`<button class="btn" id="meetingLive">▶ Nastavi uživo</button>`:"",phase!=="prep"?`<button class="btn" id="meetingMinutes">Zapisnik</button>`:"",phase==="held"?`<button class="btn" id="sendMinutes">Pošalji zapisnik</button>`:"",finished&&ser?`<button class="btn" id="kmNextMeeting">Zakaži sljedeći</button>`:""].filter(Boolean).join("");
  const follow=!finished?`<section class="mdSide"><div class="mdSecHead"><h3>Za follow-up</h3><span>otvoreno sa učesnicima i sa prošlog sastanka</span></div>${followUpHTML(m)}</section>`:"";
  const tasks=openA.length?`<section class="mdSide"><div class="mdSecHead"><h3>Zadaci sa ovog sastanka</h3><span>${openA.length} otvoreno</span></div><div class="prepPerson">${openA.map(taskRow).join("")}</div></section>`:"";
- navOpen(`<div class="mdHead"><div class="mdTitle"><div class="mdKicker">${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}. <span class="mdPhase ${phase}">${phaseLbl}</span></div><h2 tabindex="-1" autofocus>${ser?esc(seriesFullName(ser)):esc(m.Naslov||"Sastanak")}</h2>
+ navOpen(`<div class="mdHead"><div class="mdTitle"><div class="mdKicker">${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}.${m.Vrijeme?` · ${esc(m.Vrijeme)}`:""} <span class="mdPhase ${phase}">${phaseLbl}</span></div><h2 tabindex="-1" autofocus>${ser?esc(seriesFullName(ser)):esc(m.Naslov||"Sastanak")}</h2>
    <div class="mdMeta">${esc(participantText(m.Ucesnici)||"bez učesnika")} · ${esc(meetingSystem(m))}${ser?` · <button class="seriesLink" id="openSeries">serija ›</button>`:""}${m.Napomena?` · <button class="seriesLink" id="openMeetingNote">napomena ›</button>`:""}</div></div>
    <div class="mdActions">${secondary}${primary}<button class="btn mdClose" id="kdc" aria-label="Zatvori">×</button></div></div>
   <div class="mdCols"><section class="mdMain">
@@ -2919,6 +2999,7 @@ function meetingDialog(id){
  on("#kdc",navBack);
  on("#openSeries",()=>seriesDialog(m.SerijaID));
  on("#openMeetingNote",()=>meetingNoteDialog(m.ID));
+ on("#mdIcs",()=>downloadMeetingICS(m));
  on("#shareAgenda",()=>shareText(`${ser?.Naziv||m.Naslov||"Sastanak"} — agenda`,meetingAgendaText(m)));
  on("#sendMinutes",()=>sendMinutesDialog(m.ID));
  on("#meetingMinutes",()=>meetingMinutesDialog(m.ID));
@@ -4583,7 +4664,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-119").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-120").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
