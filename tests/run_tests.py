@@ -263,6 +263,25 @@ async def live_reorder_conclusions(t: Ctx):
     check("1.1 Treći" in await t.ev("meetingConclusionsText(meetingById(1))"), "zapisnik ne prati novi redoslijed")
 
 @test
+async def live_followup_attendance_finish(t: Ctx):
+    """v118: upcoming vs skipped topics, follow-up done from live, attendance into the minutes, minutes offered after finishing."""
+    t2 = dict(TOPIC, ID=11, Zadatak="Follow-up tema", PovezanaAkcijaID=20)
+    t3 = dict(TOPIC, ID=12, Zadatak="Kasnija tema")
+    await t.load(state([dict(TOPIC), t2, t3, A(20, "Analiza", "Marko Petrović", d(-2), KolegijumID=99)], [dict(MEET, Ucesnici=["Sanja Lončar", "Marko Petrović"])]))
+    await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(11,true)"); await t.wait()
+    side = await t.pg.inner_text("#liveAgenda")
+    check("Preskočeno" in side and "Na redu" in side and "Bez ishoda" not in side, f"statusi tema u toku sastanka: {side}")
+    check("kasni 2 d" in await t.pg.inner_text(".lfu"), "follow-up ne pokazuje da obaveza kasni")
+    await t.pg.click("[data-lfu-done]"); await t.wait(); await t.pg.click("#cadSave"); await t.wait(300)
+    check(await t.ev("S.items.find(x=>x.ID===20).Status") == "Završeno", "obaveza nije završena iz vođenja uživo")
+    check(await t.ev("route") == "uzivo" and "završeno" in await t.pg.inner_text(".lfu"), "posle završavanja nije ostalo u vođenju uživo")
+    await t.pg.click('[data-live-absent="Sanja Lončar"]'); await t.wait()
+    dr = await t.ev("meetingById(1).ZapisnikDraft")
+    check(dr["absent"] == "Sanja Lončar" and "Sanja" not in dr["present"] and "Marko Petrović" in dr["present"], f"prisustvo nije upisano: {dr}")
+    await t.pg.click("#liveFinish"); await t.wait(); await t.pg.click("#finishMeetingYes"); await t.wait(400)
+    check(await t.pg.is_visible("#afSend") and await t.pg.is_visible("#afView"), "posle završavanja nije ponuđen zapisnik")
+
+@test
 async def minutes_pdf_and_mail_text(t: Ctx):
     topic = dict(TOPIC, IzDiskusije="Teza A\nTeza B", Zakljucci=[{"ID": 1, "Tekst": "Odluka"}, {"ID": 2, "Tekst": "Zadatak X"}])
     act = A(20, "Zadatak X", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=2)
