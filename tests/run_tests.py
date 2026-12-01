@@ -148,7 +148,7 @@ async def quick_add_mine_and_complete(t: Ctx):
     await t.pg.fill("#cadDate", d(0)); await t.pg.click("#cadSave"); await t.wait()
     y = await t.ev(f"S.items.find(x=>x.ID==={x['ID']})")
     check(y["Status"] == "Završeno" and y["ZavrsenDatum"] == d(0), "završavanje sa datumom ne radi")
-    check("100%" in await t.pg.inner_text(".kpiStrip"), "realizacija nedjelje se nije ažurirala")
+    check("100%" in await t.pg.inner_text(".wkKpis"), "realizacija nedjelje se nije ažurirala")
 
 @test
 async def delegate_with_channel_and_follow_up(t: Ctx):
@@ -202,11 +202,24 @@ async def close_week_snapshot_and_report(t: Ctx):
 @test
 async def kpi_and_detail_open(t: Ctx):
     await t.load(state([A(1, "Kasni", "Ivan", d(-2), PrenosBroj=2)]))
-    strip = await t.pg.inner_text(".kpiStrip")
+    strip = await t.pg.inner_text(".wkKpis")
     for lbl in ["Realizacija", "Kasni", "Zaglavljeno", "Delegirano do roka"]: check(lbl in strip, f"nema pokazatelja {lbl}")
     check("Zadaci sa sastanaka" not in strip, "ukinuti pokazatelj je i dalje prikazan")
     await t.pg.click('[data-kpi="stuck"]'); await t.wait()
     check("Kasni" in await t.pg.inner_text("#dlgBody"), "detalj pokazatelja ne prikazuje stavke")
+
+@test
+async def week_layout_calm(t: Ctx):
+    """v112: owner and channel in the delegated row, closed-meetings count, quiet close button on weekdays."""
+    meets = [{"ID": 1, "SerijaID": None, "Naslov": "Gotov", "Datum": T.isoformat(), "Ucesnici": [], "Status": "Završen"},
+             {"ID": 2, "SerijaID": None, "Naslov": "Sljedeći", "Datum": d(1) if T.weekday() < 6 else T.isoformat(), "Ucesnici": [], "Status": "Aktivan"}]
+    await t.load(state([A(1, "Analiza", "Marko Petrović", d(1), DelegNacin="Mail", DelegDatum=d(-1))], meets))
+    row = await t.pg.inner_text('[data-wk-item="1"]')
+    check("Marko Petrović" in row and "mailom" in row, f"red delegiranja ne pokazuje ko i kako: {row}")
+    check("1 od 2 zatvoreno" in await t.pg.inner_text("#view"), "broj zatvorenih sastanaka nije prikazan")
+    due = "due" in await t.ev("document.getElementById('wkClose').className")
+    check(due == (T.weekday() >= 4), "'Zatvori nedjelju' nije istaknuto samo od petka")
+    check(await t.pg.locator(".kpiTile, .actBar").count() == 0, "stari pokazatelji su i dalje na ekranu")
 
 # ---------------------------------------------------------------- sastanci
 

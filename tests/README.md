@@ -32,6 +32,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | private_is_separate | Privatno se ne vidi u Mojoj nedjelji, vidi se u svom tabu |
 | pinned_item_stays_visible_next_week | Ručno uzeta nezavršena obaveza ne nestaje u novoj nedjelji |
 | close_week_snapshot_and_report | Zatvaranje nedjelje (Završeno / Sljedeća / Novi rok / Otkaži), zapis se ne mijenja naknadno, PDF izvještaj |
+| week_layout_calm | Red delegiranja pokazuje ko i kako, broj zatvorenih sastanaka, „Zatvori nedjelju“ istaknuto tek od petka |
 | kpi_and_detail_open | Pokazatelji su prisutni (bez ukinutog), detalj se otvara sa stavkama |
 | live_meeting_flow | Tema → diskusija → zaključci i zadaci kao jedna lista (1.1, 1.2), dodjela odgovornog, uklanjanje |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |

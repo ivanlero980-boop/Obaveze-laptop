@@ -927,7 +927,6 @@ body.liveMode #view{max-width:none}
 .wkCheck.on{background:var(--done);border-color:var(--done);color:#fff}
 .wkDue{font-size:var(--fs-sub);font-weight:600;white-space:nowrap;color:var(--text)}
 .wkDue.late{color:var(--red)}.wkDue.soon{color:#8f5600}
-.wkWho{font-size:var(--fs-sub);color:var(--text);white-space:nowrap}
 .wkUnpin{border:0;background:none;color:var(--mute);font-size:var(--fs-caption);padding:2px}
 .wkFoot{padding:10px 18px;border-top:1px solid var(--line-soft)}
 .wkEmpty{padding:14px 18px;border-top:1px solid var(--line-soft);color:var(--mute);font-size:var(--fs-sub)}
@@ -1076,20 +1075,11 @@ h1,h2,h3,.lmLabel,.mtgSerTitle h2{font-family:"Segoe UI Variable Display","Segoe
 }
 label:has(#eImportance),label:has(#topicImportance),label:has(#crImportance){display:none!important}
 .filterGroup:has([data-importance-filter]),.filterGroup:has([data-note-importance]){display:none!important}
-.kpiStrip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
-.kpiTile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;font-family:inherit;min-width:0}
-.kpiTile:hover{border-color:var(--accent-3)}
-.kpiVal{font-size:var(--fs-title);font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
-.kpiTile.warn .kpiVal{color:var(--red)}
-.kpiLbl{font-size:var(--fs-row);font-weight:600;color:var(--text)}
-.kpiSub{font-size:var(--fs-sub);color:var(--mute);display:flex;align-items:flex-end;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.kpiSpark{display:inline-flex;align-items:flex-end;gap:2px;height:18px}.kpiSpark i{display:block;width:5px;background:var(--accent-2);border-radius:1.5px}
 .privPanel{padding-bottom:4px}
 .privHead{display:flex;gap:8px;align-items:baseline;padding:14px 18px 8px;font-size:var(--fs-row);font-weight:700;color:var(--ink)}
 .privHead span{font-weight:500;color:var(--mute);font-size:var(--fs-sub)}
 .privHead.late{color:var(--red)}.privHead.muted{color:var(--mute)}
 .wkFinishLbl{font-weight:600;color:var(--red)}.wkLate{color:var(--red);font-size:var(--fs-sub);margin-left:6px}
-@media(max-width:1200px){.kpiStrip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .kpiHero{display:flex;align-items:center;gap:18px;margin:14px 0 6px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:12px}
 .kpiHeroVal{font-size:var(--fs-hero);font-weight:700;letter-spacing:-.03em;color:var(--ink);line-height:1}
 .kpiHeroTxt{font-size:var(--fs-body);line-height:1.45;color:var(--text)}
@@ -1099,21 +1089,6 @@ label:has(#eImportance),label:has(#topicImportance),label:has(#crImportance){dis
 .kpiRow:hover{border-color:var(--accent-3)}
 .kpiRowMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.kpiRowMain b{font-size:var(--fs-body);font-weight:600}.kpiRowMain span{font-size:var(--fs-sub);color:var(--mute)}
 .kpiVerdict{font-size:var(--fs-sub);font-weight:600;white-space:nowrap;color:var(--mute)}.kpiVerdict.ok{color:var(--green-deep)}.kpiVerdict.mid{color:var(--warn)}.kpiVerdict.bad{color:var(--red)}
-.kpiTile{position:relative;overflow:hidden;padding:12px 15px 13px 18px}
-.kpiTile:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
-.kpiTile.k-ok:before{background:var(--green)}.kpiTile.k-mid:before{background:var(--amber)}.kpiTile.k-bad:before{background:var(--red)}
-.kpiTile.k-ok{background:var(--accent-fill-2)}.kpiTile.k-mid{background:var(--amber-soft)}.kpiTile.k-bad{background:var(--red-soft)}
-.kpiTop{display:flex;align-items:center;gap:7px}
-.kpiIco{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:var(--mute)}
-.k-ok .kpiIco{color:var(--green)}.k-mid .kpiIco{color:var(--warn)}.k-bad .kpiIco{color:var(--red)}
-.kpiTile .kpiVal{margin-top:4px}
-.kpiTile.k-ok .kpiVal{color:var(--green-deep)}.kpiTile.k-mid .kpiVal{color:var(--warn)}.kpiTile.k-bad .kpiVal{color:var(--red)}
-.kpiTile.warn .kpiVal{color:inherit}
-.actBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:-6px 0 18px;padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:var(--fs-row);color:var(--text)}
-.actLbl{font-weight:700;color:var(--ink);margin-right:4px}
-.actItem{background:none;border:0;padding:0;font:inherit;color:inherit}.actItem b{font-weight:700;color:var(--ink)}
-button.actItem{cursor:pointer;text-decoration:underline;text-decoration-color:#c9d4ce;text-underline-offset:3px}
-.actItem em{font-style:normal;color:var(--red)}
 .wkRow .wkToMeet{opacity:0;pointer-events:none;color:var(--mute);font-weight:500;transition:opacity .12s}
 .wkRow:hover .wkToMeet,.wkRow:focus-within .wkToMeet{opacity:1;pointer-events:auto}
 .wkRow .wkToMeet:hover{color:var(--green-deep)!important}
@@ -1151,6 +1126,73 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none!imp
 /* dizajn paket 2: brojevi jednake širine */
 .wkDue,.kpiVal,.kpiHeroVal,.kpiVerdict,.mtgWhen,.navCount,.mtgCnt,.countBadge,.wkSummary b,.wkSnapStats b,.actItem b,.lcNo,.ptNo,.kpiSub{font-variant-numeric:tabular-nums}
 h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
+/* v112: Moja nedjelja — mirna varijanta */
+.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wkTop{align-items:flex-end;margin-bottom:24px}
+.wkDate{font-size:var(--fs-sub);color:var(--mute);margin-bottom:4px}
+.wkTop h1{font-size:30px;font-weight:650}
+.wkNav .btn{height:36px;min-width:36px;border-radius:8px}
+.top .wkCloseBtn{height:36px;margin-left:8px;border-radius:8px;font-weight:600;font-size:var(--fs-sub)}
+.top .wkCloseBtn.due{background:var(--green);color:#fff;border-color:var(--green)}
+.top .wkCloseBtn.due:hover{background:var(--green-deep)}
+.wkKpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 12px}
+.wkKpi{display:flex;flex-direction:column;align-items:stretch;text-align:left;background:#fff;border:1px solid #e4e9e6;border-radius:12px;padding:16px 18px;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.wkKpi:hover{border-color:var(--accent-3)}
+.wkKpiLbl{display:flex;align-items:center;gap:6px;font-size:var(--fs-caption);font-weight:600;color:var(--mute)}
+.wkDot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+.wkKpiVal{font-size:28px;font-weight:650;letter-spacing:-.02em;line-height:1.15;margin:6px 0 4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.wkKpiVal small{font-size:var(--fs-body);font-weight:500;color:var(--mute);letter-spacing:0}
+.wkKpi.bad .wkKpiVal{color:#a24a3f}.wkKpi.mid .wkKpiVal{color:var(--warn)}
+.wkKpiSub{display:flex;align-items:flex-end;gap:8px;font-size:var(--fs-caption);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wkKpiBar{display:block;height:4px;background:#e8eeeb;border-radius:2px;margin:2px 0 8px;overflow:hidden}
+.wkKpiBar i{display:block;height:4px;background:var(--green);border-radius:2px}
+.kpiSpark{display:inline-flex;align-items:flex-end;gap:2px;height:14px}.kpiSpark i{display:block;width:4px;background:var(--accent-2);border-radius:1px}
+.wkAct{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 2px 22px;font-size:var(--fs-sub);color:var(--mute)}
+.wkActLbl{font-weight:600;color:var(--text);margin-right:2px}
+.wkAct b{font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.wkActSep{color:#c4cbc8}
+.actItem{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#c9d4ce;text-underline-offset:3px}
+.wkQuick{display:block;padding:8px 8px 8px 18px;margin-bottom:28px;border-color:#e4e9e6}
+.wkQuickRow{gap:10px}
+.wkPlus{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round}
+.wkQuickRow #wkInput{flex:1 1 160px;border:0;outline:0;box-shadow:none;background:transparent;padding:0;height:36px;font-size:var(--fs-body)}
+.wkQuickRow #wkInput:focus,.wkQuickRow #wkInput:focus-visible{box-shadow:none!important;border:0!important;outline:0!important}
+.wkQuick:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(0,133,98,.12)}
+.wkSeg{background:#f1f4f2}
+.wkSeg button{font-size:var(--fs-sub);color:#5a635f}
+.wkDueChip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 4px 0 12px;border:1px solid var(--line);border-radius:8px;font-size:var(--fs-sub);color:var(--text);white-space:nowrap;margin:0}
+.wkDueChip input{border:0;padding:4px;font-size:var(--fs-sub);width:auto;background:transparent;box-shadow:none}
+.wkQuickExtra{margin:8px 0 2px;padding-top:10px;border-top:1px solid var(--line-soft);gap:14px}
+.wkGrid{gap:20px}
+.wkPanel{border-color:#e4e9e6}
+.wkHead{padding:16px 20px 12px}
+.wkHead h2{font-size:16px;font-weight:650}
+.wkHead span{font-size:var(--fs-caption)}
+.wkRow{gap:14px;padding:13px 20px;border-top-color:#eceeed}
+.wkText b{font-weight:500}
+.wkText small{display:block}
+.wkOwner{color:var(--text)}
+.wkCheck{flex:0 0 20px;width:20px;height:20px;border-color:#b9c3bf}
+.wkCheck:hover{border-color:var(--green)}
+.wkDue{font-size:var(--fs-caption);font-weight:500;color:var(--mute)}
+.wkDue.late{color:#a24a3f;font-weight:600}.wkDue.soon{color:#9a5b00;font-weight:600}
+.wkTag{display:inline-block;margin:2px 0 0;padding:1px 7px;border-radius:6px;background:var(--accent-fill-2);color:var(--green-deep);font-size:var(--fs-micro);font-weight:600}
+.wkFoot{padding:12px 20px}
+.wkFoot .linkBtn{font-weight:600;color:var(--green-deep)}
+.wkEmpty{padding:14px 20px}
+.wkMtg{display:flex;align-items:flex-start;gap:14px;padding:13px 20px;border-top:1px solid #eceeed;cursor:pointer}
+.wkMtg:hover{background:var(--paper-soft)}
+.wkMtgDay{width:48px;flex:0 0 48px;padding-top:1px;font-size:var(--fs-caption);font-weight:600;color:var(--mute)}
+.wkMtgDay.today{color:var(--green-deep)}.wkMtgDay.late{color:#a24a3f}
+.wkMtg .wkText b{font-weight:600}
+.wkMtg .wkText small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wkMtg small.wkLate{color:#a24a3f;margin:2px 0 0;font-size:var(--fs-caption)}
+.wkMtgLink{font-size:var(--fs-sub);font-weight:600;color:var(--green-deep);white-space:nowrap}
+.wkInboxAct .linkBtn{font-size:var(--fs-caption);font-weight:600;color:var(--green-deep)}
+.wkRow .wkToMeet{display:grid;place-items:center;width:28px;height:28px;padding:0;border-radius:6px}
+.wkToMeet svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wkRow .wkToMeet:hover{background:#fff}
+@media(max-width:960px){.wkKpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav">
@@ -1163,7 +1205,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button>
 </div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v111 · 01.12.2026.";
+const APP_VERSION="v112 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -4169,22 +4211,21 @@ function wkActivity(st){
 function wkKpiHTML(st,d){
  const k=wkKpiData(st,d),a=wkActivity(st);
  const pct=(x,y)=>y?Math.round(x/y*100):null;
- const band=(v,g,y)=>v===null?"na":v>=g?"ok":v>=y?"mid":"bad";
- const dp=pct(k.dOk,k.dBase),mp=pct(k.mOk,k.mBase);
- const spark=k.hist.length?`<span class="kpiSpark" title="Prethodne zatvorene nedjelje">${k.hist.map(x=>`<i style="height:${Math.max(3,Math.round(x.p/100*16))}px" title="${esc(wkLabel(x.s))}: ${x.p}%"></i>`).join("")}</span>`:"";
- const tile=(key,val,label,sub,st)=>`<button class="kpiTile k-${st}" data-kpi="${key}"><span class="kpiTop"><svg class="kpiIco" viewBox="0 0 24 24" aria-hidden="true">${KPI_ICONS[key]}</svg><span class="kpiLbl">${label}</span></span><span class="kpiVal">${val}</span><span class="kpiSub">${sub}</span></button>`;
- const mt=a.ms.length;
- const actBar=`<div class="actBar"><span class="actLbl">Rad ove nedjelje</span>
-  <button class="actItem" data-act="mtg"><b>${a.held.length}</b> od ${mt} ${plSr(mt,["sastanka","sastanka","sastanaka"])} završen${a.held.length===1?"":"o"}${a.openPast.length?` <em>· ${a.openPast.length} održan${a.openPast.length===1?"":"o"}, nije zatvoren${a.openPast.length===1?"":"o"}</em>`:""}</button>
-  <span class="actItem"><b>${a.concl}</b> ${plSr(a.concl,["zaključak","zaključka","zaključaka"])}</span>
-  <button class="actItem" data-act="tasks"><b>${a.acts}</b> ${plSr(a.acts,["zadatak","zadatka","zadataka"])} sa sastanaka${a.openActs.length?` <em>· ${a.openActs.length} otvoren${a.openActs.length===1?"":"o"}</em>`:""}</button>
-  <span class="actItem"><b>${a.done}</b> ${plSr(a.done,["obaveza završena","obaveze završene","obaveza završeno"])}</span></div>`;
- return `<section class="kpiStrip" aria-label="Pokazatelji">
-  ${tile("real",k.real===null?"—":k.real+"%","Realizacija nedjelje",`${k.done} od ${k.plan} ${spark}`,band(k.real,80,50))}
-  ${tile("late",String(k.late.length),"Kasni",k.late.length?`prosječno ${k.avgLate} d`:"ništa ne kasni",k.late.length?"bad":"ok")}
-  ${tile("stuck",String(k.stuck.length),"Zaglavljeno","preneseno ili pomjereno 2+ puta",k.stuck.length?"mid":"ok")}
-  ${tile("deleg",dp===null?"—":dp+"%","Delegirano do roka",k.dBase?`${k.dOk} od ${k.dBase} · 8 nedjelja`:d.deleg.length?`${d.deleg.length} u toku — računa se kad dospiju`:"još nema podataka",band(dp,80,60))}
- </section>${actBar}`;
+ const dp=pct(k.dOk,k.dBase);
+ const spark=k.hist.length?`<span class="kpiSpark" title="Prethodne zatvorene nedjelje">${k.hist.map(x=>`<i style="height:${Math.max(3,Math.round(x.p/100*14))}px" title="${esc(wkLabel(x.s))}: ${x.p}%"></i>`).join("")}</span>`:"";
+ const of=(x,y)=>`${x} <small>od ${y}</small>`;
+ const tile=(key,lbl,val,sub,cls="",extra="")=>`<button class="wkKpi ${cls}" data-kpi="${key}"><span class="wkKpiLbl">${lbl}</span><span class="wkKpiVal">${val}</span>${extra}<span class="wkKpiSub">${sub}</span></button>`;
+ const bar=`<span class="wkKpiBar" aria-hidden="true"><i style="width:${k.real||0}%"></i></span>`;
+ const act=[a.concl?`<span><b>${a.concl}</b> ${plSr(a.concl,["zaključak","zaključka","zaključaka"])}</span>`:"",
+  a.acts?`<button class="actItem" data-act="tasks"><b>${a.acts}</b> ${plSr(a.acts,["zadatak","zadatka","zadataka"])} sa sastanaka${a.openActs.length?` · ${a.openActs.length} otvoren${a.openActs.length===1?"":"o"}`:""}</button>`:"",
+  `<span><b>${a.done}</b> ${plSr(a.done,["obaveza završena","obaveze završene","obaveza završeno"])}</span>`].filter(Boolean);
+ return `<section class="wkKpis" aria-label="Pokazatelji">
+  ${tile("real","Realizacija nedjelje",k.plan?of(k.done,k.plan):"—",k.plan?`${k.real}% realizovano ${spark}`:"nema plana za ovu nedjelju","",bar)}
+  ${tile("late",`${k.late.length?'<i class="wkDot" aria-hidden="true"></i>':""}Kasni`,String(k.late.length),k.late.length?`prosječno ${k.avgLate} ${k.avgLate===1?"dan":"dana"}`:"ništa ne kasni",k.late.length?"bad":"")}
+  ${tile("stuck","Zaglavljeno",String(k.stuck.length),"pomjereno 2+ puta",k.stuck.length?"mid":"")}
+  ${tile("deleg","Delegirano do roka",k.dBase?of(k.dOk,k.dBase):"—",k.dBase?`${dp}% · zadnjih 8 nedjelja`:d.deleg.length?`${d.deleg.length} u toku — računa se kad dospiju`:"još nema podataka")}
+ </section>
+ <div class="wkAct"><span class="wkActLbl">Rad ove nedjelje</span>${act.join('<span class="wkActSep">·</span>')}</div>`;
 }
 function actTasksDialog(st){
  const ms=wkActivity(st).ms,ids=new Set(ms.map(m=>Number(m.ID)));
@@ -4274,45 +4315,51 @@ function vNedjelja(){
  const st=weekView.start,d=wkData(st),cur=st===wkMonday(today());
  const closed=(S.weekLog||{})[st];
  const due=x=>{if(!x.Rok)return "";const k=daysTo(x.Rok);return k<0?`<span class="wkDue late">Kasni ${Math.abs(k)} d</span>`:k===0?`<span class="wkDue soon">Danas</span>`:`<span class="wkDue">${esc(wkShort(x.Rok))}</span>`};
- const src=x=>{const m=x.KolegijumID?meetingById(x.KolegijumID):null;if(m)return `<button class="wkSrc" data-wk-src="${m.ID}" title="Otvori sastanak">sa sastanka: ${meetingLabel(m)}</button>`;const dl=!wkIsMine(x)?delegLabel(x):"";return dl?`<span class="wkHow" title="${esc(x.DelegNapomena||"")}">${esc(dl)}${x.DelegNapomena?` · ${esc(x.DelegNapomena)}`:""}</span>`:""};
- const meta=x=>{const p=x.ProjekatID?projectById(x.ProjekatID):null;return [p?projectLabel(p):"",wkPinned(x,st,d.end)?(x.UNedjelji<st?`ostalo iz nedjelje ${wkLabel(x.UNedjelji)} · rok ${fmtDate(x.Rok)}`:`uzeto u ovu nedjelju · rok ${fmtDate(x.Rok)}`):"",x.PrenosBroj?`preneseno ${x.PrenosBroj}×`:""].filter(Boolean).join(" · ")};
- const mineRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno"></button><span class="wkText"><b>${esc(x.Zadatak)}</b>${meta(x)||src(x)?`<small>${src(x)}${src(x)&&meta(x)?" · ":""}${esc(meta(x))}</small>`:""}</span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka">→ Sastanak</button>${wkPinned(x,st,d.end)?`<button class="wkUnpin" data-wk-unpin="${x.ID}" title="Vrati iz ove nedjelje">Ukloni iz nedjelje</button>`:due(x)}</div>`;
+ const src=x=>{const m=x.KolegijumID?meetingById(x.KolegijumID):null;if(m)return `<button class="wkSrc" data-wk-src="${m.ID}" title="Otvori sastanak: ${esc(meetingLabel(m).replace(/<[^>]+>/g,""))}">sa sastanka ${esc(wkShort(m.Datum).replace(/^\S+ /,""))}</button>`;const dl=!wkIsMine(x)?delegLabel(x):"";return dl?`<span class="wkHow" title="${esc(x.DelegNapomena||"")}">${esc(dl)}${x.DelegNapomena?` · ${esc(x.DelegNapomena)}`:""}</span>`:""};
+ const meta=x=>{const p=x.ProjekatID?projectById(x.ProjekatID):null;return [p?projectLabel(p):"",x.PrenosBroj?`preneseno ${x.PrenosBroj}×`:""].filter(Boolean).join(" · ")};
+ const pin=x=>wkPinned(x,st,d.end)?`<span class="wkTag">${x.UNedjelji<st?`ostalo iz nedjelje ${esc(wkShort(x.UNedjelji).replace(/^\S+ /,""))}`:"uzeto u ovu nedjelju"} · rok ${esc(wkShort(x.Rok).replace(/^\S+ /,""))}</span>`:"";
+ const mineRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno"></button><span class="wkText"><b>${esc(x.Zadatak)}</b>${meta(x)||src(x)||pin(x)?`<small>${src(x)}${src(x)&&meta(x)?" · ":""}${esc(meta(x))}${pin(x)}</small>`:""}</span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${wkPinned(x,st,d.end)?`<button class="wkUnpin" data-wk-unpin="${x.ID}" title="Vrati iz ove nedjelje">Ukloni iz nedjelje</button>`:due(x)}</div>`;
  const doneRowD=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${esc(x.Odgovoran||"")} · ${x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
  const doneRow=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
- const delegRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno" title="${esc(x.Odgovoran||"")} je završio/la"></button><span class="wkText"><b>${esc(x.Zadatak)}</b>${meta(x)||src(x)?`<small>${src(x)}${src(x)&&meta(x)?" · ":""}${esc(meta(x))}</small>`:""}</span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka">→ Sastanak</button><span class="wkWho">${esc(x.Odgovoran||"")}</span>${due(x)}</div>`;
+ const delegRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno" title="${esc(x.Odgovoran||"")} je završio/la"></button><span class="wkText"><b>${esc(x.Zadatak)}</b><small><span class="wkOwner">${esc(x.Odgovoran||"")}</span>${src(x)?` · ${src(x)}`:""}${meta(x)?` · ${esc(meta(x))}`:""}</small></span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${due(x)}</div>`;
  const people=[...new Set(S.people||[])].filter(p=>!isMe(p));
  const ser=recurringSeries().filter(s=>s.Status!=="Završen");
  const kinds=[["mine","Moje"],["deleg","Delegiraj"],["meet","Na sastanak"],["note","Beleška"]];
- $("#view").innerHTML=`<div class="top"><div><div class="sm mute" style="margin:0 0 4px">${esc(wkLabel(st))}${closed?` · nedjelja zatvorena ${esc(fmtDate(closed.closedAt||""))}`:""}</div><h1>Moja nedjelja</h1></div>
+ const a=wkActivity(st),T=today();
+ const dayName=["Nedjelja","Ponedjeljak","Utorak","Srijeda","Četvrtak","Petak","Subota"][new Date(T+"T00:00:00").getDay()];
+ const closeDue=!closed&&((cur&&(new Date(T+"T00:00:00").getDay()+6)%7>=4)||st<wkMonday(T));
+ const mtgDay=m=>{const k=daysTo(m.Datum);return k===0?"Danas":k===1?"Sjutra":WK_DAYS[new Date(m.Datum+"T00:00:00").getDay()]};
+ const topicNames=ts=>ts.length?`${ts.length} ${plSr(ts.length,["tema","teme","tema"])} na agendi: ${ts.map(t=>esc(t.Zadatak)).join(", ")}`:"agenda prazna";
+ const mtgRow=(day,dayCls,title,status,statusCls,attr,link)=>`<div class="wkMtg" ${attr}><span class="wkMtgDay ${dayCls}">${day}</span><span class="wkText"><b>${title}</b><small class="${statusCls}">${status}</small></span><span class="wkMtgLink">${link}</span></div>`;
+ const kindsSeg=`<div class="wkSeg" role="group" aria-label="Kuda ide">${kinds.map(([k,l])=>`<button class="${weekView.kind===k?"on":""}" data-wk-kind="${k}">${l}</button>`).join("")}</div>`;
+ const dueChip=weekView.kind==="mine"||weekView.kind==="deleg"?`<label class="wkDueChip">Rok <input type="date" id="wkDue" value="${esc(wkDefaultDue(st))}"></label>`:"";
+ const extra=weekView.kind==="deleg"?`<label>Ko <input id="wkWho" list="wkPeople" placeholder="ime"></label><datalist id="wkPeople">${people.map(p=>`<option value="${esc(p)}"></option>`).join("")}</datalist>${delegHowHTML("wkHow",weekView.delegHow||"Mail")}<label>Delegirano <input type="date" id="wkDelegDate" value="${esc(today())}"></label>`
+  :weekView.kind==="meet"?`<label>Sastanak <select id="wkSeries">${wkMeetTargetsHTML(ser,weekView.series)}</select></label><span>${String(weekView.series).startsWith("m:")?"tema ide u agendu tog sastanka":weekView.series==="new"?"Enter otvara novi ad hoc sastanak sa ovom temom":"tema ide u agendu sljedećeg termina serije"}</span>`
+  :weekView.kind==="note"?`<span>ide u Neobrađene beleške — bez roka, razradiš kasnije</span>`:"";
+ $("#view").innerHTML=`<div class="top wkTop"><div><div class="wkDate">${cur?`${dayName} · `:""}${esc(wkLabel(st))}${closed?` · nedjelja zatvorena ${esc(fmtDate(closed.closedAt||""))}`:""}</div><h1>Moja nedjelja</h1></div>
    <div class="wkNav"><button class="btn" id="wkPrev" aria-label="Prethodna nedjelja">‹</button><button class="btn" id="wkNow" ${cur?"disabled":""}>Ova nedjelja</button><button class="btn" id="wkNext" aria-label="Sljedeća nedjelja">›</button></div>
-   <button class="btn wkCloseBtn" id="wkClose">${closed?"Dopuni zatvaranje":"Zatvori nedjelju"}</button></div>
+   <button class="btn wkCloseBtn${closeDue?" due":""}" id="wkClose">${closed?"Dopuni zatvaranje":"Zatvori nedjelju"}</button></div>
   ${closed?wkSnapshotHTML(st,closed):(st<wkMonday(today())?`<div class="wkPastNote">Ova nedjelja nije zatvorena — prikazano je današnje stanje obaveza, ne presjek iz te nedjelje.</div>`:"")}
   ${closed&&!cur?`<div class="wkLiveToggle"><button class="linkBtn" id="wkLiveT">${weekView.live?"Sakrij današnje stanje":"Prikaži današnje stanje obaveza za ove datume"}</button></div>`:""}
   ${closed&&!cur&&!weekView.live?"":`
   ${cur?wkKpiHTML(st,d):""}
   <section class="wkQuick">
-   <div class="wkQuickRow"><input id="wkInput" placeholder="Nova obaveza… (Enter)"><div class="wkSeg" role="group" aria-label="Kuda ide">${kinds.map(([k,l])=>`<button class="${weekView.kind===k?"on":""}" data-wk-kind="${k}">${l}</button>`).join("")}</div></div>
-   <div class="wkQuickRow wkQuickExtra">
-    ${weekView.kind==="deleg"?`<label>Ko <input id="wkWho" list="wkPeople" placeholder="ime"></label><datalist id="wkPeople">${people.map(p=>`<option value="${esc(p)}"></option>`).join("")}</datalist>${delegHowHTML("wkHow",weekView.delegHow||"Mail")}<label>Delegirano <input type="date" id="wkDelegDate" value="${esc(today())}"></label>`:""}
-    ${weekView.kind==="mine"||weekView.kind==="deleg"?`<label>Rok <input type="date" id="wkDue" value="${esc(wkDefaultDue(st))}"></label>`:""}
-    ${weekView.kind==="meet"?`<label>Sastanak <select id="wkSeries">${wkMeetTargetsHTML(ser,weekView.series)}</select></label><span class="sm mute">${String(weekView.series).startsWith("m:")?"tema ide u agendu tog sastanka":weekView.series==="new"?"Enter otvara novi ad hoc sastanak sa ovom temom":"tema ide u agendu sljedećeg termina serije"}</span>`:""}
-    ${weekView.kind==="note"?`<span class="sm mute">ide u Neobrađeno — razradiš kasnije</span>`:""}
-    <span class="sm mute" style="margin-left:auto">Enter dodaje</span>
-   </div>
+   <div class="wkQuickRow"><svg class="wkPlus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><label for="wkInput" class="srOnly">Nova obaveza</label><input id="wkInput" placeholder="Nova obaveza…">${kindsSeg}${dueChip}</div>
+   ${extra?`<div class="wkQuickRow wkQuickExtra">${extra}</div>`:""}
   </section>
   <div class="wkGrid">
-   <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!x.Otkazano).length} realizovano${d.mineDone.some(x=>x.Otkazano)?` · ${d.mineDone.filter(x=>x.Otkazano).length} otkazano`:""} · ${d.mineOpen.length} otvoreno</span></div>
+   <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!x.Otkazano).length?`${d.mineDone.filter(x=>!x.Otkazano).length} realizovano · `:""}${d.mineDone.some(x=>x.Otkazano)?`${d.mineDone.filter(x=>x.Otkazano).length} otkazano · `:""}${d.mineOpen.length} otvoreno</span></div>
     ${d.mineOpen.map(mineRow).join("")}${d.mineDone.map(doneRow).join("")}${!d.mineOpen.length&&!d.mineDone.length?`<div class="wkEmpty">Nema obaveza za ovu nedjelju.</div>`:""}
-    <div class="wkFoot"><button class="linkBtn" id="wkPick">+ Uzmi u ovu nedjelju iz kasnijih</button></div></section>
-   <section class="wkPanel"><div class="wkHead"><h2>Delegirano — follow-up</h2><span>${d.delegDone.length?`${d.delegDone.length} završeno · `:""}${d.deleg.length} otvoreno</span></div>
+    <div class="wkFoot"><button class="linkBtn" id="wkPick">+ Uzmi iz kasnijih</button></div></section>
+   <section class="wkPanel"><div class="wkHead"><h2>Delegirano</h2><span>${d.delegDone.length?`${d.delegDone.length} završeno · `:""}${d.deleg.length} otvoreno</span></div>
     ${d.deleg.map(delegRow).join("")}${d.delegDone.map(doneRowD).join("")}${!d.deleg.length&&!d.delegDone.length?`<div class="wkEmpty">Nema delegiranih obaveza sa rokom ove nedjelje.</div>`:""}</section>
-   <section class="wkPanel"><div class="wkHead"><h2>Za sastanke</h2><span>teme koje čekaju</span></div>
-    ${d.toFinish.length?`<div class="wkGroup wkFinish"><div class="wkGroupHead"><span class="wkFinishLbl">Održano, a nije zatvoreno</span><span>${d.toFinish.length}</span></div>${d.toFinish.map(m=>`<div class="wkTopic" data-wk-meeting="${m.ID}">${meetingLabel(m)} <span class="wkLate">${daysTo(m.Datum)===0?"danas":`prije ${Math.abs(daysTo(m.Datum))} d`}</span></div>`).join("")}</div>`:""}
-    ${d.meetingGroups.filter(g=>g.topics.length).map(g=>`<div class="wkGroup"><div class="wkGroupHead"><button class="linkBtn" data-wk-meeting="${g.meetingId}">${g.label}</button><span>zakazano</span></div>${g.topics.map(t=>`<div class="wkTopic" data-wk-note="${t.ID}">• ${esc(t.Zadatak)}</div>`).join("")}</div>`).join("")}
-    ${d.queued.map(g=>`<div class="wkGroup"><div class="wkGroupHead"><button class="linkBtn" data-wk-series="${g.seriesId}">${esc(g.label)}</button><span>sljedeći: ${esc(g.next)}</span></div>${g.topics.map(t=>`<div class="wkTopic" data-wk-note="${t.ID}">• ${esc(t.Zadatak)}</div>`).join("")}</div>`).join("")}
-    ${!d.meetingGroups.some(g=>g.topics.length)&&!d.queued.length&&!d.toFinish.length?`<div class="wkEmpty">Nema tema koje čekaju sastanak.</div>`:""}</section>
-   <section class="wkPanel"><div class="wkHead"><h2>Neobrađeno</h2><span>beleške koje čekaju odluku</span></div>
-    ${d.inbox.map(n=>`<div class="wkRow" data-wk-note="${n.ID}"><span class="wkText"><b style="font-weight:500">${esc(n.Zadatak)}</b></span><span class="wkInboxAct"><button class="linkBtn" data-wk-toact="${n.ID}">→ Akcija</button><button class="linkBtn" data-wk-tomeet="${n.ID}">→ Sastanak</button></span></div>`).join("")||`<div class="wkEmpty">Nema neobrađenih beleški.</div>`}</section>
+   <section class="wkPanel"><div class="wkHead"><h2>Sastanci ove nedjelje</h2><span>${a.ms.length?`${a.held.length} od ${a.ms.length} zatvoreno`:""}</span></div>
+    ${d.toFinish.map(m=>mtgRow(mtgDay(m),"late",meetingLabel(m),`održan, nije zatvoren${daysTo(m.Datum)<0?` · prije ${Math.abs(daysTo(m.Datum))} d`:""}`,"wkLate",`data-wk-meeting="${m.ID}"`,"Zatvori")).join("")}
+    ${d.meetingGroups.filter(g=>!d.toFinish.some(m=>m.ID===g.meetingId)).map(g=>{const m=meetingById(g.meetingId);return mtgRow(mtgDay(m),daysTo(m.Datum)===0?"today":"",g.label,topicNames(g.topics),"",`data-wk-meeting="${g.meetingId}"`,"Pripremi")}).join("")}
+    ${d.queued.map(g=>mtgRow("serija","",esc(g.label),`sljedeći: ${esc(g.next)} · ${topicNames(g.topics)}`,"",`data-wk-series="${g.seriesId}"`,"Otvori")).join("")}
+    ${!d.meetingGroups.length&&!d.queued.length&&!d.toFinish.length?`<div class="wkEmpty">${a.ms.length?"Svi sastanci ove nedjelje su zatvoreni.":"Nema sastanaka ove nedjelje."}</div>`:""}</section>
+   <section class="wkPanel"><div class="wkHead"><h2>Neobrađene beleške</h2><span>${d.inbox.length||""}</span></div>
+    ${d.inbox.map(n=>`<div class="wkRow" data-wk-note="${n.ID}"><span class="wkText"><b>${esc(n.Zadatak)}</b></span><span class="wkInboxAct"><button class="linkBtn" data-wk-toact="${n.ID}">Akcija</button><button class="linkBtn" data-wk-tomeet="${n.ID}">Sastanak</button></span></div>`).join("")||`<div class="wkEmpty">Nema neobrađenih beleški.</div>`}</section>
   </div>`}`;
  if($("#wkLiveT"))$("#wkLiveT").onclick=()=>{weekView.live=!weekView.live;vNedjelja()};
  if($("#wkRep"))$("#wkRep").onclick=()=>exportWeekReportPDF(st);
@@ -4519,7 +4566,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-111").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-112").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
