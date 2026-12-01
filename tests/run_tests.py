@@ -446,9 +446,17 @@ async def meeting_materials_from_computer(t: Ctx):
     check(await t.pg.locator(".lmTop [data-mat-open]").count() == 2, "materijali teme se ne vide u vođenju uživo")
     await t.ev("meetingMinutesDialog(1)"); await t.wait()
     body = await t.pg.inner_text("#dlgBody")
-    check("prilozi" in body.lower() and "1. Plan_2027.pdf" in body, "zapisnik nema listu priloga")
+    check("lista materijala" in body.lower() and "nijesu uključeni" in body and "1. Plan_2027.pdf" in body, "zapisnik nema jasnu listu materijala")
+    await t.ev("closeDlg();sendMinutesDialog(1)"); await t.wait()
+    check("Materijali se ne šalju automatski" in await t.pg.inner_text("#dlgBody"), "slanje ne upozorava da fajlovi nijesu priloženi")
+    await t.ev("closeDlg();backupDialog()"); await t.wait()
+    check("ne i pristup fajlovima" in await t.pg.inner_text("#dlgBody"), "Backup ne kaže da veze ka fajlovima ne prelaze")
     await t.ev("closeDlg();S.items.find(x=>x.ID===10).Materijali.push({ID:'izgubljen',Naziv:'Stari.docx'});meetingDialog(1)"); await t.wait()
     await t.pg.click('[data-mat-open="izgubljen"]'); await t.wait(300)
+    check(await t.pg.is_visible("#mrGo"), "nepovezan fajl ne nudi 'Ponovo poveži'")
+    await t.pg.click("#mrGo"); await t.wait(400)
+    rec = await t.ev("S.items.find(x=>x.ID===10).Materijali.find(x=>x.ID==='izgubljen')")
+    check(rec and rec["Naziv"] == "Plan_2027.pdf" and rec.get("PrethodniNaziv") == "Stari.docx", f"ponovno povezivanje nije zadržalo zapis: {rec}")
 
 VTZ_GMT = "BEGIN:VTIMEZONE\r\nTZID:GMT Standard Time\r\nBEGIN:STANDARD\r\nDTSTART:16010101T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:16010101T010000\r\nTZOFFSETFROM:+0000\r\nTZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n"
 VTZ_CE = "BEGIN:VTIMEZONE\r\nTZID:Central Europe Standard Time\r\nBEGIN:STANDARD\r\nDTSTART:16010101T030000\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:16010101T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n"

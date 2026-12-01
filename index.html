@@ -1320,7 +1320,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v122 · 01.12.2026.";
+const APP_VERSION="v123 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -1870,6 +1870,7 @@ function backupDialog(){
  openDlg(`<div class="row between"><h2>Backup</h2><button class="btn" id="mc">×</button></div>
  <div class="list" style="margin-top:12px">
   ${backupDue()?`<div class="card tight backupNotice"><b>Vrijeme je za backup</b><div class="sm mute">${S._lastBackup?`Posljednji potvrđeni backup je prije ${daysSince(S._lastBackup)} dana.`:"Još nema potvrđenog backupa."}</div></div>`:`<div class="sm mute" style="margin:0 2px 4px">Posljednji potvrđeni backup: ${esc(fmtDate(S._lastBackup))}.</div>`}
+  ${[...S.items,...(S.meetings||[])].some(o=>(o.Materijali||[]).length)?`<div class="sm mute" style="margin:0 2px 4px">Backup čuva nazive materijala sa sastanaka, ali ne i pristup fajlovima na računaru. Posle vraćanja backupa na drugom računaru ili brisanja podataka pregledača, fajl se ponovo povezuje klikom na njegov naziv.</div>`:""}
   <button class="card tight menuItem" id="mExport"><div><b>Napravi backup</b><div class="sm mute">Sačuvaj lokalne podatke kao JSON</div></div><span>›</span></button>
   <button class="card tight menuItem" id="mImport"><div><b>Vrati backup</b><div class="sm mute">Učitaj prethodno sačuvan JSON</div></div><span>›</span></button>
  </div>
@@ -2616,7 +2617,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  }
 
  if(extras.closing){section("Završna napomena");const ls=wrap(extras.closing,W-2*M,18,400);ensure(ls.length*22+6);drawLines(ls,M,y+18,18,400,DARK,false,22);y+=ls.length*22+6}
- if((d.attachments||[]).length){section("Prilozi");d.attachments.forEach(x=>{const ls=wrap(`${x.ref?x.ref+" ":""}${x.name}`,W-2*M,17,400);ensure(ls.length*21+6);drawLines(ls,M,y+18,17,400,DARK,false,21);y+=ls.length*21+6})}
+ if((d.attachments||[]).length){section("Lista materijala");inlineField("Napomena","Fajlovi nijesu uključeni u zapisnik.",{size:15,italic:true,color:MUTED});d.attachments.forEach(x=>{const ls=wrap(`${x.ref?x.ref+" ":""}${x.name}`,W-2*M,17,400);ensure(ls.length*21+6);drawLines(ls,M,y+18,17,400,DARK,false,21);y+=ls.length*21+6})}
  if(d.nextMeeting){y+=14;inlineField("Sljedeći sastanak",d.nextMeeting,{size:17,weight:600})}
 
  const total=pages.length;
@@ -2709,7 +2710,7 @@ function meetingMinutesDialog(meetingId,tempExtras=null){
    ${outcomeRows.length?`<div class="minutesSection"><h3>Pregled zadataka</h3><div class="proActionTableWrap"><table class="proActionTable"><thead><tr><th>Tačka</th><th>Zadatak</th><th>Odgovoran</th><th>Rok</th><th>Status</th></tr></thead><tbody>${outcomeTableRows}</tbody></table></div></div>`:""}
    <div class="minutesSection" data-min-box="closing" ${extras.closing?"":"hidden"}><h3>Završna napomena</h3><textarea id="minClosing" class="minutesFreeText minGrow" rows="2" placeholder="Opciono">${esc(extras.closing||"")}</textarea></div>
    <div class="minAdds">${opt("closing","Završna napomena")}</div>
-   ${meetingMaterialsList(m).length?`<div class="minutesSection"><h3>Prilozi</h3><div class="minAtt">${meetingMaterialsList(m).map(x=>`<div>${x.ref?`<b>${esc(x.ref)}</b> `:""}${esc(x.name)}</div>`).join("")}</div></div>`:""}
+   ${meetingMaterialsList(m).length?`<div class="minutesSection"><h3>Lista materijala</h3><div class="sm mute" style="margin:-2px 0 6px">Fajlovi nijesu uključeni u zapisnik — ovo je samo spisak.</div><div class="minAtt">${meetingMaterialsList(m).map(x=>`<div>${x.ref?`<b>${esc(x.ref)}</b> `:""}${esc(x.name)}</div>`).join("")}</div></div>`:""}
    ${d.nextMeeting?`<div class="minNext"><b>Sljedeći sastanak:</b> ${esc(d.nextMeeting)}</div>`:""}
   </div>`,`minutes:${meetingId}`,{refresh:()=>meetingMinutesDialog(meetingId,readMinutesExtras())});
 
@@ -3033,7 +3034,7 @@ document.addEventListener("dragover",e=>{if([...(e.dataTransfer?.items||[])].som
 document.addEventListener("drop",e=>{const f=[...(e.dataTransfer?.files||[])].find(x=>/\.ics$/i.test(x.name)||x.type==="text/calendar");if(!f)return;e.preventDefault();importICSFile(f)});
 const MAT_DB="obaveze_laptop_files",matMem=new Map();
 function matDb(){return new Promise((ok,no)=>{const r=indexedDB.open(MAT_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore("h");r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-async function matPut(id,hd){try{const db=await matDb();await new Promise((ok,no)=>{const tx=db.transaction("h","readwrite");tx.objectStore("h").put(hd,id);tx.oncomplete=ok;tx.onerror=()=>no(tx.error)})}catch(e){matMem.set(id,hd)}}
+async function matPut(id,hd){try{const db=await matDb();await new Promise((ok,no)=>{const tx=db.transaction("h","readwrite");tx.objectStore("h").put(hd,id);tx.oncomplete=ok;tx.onerror=()=>no(tx.error)});matMem.delete(id);return true}catch(e){matMem.set(id,hd);return false}}
 async function matGet(id){if(matMem.has(id))return matMem.get(id);try{const db=await matDb();return await new Promise(ok=>{const q=db.transaction("h").objectStore("h").get(id);q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(e){return null}}
 async function matDel(id){matMem.delete(id);try{const db=await matDb();db.transaction("h","readwrite").objectStore("h").delete(id)}catch(e){}}
 function matOwner(key){const [k,id]=String(key).split(":");return k==="m"?meetingById(Number(id)):S.items.find(x=>Number(x.ID)===Number(id))}
@@ -3048,15 +3049,27 @@ async function matAdd(key,after){
  if(!window.showOpenFilePicker){alert("Ovaj pregledač ne dozvoljava vezu sa fajlovima na računaru. Koristi Edge.");return}
  let hs=[];try{hs=await window.showOpenFilePicker({multiple:true,id:"obavezeMaterijali"})}catch(e){return}
  o.Materijali=Array.isArray(o.Materijali)?o.Materijali:[];
- for(const hd of hs){const id=`f${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}`;let size=0;try{size=(await hd.getFile()).size}catch(e){}o.Materijali.push({ID:id,Naziv:hd.name,Velicina:size,Dodato:today()});await matPut(id,hd)}
+ let lost=0;
+ for(const hd of hs){const id=`f${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}`;let size=0;try{size=(await hd.getFile()).size}catch(e){}o.Materijali.push({ID:id,Naziv:hd.name,Velicina:size,Dodato:today()});if(!await matPut(id,hd))lost++}
  save();after&&after();
+ if(lost)alert(`Veza ka ${lost===1?"fajlu":"fajlovima"} ne može trajno da se sačuva u ovom pregledaču. Radiće dok je aplikacija otvorena; posle toga ${lost===1?"ga":"ih"} ponovo poveži klikom na naziv.`);
+}
+function matMeta(id){for(const o of [...S.items,...(S.meetings||[])]){const x=(Array.isArray(o.Materijali)?o.Materijali:[]).find(z=>z.ID===id);if(x)return x}return null}
+function matRelinkDialog(id,why){
+ const meta=matMeta(id);if(!meta)return;
+ openDlg(`<h2>Fajl nije dostupan</h2><p class="mute" style="margin:10px 0 6px"><b>${esc(meta.Naziv)}</b></p><p class="mute" style="margin:0 0 16px">${esc(why)} Zapis na sastanku ostaje; izaberi isti (ili noviji) fajl na računaru i veza se obnavlja.</p><div class="btnrow"><button class="btn pri grow" id="mrGo">Ponovo poveži fajl</button><button class="btn grow" id="mrNo">Otkaži</button></div>`);
+ $("#mrNo").onclick=closeDlg;
+ $("#mrGo").onclick=async()=>{if(!window.showOpenFilePicker){alert("Ovaj pregledač ne dozvoljava vezu sa fajlovima na računaru. Koristi Edge.");return}
+  let hs=[];try{hs=await window.showOpenFilePicker({multiple:false,id:"obavezeMaterijali"})}catch(e){return}
+  const hd=hs[0];if(!hd)return;const okp=await matPut(id,hd);if(hd.name&&hd.name!==meta.Naziv){meta.PrethodniNaziv=meta.Naziv;meta.Naziv=hd.name}meta.Povezano=today();save();closeDlg();render();
+  if(!okp)alert("Veza ne može trajno da se sačuva u ovom pregledaču; radiće dok je aplikacija otvorena.");
+  matOpen(id)};
 }
 async function matOpen(id){
- const all=[...S.items,...(S.meetings||[])].flatMap(o=>Array.isArray(o.Materijali)?o.Materijali:[]),meta=all.find(x=>x.ID===id);
- const hd=await matGet(id);
- if(!hd){alert(`„${meta?.Naziv||"Fajl"}“ nije povezan na ovom računaru (npr. posle vraćanja backupa na drugom računaru). Ukloni ga i dodaj ponovo.`);return}
+ const meta=matMeta(id),hd=await matGet(id);
+ if(!hd){matRelinkDialog(id,"Veza ka fajlu ne postoji na ovom računaru (npr. posle vraćanja backupa ili brisanja podataka pregledača).");return}
  try{let p=hd.queryPermission?await hd.queryPermission({mode:"read"}):"granted";if(p!=="granted"&&hd.requestPermission)p=await hd.requestPermission({mode:"read"});if(p!=="granted")return}catch(e){}
- let f;try{f=await hd.getFile()}catch(e){alert(`„${meta?.Naziv||hd.name}“ više nije na istom mjestu na računaru (premješten, preimenovan ili obrisan). Ukloni ga i dodaj ponovo.`);return}
+ let f;try{f=await hd.getFile()}catch(e){matRelinkDialog(id,"Fajl više nije na istom mjestu (premješten, preimenovan ili obrisan).");return}
  const url=URL.createObjectURL(f);
  if(/^(application\/pdf|image\/|text\/)/.test(f.type)){window.open(url,"_blank");setTimeout(()=>URL.revokeObjectURL(url),120000);return}
  const a=document.createElement("a");a.href=url;a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},60000);
@@ -4779,6 +4792,7 @@ function sendMinutesDialog(meetingId,extras){
   <div class="list" style="margin-top:10px">${names.map((n,i)=>`<label class="card tight smRow"><input type="checkbox" data-sm-on="${i}" ${isMe(n)?"":"checked"}><b>${esc(n)}</b><input type="email" data-sm-mail="${i}" value="${esc(S.contacts[n]||"")}" placeholder="e-mail adresa"></label>`).join("")||`<div class="empty">Na zapisniku nema drugih prisutnih osim tebe.</div>`}</div>
   <label style="display:block;margin-top:10px">Dodatni primaoci (zarezom)<input id="smExtra" placeholder="adrese odvojene zarezom"></label>
   <label class="smCheck"><input type="checkbox" id="smBody" checked><span>U tijelo maila stavi i zaključke i zadatke</span></label>
+  ${meetingMaterialsList(m).length?`<div class="card tight icsSkip" style="margin-top:12px"><b>Materijali se ne šalju automatski</b><div class="sm">Zapisnik sadrži samo listu materijala (${meetingMaterialsList(m).length}). Ako primaocima trebaju fajlovi, priloži ih u mail ručno.</div></div>`:""}
   <div class="card tight" style="margin-top:12px;background:#f1f7f4"><b>Kako ide</b><div class="sm" style="margin-top:4px">1. Klikni „Pripremi mail”: PDF <b>${esc(fileName)}</b> se snima u Preuzimanja, a Outlook otvara novi mail sa primaocima i naslovom.<br>2. Prevuci PDF iz trake za preuzimanja (ili iz foldera Preuzimanja) u mail i pošalji. Pregledač ne može sam da priloži fajl u Outlook.</div></div>
   <div class="btnrow" style="margin-top:14px;justify-content:flex-end"><button class="btn pri" id="smGo">Pripremi mail</button></div>`,`sendMinutes:${meetingId}`,{dedupe:true});
  $("#smClose").onclick=navBack;
@@ -4805,7 +4819,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-122").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-123").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
