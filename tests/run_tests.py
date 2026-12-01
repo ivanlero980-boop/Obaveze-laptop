@@ -461,9 +461,17 @@ async def calendar_ics_import_export(t: Ctx):
     check("Sanja Lončar" in m["Ucesnici"] and not any("Sala" in p for p in m["Ucesnici"]), f"učesnici: {m['Ucesnici']}")
     check(await t.ev("S.contacts['Sanja Lončar']") == "sanja@example.com", "e-mail adresa učesnika nije zapamćena")
     await t.ev(f"meetingDialog({m['ID']})"); await t.wait()
-    async with t.pg.expect_download() as dl: await t.pg.click("#mdIcs")
+    await t.ev("window.__clip='';Object.defineProperty(navigator,'clipboard',{value:{writeText:async v=>{window.__clip=v}},configurable:true});window.__opened=[];window.open=u=>{window.__opened.push(u);return null};true")
+    await t.pg.click("#mdIcs"); await t.wait()
+    async with t.pg.expect_download() as dl: await t.pg.click("#ivIcs")
     txt = pathlib.Path(await (await dl.value).path()).read_text(encoding="utf-8")
     check("BEGIN:VEVENT" in txt and "SUMMARY:Uži kolegijum" in txt and "DTSTART:" in txt and "sanja@example.com" in txt, "izvoz .ics nije ispravan")
+    await t.wait(200)
+    clip = await t.ev("window.__clip")
+    check("sanja@example.com" in clip and "marko@example.com" in clip and "ivan@" not in clip, f"adrese nisu kopirane: {clip}")
+    await t.pg.click("#ivWeb"); await t.wait(200)
+    url = (await t.ev("window.__opened"))[0]
+    check(url.startswith("https://outlook.office.com/calendar/deeplink/compose?") and "rru=addevent" in url and "startdt=" in url and "T09%3A00%3A00Z" in url, f"link za Outlook na webu: {url[:160]}")
 
 FAKE_PICKER = """(()=>{window.__opened=[];window.open=u=>{window.__opened.push(u);return null};
  window.showOpenFilePicker=async()=>[{name:'Plan_2027.pdf',kind:'file',queryPermission:async()=>'granted',getFile:async()=>new File(['%PDF-1.4 test'],'Plan_2027.pdf',{type:'application/pdf'})},

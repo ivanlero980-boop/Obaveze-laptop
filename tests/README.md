@@ -47,7 +47,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | preparation_shows_open_items_per_person | Priprema prikazuje otvoreno po učesniku; „→ na agendu“ pravi povezanu temu (blok „Za follow-up“) |
 | meeting_screen_by_phase | Ekran sastanka: glavno dugme po fazi (priprema / održan / zatvoren), dodavanje teme u agendi, akcija sa prošlog sastanka prikazana jednom |
 | meetings_list_shows_state | Lista sastanaka: stanje u redu (agenda / održan, nije zatvoren / zatvoren), datum kao naslov u seriji, Ad hoc odmah ispod „Svi“ |
-| calendar_ics_import_export | Outlook pozivnica (.ics) postaje sastanak prave serije sa vremenom i učesnicima; ponovni uvoz ažurira; izvoz .ics |
+| calendar_ics_import_export | Outlook pozivnica (.ics) postaje sastanak prave serije sa vremenom i učesnicima; ponovni uvoz ažurira; „Pozivnica u Outlooku“: .ics, link za web, kopirane adrese |
 | meeting_materials_from_computer | Fajlovi sa računara uz temu i sastanak: otvaranje (PDF u prozoru, Office kao kopija), vidljivi uživo, „Lista materijala — fajlovi nijesu uključeni“, upozorenje pri slanju i u Backupu, „Ponovo poveži“ zadržava zapis |
 | calendar_ics_time_zones | Uvoz: UTC, Outlook VTIMEZONE (zima/ljeto), IANA zona; nepoznata zona prijavljena |
 | calendar_ics_recurring_and_moved | Uvoz: sljedeći termin ponavljajuće serije, pomjereni termin ažurira isti sastanak, otkazani prijavljen, nepodržano pravilo prijavljeno |

@@ -1316,11 +1316,17 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 /* v122: uvoz kalendara */
 .icsSkip{border-color:#ecd9a8;background:#fffaf0}.icsSkip .sm{color:var(--warn);margin-top:3px}
 .icsWarn{color:var(--warn);margin-top:3px}
+/* v126: pozivnica */
+.ivRow{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:10px;align-items:center;margin-top:6px;font-size:var(--fs-sub)}
+.ivRow input{padding:6px 8px;font-size:var(--fs-sub)}
+.ivOpts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ivOpts .btn{width:100%}
+@media(max-width:700px){.ivOpts{grid-template-columns:1fr}}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v125 · 01.12.2026.";
+const APP_VERSION="v126 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2928,6 +2934,39 @@ function icsZoneOffset(zone,y,mo,d,h,mi){// offset (minutes) in force at this wa
  return inDst?dst.to:std.to;
 }
 function ianaOffsetMin(tz,utcMs){try{const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(utcMs)),g=t=>+p.find(x=>x.type===t).value;return Math.round((Date.UTC(g("year"),g("month")-1,g("day"),g("hour"),g("minute"),g("second"))-utcMs)/60000)}catch(e){return null}}
+function meetingInviteText(m){
+ const agenda=liveTopics(m).map((t,i)=>`${i+1}. ${t.Zadatak}`).join("\n");
+ return [agenda?`Dnevni red:\n${agenda}`:"",m.Napomena||""].filter(Boolean).join("\n\n");
+}
+function outlookWebLink(m){
+ const ser=m.SerijaID?seriesById(m.SerijaID):null,title=(ser?seriesFullName(ser):"")||m.Naslov||"Sastanak";
+ const q=new URLSearchParams({path:"/calendar/action/compose",rru:"addevent",subject:title,body:meetingInviteText(m)});
+ if(m.Vrijeme){const st=new Date(`${m.Datum}T${m.Vrijeme}:00`),en=new Date(st.getTime()+(Number(m.Trajanje)||60)*60000);q.set("startdt",st.toISOString().replace(/\.\d{3}Z$/,"Z"));q.set("enddt",en.toISOString().replace(/\.\d{3}Z$/,"Z"))}
+ else{q.set("startdt",m.Datum);q.set("enddt",wkAdd(m.Datum,1));q.set("allday","true")}
+ const loc=(String(m.Napomena||"").match(/^Mjesto:\s*(.+)$/m)||[])[1];if(loc)q.set("location",loc);
+ return `https://outlook.office.com/calendar/deeplink/compose?${q.toString()}`;
+}
+function inviteDialog(m){
+ const ppl=(m.Ucesnici||[]).filter(p=>p&&!isMe(p));
+ const mails=()=>ppl.map(p=>(S.contacts||{})[p]).filter(Boolean);
+ const copy=async()=>{const t=mails().join("; ");if(!t)return false;try{await navigator.clipboard.writeText(t);return true}catch(e){return false}};
+ navOpen(`<div class="row between"><h2>Pozivnica za Outlook</h2><button class="btn" id="ivClose">×</button></div>
+  <p class="mute" style="margin:8px 0 12px">Aplikacija ne može sama poslati pozivnicu. Pripremi je ovdje, a u Outlooku samo zalijepi adrese (Ctrl+V) i klikni <b>Send</b>.</p>
+  ${m.Vrijeme?"":`<div class="card tight icsSkip" style="margin-bottom:10px"><b>Sastanak nema vrijeme početka</b><div class="sm">Pozivnica će biti cjelodnevna. Vrijeme upiši u „Uredi sastanak“.</div></div>`}
+  <div class="card tight"><b>Učesnici</b>${ppl.length?ppl.map((p,i)=>`<label class="ivRow"><span>${esc(p)}</span><input type="email" data-iv-mail="${i}" value="${esc((S.contacts||{})[p]||"")}" placeholder="e-mail adresa"></label>`).join(""):`<div class="sm mute" style="margin-top:4px">Nema upisanih učesnika.</div>`}</div>
+  <div class="ivOpts">
+   <div class="card tight"><b>Outlook na računaru</b><div class="sm mute">Preuzmi termin (.ics) i otvori ga. U terminu klikni <b>Invite Attendees</b> (Pozovi učesnike), zalijepi adrese i klikni <b>Send</b>.</div><button class="btn pri" id="ivIcs" style="margin-top:8px">Preuzmi .ics i kopiraj adrese</button></div>
+   <div class="card tight"><b>Outlook na webu</b><div class="sm mute">Otvara novu formu sastanka na outlook.office.com sa naslovom, vremenom i dnevnim redom. Zalijepi adrese u polje za učesnike i klikni <b>Send</b>.</div><button class="btn" id="ivWeb" style="margin-top:8px">Otvori na webu i kopiraj adrese</button></div>
+  </div>
+  <div class="sm mute" id="ivStatus" style="margin-top:10px" aria-live="polite"></div>`,`invite:${m.ID}`,{dedupe:true});
+ const status=t=>{const s=$("#ivStatus");if(s)s.textContent=t};
+ $("#ivClose").onclick=navBack;
+ $("#dlgBody").querySelectorAll("[data-iv-mail]").forEach(i=>i.onchange=()=>{const p=ppl[Number(i.dataset.ivMail)],v=i.value.trim();S.contacts=S.contacts||{};if(v)S.contacts[p]=v;else delete S.contacts[p];save()});
+ const missing=()=>ppl.filter(p=>!(S.contacts||{})[p]);
+ const after=async what=>{const ok=await copy(),miss=missing();status(`${what}${ok?` Adrese su kopirane (${mails().length}) — u Outlooku Ctrl+V.`:mails().length?" Adrese nijesu mogle da se kopiraju; prepiši ih iz liste.":""}${miss.length?` Bez adrese: ${miss.join(", ")}.`:""}`)};
+ $("#ivIcs").onclick=()=>{downloadMeetingICS(m);after("Termin je preuzet — otvori ga iz Preuzimanja.")};
+ $("#ivWeb").onclick=()=>{window.open(outlookWebLink(m),"_blank");after("Forma je otvorena u novom prozoru.")};
+}
 function parseICS(text){
  const lines=String(text||"").replace(/\r\n[ \t]/g,"").replace(/\n[ \t]/g,"").split(/\r?\n/);
  const unesc=s=>String(s||"").replace(/\\n/gi,"\n").replace(/\\([,;\\])/g,"$1");
@@ -3134,7 +3173,7 @@ function meetingDialog(id){
  };
  const taskRow=x=>{const k=x.Rok?daysTo(x.Rok):null,[v,c]=k===null?["",""]:k<0?[`kasni ${-k} d`,"bad"]:k===0?["danas","mid"]:[wkShort(x.Rok),""];return `<div class="prepRow" data-prep-item="${x.ID}"><button class="wkCheck" data-prep-done="${x.ID}" aria-label="Označi kao završeno"></button><div class="prepMain"><b>${esc(x.Zadatak)}</b><span>${esc(x.Odgovoran||"")}</span></div><span class="kpiVerdict ${c}">${esc(v)}</span></div>`};
  const primary=phase==="prep"?(isDesktop()?`<button class="btn pri" id="meetingLive">▶ Vodi uživo</button>`:""):phase==="held"?`<button class="btn pri" id="kmFinish">Završi sastanak</button>`:`<button class="btn pri" id="sendMinutes">Pošalji zapisnik</button>`;
- const secondary=[phase==="prep"?`<button class="btn" id="mdIcs" title="Preuzmi termin kao .ics i otvori ga u Outlooku">Dodaj u Outlook</button>`:"",phase==="prep"?`<button class="btn" id="shareAgenda">Pošalji agendu</button>`:"",phase==="held"&&isDesktop()?`<button class="btn" id="meetingLive">▶ Nastavi uživo</button>`:"",phase!=="prep"?`<button class="btn" id="meetingMinutes">Zapisnik</button>`:"",phase==="held"?`<button class="btn" id="sendMinutes">Pošalji zapisnik</button>`:"",finished&&ser?`<button class="btn" id="kmNextMeeting">Zakaži sljedeći</button>`:""].filter(Boolean).join("");
+ const secondary=[phase==="prep"?`<button class="btn" id="mdIcs" title="Pripremi pozivnicu za Outlook">Pozivnica u Outlooku</button>`:"",phase==="prep"?`<button class="btn" id="shareAgenda">Pošalji agendu</button>`:"",phase==="held"&&isDesktop()?`<button class="btn" id="meetingLive">▶ Nastavi uživo</button>`:"",phase!=="prep"?`<button class="btn" id="meetingMinutes">Zapisnik</button>`:"",phase==="held"?`<button class="btn" id="sendMinutes">Pošalji zapisnik</button>`:"",finished&&ser?`<button class="btn" id="kmNextMeeting">Zakaži sljedeći</button>`:""].filter(Boolean).join("");
  const follow=!finished?`<section class="mdSide"><div class="mdSecHead"><h3>Za follow-up</h3><span>otvoreno sa učesnicima i sa prošlog sastanka</span></div>${followUpHTML(m)}</section>`:"";
  const tasks=openA.length?`<section class="mdSide"><div class="mdSecHead"><h3>Zadaci sa ovog sastanka</h3><span>${openA.length} otvoreno</span></div><div class="prepPerson">${openA.map(taskRow).join("")}</div></section>`:"";
  navOpen(`<div class="mdHead"><div class="mdTitle"><div class="mdKicker">${esc(wkShort(m.Datum))}${String(m.Datum||"").slice(0,4)}.${m.Vrijeme?` · ${esc(m.Vrijeme)}`:""} <span class="mdPhase ${phase}">${phaseLbl}</span></div><h2 tabindex="-1" autofocus>${ser?esc(seriesFullName(ser)):esc(m.Naslov||"Sastanak")}</h2>
@@ -3152,7 +3191,7 @@ function meetingDialog(id){
  on("#kdc",navBack);
  on("#openSeries",()=>seriesDialog(m.SerijaID));
  on("#openMeetingNote",()=>meetingNoteDialog(m.ID));
- on("#mdIcs",()=>downloadMeetingICS(m));
+ on("#mdIcs",()=>inviteDialog(m));
  on("#shareAgenda",()=>shareText(`${ser?.Naziv||m.Naslov||"Sastanak"} — agenda`,meetingAgendaText(m)));
  on("#sendMinutes",()=>sendMinutesDialog(m.ID));
  on("#meetingMinutes",()=>meetingMinutesDialog(m.ID));
@@ -4854,7 +4893,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-125").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-126").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
