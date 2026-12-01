@@ -35,6 +35,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | week_layout_calm | Red delegiranja pokazuje ko i kako, broj zatvorenih sastanaka, „Zatvori nedjelju“ istaknuto tek od petka |
 | kpi_and_detail_open | Pokazatelji su prisutni (bez ukinutog), detalj se otvara sa stavkama |
 | live_meeting_flow | Tema → diskusija → zaključci i zadaci kao jedna lista (1.1, 1.2), dodjela odgovornog, uklanjanje |
+| live_reorder_conclusions | Promjena redoslijeda zaključaka uživo (dugmad i Alt+Shift+↑/↓); brojevi, zadatak i zapisnik prate |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
 | send_minutes_prepares_mail | Slanje zapisnika priprema mail i pamti adresu |
 | carried_topic_keeps_links | Prenesena tema zadržava vezu sa obavezom |

@@ -245,6 +245,24 @@ async def live_meeting_flow(t: Ctx):
     check(await t.ev("document.getElementById('liveMinutesPane')") is None, "desni sažetak se i dalje prikazuje")
 
 @test
+async def live_reorder_conclusions(t: Ctx):
+    """v114: conclusions can be reordered in live mode; numbering, linked task and minutes follow."""
+    topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Prvi"}, {"ID": 2, "Tekst": "Drugi"}, {"ID": 3, "Tekst": "Treći"}])
+    await t.load(state([topic, A(20, "Treći", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=3)], [dict(MEET)]))
+    await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
+    await t.pg.hover('.lcRow:has([data-lc-text="3"]) .lcNoCell')
+    await t.pg.click('[data-lc-move="3:-1"]'); await t.wait()
+    order = await t.ev("S.items.find(x=>x.ID===10).Zakljucci.map(z=>z.Tekst)")
+    check(order == ["Prvi", "Treći", "Drugi"], f"pomjeranje gore ne radi: {order}")
+    await t.pg.focus('[data-lc-text="1"]'); await t.pg.keyboard.press("Alt+Shift+ArrowDown"); await t.wait()
+    order = await t.ev("S.items.find(x=>x.ID===10).Zakljucci.map(z=>z.Tekst)")
+    check(order == ["Treći", "Prvi", "Drugi"], f"Alt+Shift+↓ ne radi: {order}")
+    check(await t.ev("liveView.topicId") == 10, "prečica je promijenila temu umjesto zaključka")
+    pts = await t.ev("topicPoints(S.items.find(x=>x.ID===10),1).map(p=>[p.no,p.text,p.owner])")
+    check(pts[0] == ["1.1", "Treći", "Sanja Lončar"], f"zadatak nije pratio svoj zaključak: {pts}")
+    check("1.1 Treći" in await t.ev("meetingConclusionsText(meetingById(1))"), "zapisnik ne prati novi redoslijed")
+
+@test
 async def minutes_pdf_and_mail_text(t: Ctx):
     topic = dict(TOPIC, IzDiskusije="Teza A\nTeza B", Zakljucci=[{"ID": 1, "Tekst": "Odluka"}, {"ID": 2, "Tekst": "Zadatak X"}])
     act = A(20, "Zadatak X", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=2)
