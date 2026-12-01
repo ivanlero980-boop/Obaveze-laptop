@@ -1313,11 +1313,14 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .laMat{margin-top:16px}.laMat .matList{flex-direction:column;align-items:stretch}
 .minAtt{font-size:var(--fs-sub);display:grid;gap:3px}
 @media print{.matAdd,.matDel{display:none!important}}
+/* v122: uvoz kalendara */
+.icsSkip{border-color:#ecd9a8;background:#fffaf0}.icsSkip .sm{color:var(--warn);margin-top:3px}
+.icsWarn{color:var(--warn);margin-top:3px}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v121 · 01.12.2026.";
+const APP_VERSION="v122 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2903,50 +2906,123 @@ function downloadMeetingICS(m){
  a.href=URL.createObjectURL(blob);a.download=`${minutesFileName({title:((m.SerijaID&&seriesById(m.SerijaID))?seriesFullName(seriesById(m.SerijaID)):m.Naslov)||"Sastanak",date:fmtDate(m.Datum)}).replace(/^Zapisnik-/,"Sastanak-")}.ics`;
  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},30000);
 }
+const WIN_TZ={"UTC":"UTC","Coordinated Universal Time":"UTC","GMT Standard Time":"Europe/London","Greenwich Standard Time":"Atlantic/Reykjavik","W. Europe Standard Time":"Europe/Berlin","Central Europe Standard Time":"Europe/Budapest","Central European Standard Time":"Europe/Warsaw","Romance Standard Time":"Europe/Paris","E. Europe Standard Time":"Europe/Chisinau","FLE Standard Time":"Europe/Kiev","GTB Standard Time":"Europe/Bucharest","Turkey Standard Time":"Europe/Istanbul","Russian Standard Time":"Europe/Moscow","Israel Standard Time":"Asia/Jerusalem","Arabian Standard Time":"Asia/Dubai","Eastern Standard Time":"America/New_York","Central Standard Time":"America/Chicago","Mountain Standard Time":"America/Denver","Pacific Standard Time":"America/Los_Angeles","China Standard Time":"Asia/Shanghai","Tokyo Standard Time":"Asia/Tokyo","India Standard Time":"Asia/Kolkata","AUS Eastern Standard Time":"Australia/Sydney"};
+function icsOffsetMin(s){const m=String(s||"").match(/^([+-])(\d{2})(\d{2})/);return m?(m[1]==="-"?-1:1)*(+m[2]*60+ +m[3]):null}
+function icsNthWeekday(y,mo,spec){// spec like "-1SU" or "2SU"; mo 1..12 → day of month
+ const m=String(spec||"").match(/^([+-]?\d)?(MO|TU|WE|TH|FR|SA|SU)$/);if(!m)return null;
+ const n=m[1]?parseInt(m[1],10):1,wd=["SU","MO","TU","WE","TH","FR","SA"].indexOf(m[2]);
+ if(n>0){const first=new Date(Date.UTC(y,mo-1,1)).getUTCDay();return 1+((wd-first+7)%7)+(n-1)*7}
+ const last=new Date(Date.UTC(y,mo,0)),ld=last.getUTCDate(),lw=last.getUTCDay();return ld-((lw-wd+7)%7)+(n+1)*7;
+}
+function icsZoneOffset(zone,y,mo,d,h,mi){// offset (minutes) in force at this wall time, from a VTIMEZONE definition
+ const std=zone.STANDARD,dst=zone.DAYLIGHT;
+ if(!dst||!std)return (std||dst)?.to??null;
+ const trans=b=>{const r=b.rrule||{},bm=+r.BYMONTH,bd=r.BYDAY;if(!bm||!bd){const s=b.start;return s?{mo:+s.slice(4,6),d:+s.slice(6,8),hm:+s.slice(9,11)*60+ +s.slice(11,13)}:null}const dd=icsNthWeekday(y,bm,bd);if(dd==null)return null;const s=b.start||"T020000";const t=s.indexOf("T")>=0?s.slice(s.indexOf("T")+1):"020000";return {mo:bm,d:dd,hm:+t.slice(0,2)*60+ +t.slice(2,4)}};
+ const ds=trans(dst),ss=trans(std);if(!ds||!ss)return null;
+ const key=(a,b,c)=>a*100000+b*1440+c,w=key(mo,d,h*60+mi),kd=key(ds.mo,ds.d,ds.hm),ks=key(ss.mo,ss.d,ss.hm);
+ const inDst=kd<ks?(w>=kd&&w<ks):(w>=kd||w<ks);
+ return inDst?dst.to:std.to;
+}
+function ianaOffsetMin(tz,utcMs){try{const p=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(utcMs)),g=t=>+p.find(x=>x.type===t).value;return Math.round((Date.UTC(g("year"),g("month")-1,g("day"),g("hour"),g("minute"),g("second"))-utcMs)/60000)}catch(e){return null}}
 function parseICS(text){
  const lines=String(text||"").replace(/\r\n[ \t]/g,"").replace(/\n[ \t]/g,"").split(/\r?\n/);
- const evs=[];let cur=null;
  const unesc=s=>String(s||"").replace(/\\n/gi,"\n").replace(/\\([,;\\])/g,"$1");
+ const prop=ln=>{const i=ln.indexOf(":");if(i<0)return null;const head=ln.slice(0,i),val=ln.slice(i+1),[name,...ps]=head.split(";"),par={};ps.forEach(p=>{const j=p.indexOf("=");if(j>0)par[p.slice(0,j).toUpperCase()]=p.slice(j+1).replace(/^"|"$/g,"")});return {N:name.toUpperCase(),val,par}};
+ const rrule=v=>Object.fromEntries(String(v).split(";").map(x=>x.split("=")).filter(x=>x.length===2).map(([k,v])=>[k.toUpperCase(),v]));
+ const zones={},evs=[];let cur=null,zone=null,zpart=null,stack=[];
  for(const ln of lines){
-  if(ln==="BEGIN:VEVENT"){cur={att:[]};continue}
-  if(ln==="END:VEVENT"){if(cur)evs.push(cur);cur=null;continue}
+  if(/^BEGIN:/i.test(ln)){const t=ln.slice(6).toUpperCase();stack.push(t);
+   if(t==="VEVENT")cur={att:[],exdates:[]};else if(t==="VTIMEZONE")zone={id:""};else if(zone&&(t==="STANDARD"||t==="DAYLIGHT"))zpart={kind:t};
+   continue}
+  if(/^END:/i.test(ln)){const t=ln.slice(4).toUpperCase();stack.pop();
+   if(t==="VEVENT"){if(cur)evs.push(cur);cur=null}else if(t==="VTIMEZONE"){if(zone&&zone.id)zones[zone.id]=zone;zone=null}else if(zpart&&(t==="STANDARD"||t==="DAYLIGHT")){zone[zpart.kind]=zpart;zpart=null}
+   continue}
+  const p=prop(ln);if(!p)continue;
+  if(zpart){if(p.N==="TZOFFSETTO")zpart.to=icsOffsetMin(p.val);else if(p.N==="DTSTART")zpart.start=p.val.trim();else if(p.N==="RRULE")zpart.rrule=rrule(p.val);continue}
+  if(zone&&!cur){if(p.N==="TZID")zone.id=p.val.trim();continue}
   if(!cur)continue;
-  const i=ln.indexOf(":");if(i<0)continue;
-  const head=ln.slice(0,i),val=ln.slice(i+1),[name,...ps]=head.split(";"),par={};
-  ps.forEach(p=>{const j=p.indexOf("=");if(j>0)par[p.slice(0,j).toUpperCase()]=p.slice(j+1).replace(/^"|"$/g,"")});
-  const N=name.toUpperCase();
-  if(N==="SUMMARY")cur.summary=unesc(val);
-  else if(N==="UID")cur.uid=val.trim();
-  else if(N==="LOCATION")cur.location=unesc(val);
-  else if(N==="DTSTART")cur.start={val,par};
-  else if(N==="DTEND")cur.end={val,par};
-  else if(N==="RRULE")cur.recurring=true;
-  else if(N==="ATTENDEE"||N==="ORGANIZER"){if(par.CUTYPE&&/ROOM|RESOURCE/i.test(par.CUTYPE))continue;const mail=val.replace(/^mailto:/i,"").trim();const nm=(par.CN||mail.split("@")[0]||"").trim();if(nm)cur.att.push({name:nm,mail})}
+  if(p.N==="SUMMARY")cur.summary=unesc(p.val);
+  else if(p.N==="UID")cur.uid=p.val.trim();
+  else if(p.N==="LOCATION")cur.location=unesc(p.val);
+  else if(p.N==="STATUS")cur.status=p.val.trim().toUpperCase();
+  else if(p.N==="DTSTART")cur.start={val:p.val.trim(),par:p.par};
+  else if(p.N==="DTEND")cur.end={val:p.val.trim(),par:p.par};
+  else if(p.N==="RRULE")cur.rrule=rrule(p.val);
+  else if(p.N==="RECURRENCE-ID")cur.rid={val:p.val.trim(),par:p.par};
+  else if(p.N==="EXDATE")p.val.split(",").forEach(v=>cur.exdates.push({val:v.trim(),par:p.par}));
+  else if(p.N==="ATTENDEE"||p.N==="ORGANIZER"){if(p.par.CUTYPE&&/ROOM|RESOURCE/i.test(p.par.CUTYPE))continue;const mail=p.val.replace(/^mailto:/i,"").trim();const nm=(p.par.CN||mail.split("@")[0]||"").trim();if(nm)cur.att.push({name:nm,mail})}
  }
- const toLocal=x=>{if(!x)return null;const v=x.val.trim();
-  if(/^\d{8}$/.test(v)||x.par.VALUE==="DATE")return {date:`${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6,8)}`,time:"",ms:null};
-  const mm=v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);if(!mm)return null;
-  const dt=mm[7]?new Date(Date.UTC(+mm[1],+mm[2]-1,+mm[3],+mm[4],+mm[5],+mm[6])):new Date(+mm[1],+mm[2]-1,+mm[3],+mm[4],+mm[5],+mm[6]);
-  return {date:iso(dt),time:`${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`,ms:dt.getTime()}};
- return evs.map(e=>{const s=toLocal(e.start),en=toLocal(e.end);return s?{...e,date:s.date,time:s.time,duration:s.ms&&en?.ms?Math.max(15,Math.round((en.ms-s.ms)/60000)):60}:null}).filter(Boolean);
+ // date-time value → {ms, date, time, allDay, warn}
+ const resolve=x=>{if(!x)return null;const v=x.val;
+  if(/^\d{8}$/.test(v)||x.par.VALUE==="DATE")return {allDay:true,date:`${v.slice(0,4)}-${v.slice(4,6)}-${v.slice(6,8)}`,time:"",ms:null,key:v.slice(0,8)};
+  const m=v.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(Z?)$/);if(!m)return {bad:`nepoznat format vremena „${v}“`};
+  const Y=+m[1],Mo=+m[2],D=+m[3],H=+m[4],Mi=+m[5],Sx=+m[6],wall=Date.UTC(Y,Mo-1,D,H,Mi,Sx);let ms=null,warn="";
+  if(m[7])ms=wall;
+  else if(x.par.TZID){const tz=x.par.TZID,z=zones[tz];let off=z?icsZoneOffset(z,Y,Mo,D,H,Mi):null;
+   if(off==null){const iana=WIN_TZ[tz]||(/^[A-Za-z]+\/[A-Za-z_]+/.test(tz)?tz:null);if(iana){off=ianaOffsetMin(iana,wall);if(off!=null){const o2=ianaOffsetMin(iana,wall-off*60000);if(o2!=null)off=o2}}}
+   if(off==null){warn=`vremenska zona „${tz}“ nije prepoznata — vrijeme je upisano kao lokalno, provjeri ga`;ms=new Date(Y,Mo-1,D,H,Mi,Sx).getTime()}else ms=wall-off*60000}
+  else ms=new Date(Y,Mo-1,D,H,Mi,Sx).getTime();
+  const dt=new Date(ms);return {allDay:false,ms,date:iso(dt),time:`${String(dt.getHours()).padStart(2,"0")}:${String(dt.getMinutes()).padStart(2,"0")}`,warn,key:new Date(ms).toISOString().slice(0,16)}};
+ return evs.map(e=>{const s=resolve(e.start),en=resolve(e.end),rid=resolve(e.rid);
+  const bad=[s?.bad,en?.bad,rid?.bad].filter(Boolean);
+  return {...e,startR:s,endR:en,ridR:rid,exR:e.exdates.map(resolve).filter(Boolean),bad,
+   duration:s?.ms&&en?.ms?Math.max(15,Math.round((en.ms-s.ms)/60000)):(s?.allDay?0:60)}});
+}
+// next occurrence on/after today of a simple DAILY/WEEKLY rule (INTERVAL, BYDAY, COUNT, UNTIL, EXDATE)
+function icsNextOccurrence(e){
+ const r=e.rrule||{},freq=r.FREQ,s=e.startR;if(!s||s.bad||s.allDay&&!s.date)return {err:"početak termina nije čitljiv"};
+ if(!["DAILY","WEEKLY"].includes(freq))return {err:`pravilo ponavljanja ${freq||"?"} nije podržano`};
+ if(Object.keys(r).some(k=>!["FREQ","INTERVAL","BYDAY","COUNT","UNTIL","WKST"].includes(k)))return {err:"složeno pravilo ponavljanja nije podržano"};
+ const iv=Math.max(1,+r.INTERVAL||1),days=freq==="WEEKLY"?(r.BYDAY?r.BYDAY.split(",").map(x=>["SU","MO","TU","WE","TH","FR","SA"].indexOf(x.replace(/^[+-]?\d+/,""))):[new Date(s.date+"T00:00:00").getDay()]):null;
+ const until=r.UNTIL?String(r.UNTIL).slice(0,8):null,count=r.COUNT?+r.COUNT:null,ex=new Set(e.exR.map(x=>x.date));
+ const start=new Date(s.date+"T00:00:00"),startMon=new Date(start);startMon.setDate(start.getDate()-((start.getDay()+6)%7));
+ const T=today();let n=0;
+ for(let k=0;k<3660;k++){const d=new Date(start);d.setDate(start.getDate()+k);const ds=iso(d);
+  if(until&&ds.replace(/-/g,"")>until)break;
+  let hit=false;
+  if(freq==="DAILY")hit=k%iv===0;
+  else{const wk=Math.floor((d-startMon)/(7*86400000));hit=wk%iv===0&&days.includes(d.getDay())}
+  if(!hit)continue;n++;if(count&&n>count)break;
+  if(ex.has(ds))continue;
+  if(ds>=T)return {date:ds,key:s.allDay?ds.replace(/-/g,""):new Date(new Date(`${ds}T${s.time}:00`).getTime()).toISOString().slice(0,16)};
+ }
+ return {err:"serija nema budućih termina"};
 }
 function importICSFile(file){
  const r=new FileReader();
  r.onload=()=>{
   const evs=parseICS(r.result);
   if(!evs.length){openDlg(`<h2>Pozivnica nije prepoznata</h2><p class="mute" style="margin:10px 0 16px">U fajlu ${esc(file.name)} nema kalendarskog termina. U Outlooku otvori termin i sačuvaj ga kao iCalendar (.ics).</p><button class="btn pri" style="width:100%" id="icsErr">Zatvori</button>`);$("#icsErr").onclick=closeDlg;return}
-  const norm_=s=>String(s||"").toLocaleLowerCase().replace(/\s+/g," ").trim();
-  const done=evs.map(e=>{
+  const nrm=s=>String(s||"").toLocaleLowerCase().replace(/\s+/g," ").trim();
+  const rows=[];
+  const findBy=(uid,rid)=>(S.meetings||[]).find(x=>x.KalendarUID===uid&&String(x.KalendarRID||"")===String(rid||""));
+  const upsert=(e,date,time,rid,label)=>{
    const people=[...new Set(e.att.map(a=>a.name))];
    e.att.forEach(a=>{if(a.mail&&a.mail.includes("@")&&!isMe(a.name)){S.contacts=S.contacts||{};S.contacts[a.name]=a.mail}});
-   const ser=recurringSeries().find(s=>[s.Naziv,seriesFullName(s)].some(n=>norm_(n)===norm_(e.summary)));
-   let m=e.uid?(S.meetings||[]).find(x=>x.KalendarUID===e.uid&&(!e.recurring||x.Datum===e.date)):null,updated=!!m;
-   if(m){Object.assign(m,{Datum:e.date,Vrijeme:e.time,Trajanje:e.duration});const known=new Set((m.Ucesnici||[]).map(norm_));people.forEach(p=>{if(!known.has(norm_(p)))m.Ucesnici.push(p)})}
-   else{m={ID:++S.lastMeetingId,SerijaID:ser?ser.ID:null,Naslov:ser?"":(e.summary||"Sastanak"),Datum:e.date,Vrijeme:e.time,Trajanje:e.duration,Ucesnici:people,Napomena:e.location?`Mjesto: ${e.location}`:"",Status:"Aktivan",Sistem:ser?.Sistem||"Osiguranje",KalendarUID:e.uid||""};S.meetings.push(m)}
-   return {m,updated,recurring:e.recurring};
+   const ser=recurringSeries().find(s=>[s.Naziv,seriesFullName(s)].some(n=>nrm(n)===nrm(e.summary)));
+   let m=e.uid?findBy(e.uid,rid):null;const was=m?{d:m.Datum,t:m.Vrijeme}:null;
+   const dur=e.duration||60;
+   if(m){Object.assign(m,{Datum:date,Vrijeme:time,Trajanje:dur});const known=new Set((m.Ucesnici||[]).map(nrm));people.forEach(p=>{if(!known.has(nrm(p)))m.Ucesnici.push(p)})}
+   else{m={ID:++S.lastMeetingId,SerijaID:ser?ser.ID:null,Naslov:ser?"":(e.summary||"Sastanak"),Datum:date,Vrijeme:time,Trajanje:dur,Ucesnici:people,Napomena:e.location?`Mjesto: ${e.location}`:"",Status:"Aktivan",Sistem:ser?.Sistem||"Osiguranje",KalendarUID:e.uid||"",KalendarRID:rid||""};S.meetings.push(m)}
+   const moved=was&&(was.d!==date||was.t!==time);
+   rows.push({m,note:[label||(was?(moved?`pomjeren sa ${fmtDate(was.d)}${was.t?` ${was.t}`:""}`:"postojeći sastanak ažuriran"):"novi sastanak"),m.SerijaID?"prepoznata serija":"",`${(m.Ucesnici||[]).length} učesnika`].filter(Boolean).join(" · "),warn:[e.startR?.warn].filter(Boolean).join("; ")});
+  };
+  const byUid={};evs.forEach(e=>{const k=e.uid||("_"+Math.random());(byUid[k]=byUid[k]||[]).push(e)});
+  evs.forEach(e=>{
+   const title=e.summary||"Sastanak";
+   if(e.bad.length){rows.push({skip:title,why:e.bad.join("; ")});return}
+   if(e.rid){// one occurrence of a recurring series: moved or cancelled
+    const rk=e.ridR.allDay?e.ridR.key:e.ridR.key,ex=findBy(e.uid,rk);
+    if(e.status==="CANCELLED"){rows.push({skip:title,why:ex?`termin ${fmtDate(ex.Datum)} je otkazan u Outlooku — sastanak u aplikaciji nije diran, obriši ga ako treba`:`otkazan termin (${fmtDate(e.ridR.date)}) — nije uvezen`,m:ex});return}
+    upsert(e,e.startR.date,e.startR.time,rk,ex?null:`pomjereni termin serije (prvobitno ${fmtDate(e.ridR.date)})`);return}
+   if(e.status==="CANCELLED"){rows.push({skip:title,why:"termin je otkazan u Outlooku — nije uvezen"});return}
+   if(e.rrule){const nx=icsNextOccurrence(e);if(nx.err){rows.push({skip:title,why:`${nx.err} — uvezi pojedinačni termin (u Outlooku otvori samo taj termin i sačuvaj ga kao .ics)`});return}
+    const moved=(byUid[e.uid]||[]).some(x=>x.rid&&x.ridR&&x.ridR.key===nx.key);if(moved)return;
+    upsert(e,nx.date,e.startR.time,nx.key,`sljedeći termin serije iz Outlooka`);return}
+   upsert(e,e.startR.date,e.startR.time,"",null);
   });
   save();norm();render();
-  openDlg(`<h2>Uvezeno iz kalendara</h2><div class="list" style="margin-top:12px">${done.map(x=>`<button class="card tight" data-ics-open="${x.m.ID}" style="text-align:left"><b>${meetingLabel(x.m)}${x.m.Vrijeme?` · ${esc(x.m.Vrijeme)}`:""}</b><div class="sm mute">${x.updated?"postojeći sastanak ažuriran":"novi sastanak"}${x.m.SerijaID?" · prepoznata serija":""} · ${(x.m.Ucesnici||[]).length} učesnika${x.recurring?" · ponavljajući termin: uvezen je samo ovaj termin":""}</div></button>`).join("")}</div><button class="btn" style="width:100%;margin-top:12px" id="icsOk">U redu</button>`);
+  openDlg(`<h2>Uvoz iz kalendara</h2><div class="list" style="margin-top:12px">${rows.map(x=>x.skip?`<div class="card tight icsSkip"><b>${esc(x.skip)}</b><div class="sm">${esc(x.why)}</div></div>`:`<button class="card tight" data-ics-open="${x.m.ID}" style="text-align:left"><b>${meetingLabel(x.m)}${x.m.Vrijeme?` · ${esc(x.m.Vrijeme)}`:""}</b><div class="sm mute">${esc(x.note)}</div>${x.warn?`<div class="sm icsWarn">${esc(x.warn)}</div>`:""}</button>`).join("")}</div><button class="btn" style="width:100%;margin-top:12px" id="icsOk">U redu</button>`);
   $("#icsOk").onclick=closeDlg;
   $("#dlgBody").querySelectorAll("[data-ics-open]").forEach(b=>b.onclick=()=>{closeDlg();meetingDialog(Number(b.dataset.icsOpen))});
  };
@@ -4729,7 +4805,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-121").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-122").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

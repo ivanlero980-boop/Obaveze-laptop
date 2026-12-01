@@ -47,6 +47,8 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | meetings_list_shows_state | Lista sastanaka: stanje u redu (agenda / održan, nije zatvoren / zatvoren), datum kao naslov u seriji, Ad hoc odmah ispod „Svi“ |
 | calendar_ics_import_export | Outlook pozivnica (.ics) postaje sastanak prave serije sa vremenom i učesnicima; ponovni uvoz ažurira; izvoz .ics |
 | meeting_materials_from_computer | Fajlovi sa računara uz temu i sastanak: otvaranje (PDF u prozoru, Office kao kopija), vidljivi uživo, lista priloga u zapisniku, poruka za nepovezan fajl |
+| calendar_ics_time_zones | Uvoz: UTC, Outlook VTIMEZONE (zima/ljeto), IANA zona; nepoznata zona prijavljena |
+| calendar_ics_recurring_and_moved | Uvoz: sljedeći termin ponavljajuće serije, pomjereni termin ažurira isti sastanak, otkazani prijavljen, nepodržano pravilo prijavljeno |
 | sidebar_series_submenu_toggles | Podmeni Sastanci se otvara, sklapa i zatvara na drugom ekranu |
 | sidebar_tools_and_counts | Backup, Istorija i Osobe dostupni iz lijevog menija; broj crven kad nešto kasni, sa objašnjenjem; podsjetnik za backup |
 | print_minutes_hides_edit_buttons | Pri štampi zapisnika ne vide se dugmad „Ispravi“ |

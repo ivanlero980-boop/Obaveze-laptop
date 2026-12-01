@@ -450,6 +450,60 @@ async def meeting_materials_from_computer(t: Ctx):
     await t.ev("closeDlg();S.items.find(x=>x.ID===10).Materijali.push({ID:'izgubljen',Naziv:'Stari.docx'});meetingDialog(1)"); await t.wait()
     await t.pg.click('[data-mat-open="izgubljen"]'); await t.wait(300)
 
+VTZ_GMT = "BEGIN:VTIMEZONE\r\nTZID:GMT Standard Time\r\nBEGIN:STANDARD\r\nDTSTART:16010101T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0000\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:16010101T010000\r\nTZOFFSETFROM:+0000\r\nTZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n"
+VTZ_CE = "BEGIN:VTIMEZONE\r\nTZID:Central Europe Standard Time\r\nBEGIN:STANDARD\r\nDTSTART:16010101T030000\r\nTZOFFSETFROM:+0200\r\nTZOFFSETTO:+0100\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=10\r\nEND:STANDARD\r\nBEGIN:DAYLIGHT\r\nDTSTART:16010101T020000\r\nTZOFFSETFROM:+0100\r\nTZOFFSETTO:+0200\r\nRRULE:FREQ=YEARLY;BYDAY=-1SU;BYMONTH=3\r\nEND:DAYLIGHT\r\nEND:VTIMEZONE\r\n"
+def ics(*events, tz=""):
+    return "BEGIN:VCALENDAR\r\nPRODID:-//Microsoft Corporation//Outlook 16.0 MIMEDIR//EN\r\nVERSION:2.0\r\n" + tz + "".join(
+        "BEGIN:VEVENT\r\n" + "".join(l + "\r\n" for l in ev) + "END:VEVENT\r\n" for ev in events) + "END:VCALENDAR\r\n"
+
+async def import_ics(t, text, name="poziv.ics"):
+    f = pathlib.Path(tempfile.mkdtemp()) / name; f.write_text(text, encoding="utf-8")
+    await t.ev("route='sastanci';render()"); await t.wait()
+    async with t.pg.expect_file_chooser() as fc: await t.pg.click("#importIcsMain")
+    await (await fc.value).set_files(str(f)); await t.wait(400)
+    out = await t.pg.inner_text("#dlgBody"); await t.ev("closeDlg()"); return out
+
+@test
+async def calendar_ics_time_zones(t: Ctx):
+    """v122: UTC, Outlook VTIMEZONE (winter and summer), IANA zone and an unknown zone are converted to local time correctly."""
+    await t.load(state())
+    await import_ics(t, ics(["UID:u1", "SUMMARY:UTC", "DTSTART:20270112T090000Z", "DTEND:20270112T100000Z"],
+                            ["UID:u2", "SUMMARY:London zima", "DTSTART;TZID=GMT Standard Time:20270112T100000", "DTEND;TZID=GMT Standard Time:20270112T110000"],
+                            ["UID:u3", "SUMMARY:London ljeto", "DTSTART;TZID=GMT Standard Time:20270713T100000", "DTEND;TZID=GMT Standard Time:20270713T103000"],
+                            ["UID:u4", "SUMMARY:New York", "DTSTART;TZID=America/New_York:20270112T100000", "DTEND;TZID=America/New_York:20270112T110000"], tz=VTZ_GMT))
+    got = {m["Naslov"]: (m["Datum"], m["Vrijeme"], m["Trajanje"]) for m in await t.ev("S.meetings")}
+    check(got["UTC"] == ("2027-01-12", "10:00", 60), f"UTC: {got['UTC']}")
+    check(got["London zima"] == ("2027-01-12", "11:00", 60), f"London zima: {got['London zima']}")
+    check(got["London ljeto"] == ("2027-07-13", "11:00", 30), f"London ljeto: {got['London ljeto']}")
+    check(got["New York"] == ("2027-01-12", "16:00", 60), f"New York: {got['New York']}")
+    out = await import_ics(t, ics(["UID:u5", "SUMMARY:Nepoznata zona", "DTSTART;TZID=Mars Standard Time:20270112T100000", "DTEND;TZID=Mars Standard Time:20270112T110000"]))
+    check("nije prepoznata" in out, "nepoznata vremenska zona nije prijavljena")
+
+@test
+async def calendar_ics_recurring_and_moved(t: Ctx):
+    """v122: recurring series imports its next occurrence; a moved occurrence updates that meeting; a cancelled one is reported, not imported."""
+    await t.load(state())
+    nxt = T + datetime.timedelta(days=(1 - T.weekday()) % 7)          # next Tuesday (or today)
+    moved_to = nxt + datetime.timedelta(days=1)
+    ymd = lambda x: x.isoformat().replace("-", "")
+    master = ["UID:serija-1", "SUMMARY:Kolegijum prodaje", "DTSTART;TZID=Central Europe Standard Time:20260106T100000",
+              "DTEND;TZID=Central Europe Standard Time:20260106T110000", "RRULE:FREQ=WEEKLY;BYDAY=TU"]
+    await import_ics(t, ics(master, tz=VTZ_CE))
+    ms = await t.ev("S.meetings")
+    check(len(ms) == 1 and ms[0]["Datum"] == nxt.isoformat() and ms[0]["Vrijeme"] == "10:00", f"sljedeći termin serije: {ms}")
+    exc = ["UID:serija-1", "SUMMARY:Kolegijum prodaje", f"RECURRENCE-ID;TZID=Central Europe Standard Time:{ymd(nxt)}T100000",
+           f"DTSTART;TZID=Central Europe Standard Time:{ymd(moved_to)}T120000", f"DTEND;TZID=Central Europe Standard Time:{ymd(moved_to)}T130000"]
+    out = await import_ics(t, ics(exc, tz=VTZ_CE))
+    ms = await t.ev("S.meetings")
+    check(len(ms) == 1 and ms[0]["Datum"] == moved_to.isoformat() and ms[0]["Vrijeme"] == "12:00", f"pomjereni termin nije ažurirao sastanak: {ms}")
+    check("pomjeren" in out, "uvoz ne kaže da je termin pomjeren")
+    later = nxt + datetime.timedelta(days=7)
+    out = await import_ics(t, ics(["UID:serija-1", "SUMMARY:Kolegijum prodaje", "STATUS:CANCELLED", f"RECURRENCE-ID;TZID=Central Europe Standard Time:{ymd(later)}T100000",
+                                   f"DTSTART;TZID=Central Europe Standard Time:{ymd(later)}T100000", f"DTEND;TZID=Central Europe Standard Time:{ymd(later)}T110000"], tz=VTZ_CE))
+    check(len(await t.ev("S.meetings")) == 1 and "otkazan" in out, "otkazani termin je uvezen ili nije prijavljen")
+    out = await import_ics(t, ics(["UID:x", "SUMMARY:Mjesečni", "DTSTART:20260105T090000Z", "DTEND:20260105T100000Z", "RRULE:FREQ=MONTHLY;BYDAY=1MO"]))
+    check(len(await t.ev("S.meetings")) == 1 and "nije podržano" in out, "nepodržano ponavljanje nije jasno prijavljeno")
+
 @test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
@@ -487,7 +541,7 @@ async def print_minutes_hides_edit_buttons(t: Ctx):
 # ---------------------------------------------------------------- runner
 
 async def run_one(browser, fn, url):
-    ctx = await browser.new_context(viewport={"width": 1536, "height": 870}, accept_downloads=True)
+    ctx = await browser.new_context(viewport={"width": 1536, "height": 870}, accept_downloads=True, timezone_id="Europe/Podgorica", locale="sr-Latn-ME")
     await ctx.add_init_script(STANDALONE)
     page = await ctx.new_page(); errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
