@@ -37,6 +37,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | live_meeting_flow | Tema → diskusija → zaključci i zadaci kao jedna lista (1.1, 1.2), dodjela odgovornog, uklanjanje |
 | live_reorder_conclusions | Promjena redoslijeda zaključaka uživo (dugmad i Alt+Shift+↑/↓); brojevi, zadatak i zapisnik prate |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
+| minutes_compact_and_complete | Zapisnik: opciona polja na klik i sama se čuvaju, prazna tema „Nije razmatrano.“, sljedeći sastanak, ti nijesi podrazumijevani primalac |
 | send_minutes_prepares_mail | Slanje zapisnika priprema mail i pamti adresu |
 | carried_topic_keeps_links | Prenesena tema zadržava vezu sa obavezom |
 | preparation_shows_open_items_per_person | Priprema prikazuje otvoreno po učesniku; „→ na agendu“ pravi povezanu temu (blok „Za follow-up“) |

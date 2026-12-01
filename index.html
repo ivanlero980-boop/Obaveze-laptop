@@ -1261,11 +1261,28 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .mtMain .chip{font-size:var(--fs-micro)}
 .mtLate{font-style:normal;color:#a24a3f}
 .mtGo{color:var(--mute);font-size:var(--fs-body)}
+/* v117: zapisnik */
+.minHead{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:-4px -4px 14px;padding:10px 4px 12px;background:var(--paper,#f7f8f7);border-bottom:1px solid var(--line-soft)}
+.minHead h2{flex:1;margin:0;font-size:var(--fs-title)}
+.minHeadAct{display:flex;gap:8px;align-items:center}
+.minHeadAct .btn{width:auto;height:36px;padding:0 14px;margin:0;font-size:var(--fs-sub)}
+.minHeadAct .minX{width:36px;padding:0}
+.proPeople.solo{grid-template-columns:1fr}
+.proPeople .minutesFreeText.minGrow{min-height:0;resize:none;overflow:hidden;line-height:1.45}
+.minutesFreeText.minGrow{min-height:0;resize:none;overflow:hidden}
+.minAdds{display:flex;gap:14px;margin:4px 0 6px}
+.minAdds:empty{display:none}
+.minAdd{border:0;background:none;padding:2px 0;font-size:var(--fs-caption);color:var(--mute);cursor:pointer}
+.minAdd:hover{color:var(--green-deep)}
+.minAdd[hidden],[data-min-box][hidden]{display:none!important}
+.minNext{margin-top:18px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:var(--fs-sub)}
+.minNext b{color:var(--green)}
+@media print{.minHead,.minAdds{display:none!important}}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v116 · 01.12.2026.";
+const APP_VERSION="v117 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2264,7 +2281,8 @@ function meetingMinutesData(m){
   actions:actions.map(actionObj),
   get tasks(){return minutesTasks(this)},
   projects:projects.map(x=>{const linkedAgenda=agenda.find(a=>Number(a.PovezaniProjekatID)===Number(x.ID));return {id:x.ID,title:x.Naziv||"Projekat",due:x.Rok?fmtDate(x.Rok):"",status:x.Status||"Aktivan",detail:x.Cilj||"",agendaId:Number(linkedAgenda?.ID||x.AgendaIzvorID)||null}}),
-  notes:notes.map(x=>({id:x.ID,title:x.Zadatak,detail:x["Detalji dogovora"]||x.Napomena||""}))
+  notes:notes.map(x=>({id:x.ID,title:x.Zadatak,detail:x["Detalji dogovora"]||x.Napomena||""})),
+  nextMeeting:(()=>{if(!ser)return "";const nx=seriesMeetings(ser.ID).filter(z=>Number(z.ID)!==Number(m.ID)&&(z.Datum||"")>(m.Datum||"")).sort((a,b)=>(a.Datum||"").localeCompare(b.Datum||""))[0];return nx?`${wkShort(nx.Datum)}${String(nx.Datum).slice(0,4)}.`:""})()
  };
 }
 function readMinutesExtras(){
@@ -2349,120 +2367,6 @@ function minutesPlainText(d,extras={},generatedAt=minutesGeneratedAt()){
  if(extras.closing)out+=`\n\nZAVRŠNA NAPOMENA\n${extras.closing}`;
  out+=`\n\nGenerisano: ${generatedAt} · Obaveze`;
  return out;
-}
-function minutesPrintHTML(d,extras={},generatedAt=minutesGeneratedAt(),documentTitle=null){
- const para=v=>esc(v||"").replace(/\n/g,"<br>");
- const actionById=id=>d.actions.find(x=>Number(x.id)===Number(id));
- const projectById=id=>d.projects.find(x=>Number(x.id)===Number(id));
- const meetingNo=(extras.meetingNo||d.meetingNo||"").toString().trim();
- const present=extras.present!==undefined?extras.present:d.participants;
- const absent=extras.absent||"";
-
- const agenda=d.agenda.map(a=>`<div class="agendaLine"><span>${a.no}.</span><div>${esc(a.title)}${a.archived?` <em>· Arhivirana</em>`:""}</div></div>`).join("");
-
- const unconsideredAgenda=d.agenda.filter(a=>!a.processed&&(a.carry||a.transferredTo));
- const topics=d.agenda.filter(a=>!unconsideredAgenda.some(u=>Number(u.id)===Number(a.id))).map(a=>{
-  const linkedActions=a.actions.map(actionById).filter(Boolean);
-  const linkedProjects=a.projects.map(projectById).filter(Boolean);
-  const unprocessed=!a.processed;
-  let transfer="";
-  if(a.transferredTo)transfer=`Prenesena na sljedeći sastanak (${a.transferredTo}).`;
-  else if(a.carry)transfer=`Prenosi se na sljedeći sastanak.`;
-  else if(unprocessed&&a.carryDecision==="Ne prenosi")transfer="Bez ishoda · nije preneseno";
-
-  const actions=linkedActions.map((x,i)=>`<div class="actionItem">
-    <div class="actionRef">${a.no}.${i+1}</div>
-    <div class="actionBody"><div class="actionTitle">${esc(x.title)}</div>
-      <div class="actionMeta">${x.owner?`<span><b>Odgovoran:</b> ${esc(x.owner)}</span>`:""}${x.due?`<span><b>Rok:</b> ${esc(x.due)}</span>`:""}</div>
-      ${x.detail?`<div class="actionDetail">${para(x.detail)}</div>`:""}
-    </div></div>`).join("");
-
-  const projects=linkedProjects.map((x,i)=>{
-   const ref=`${a.no}.${linkedActions.length+i+1}`;
-   return `<div class="projectItem"><div class="actionRef">${ref}</div><div class="actionBody"><div class="actionTitle">${esc(x.title)}</div>${x.due?`<div class="actionMeta"><span><b>Rok:</b> ${esc(x.due)}</span></div>`:""}${x.detail?`<div class="actionDetail">${para(x.detail)}</div>`:""}</div></div>`;
-  }).join("");
-
-  return `<section class="topic">
-    <h2><span>${a.no}.</span>${esc(a.title)}${a.archived?` <em>· Arhivirana</em>`:""}</h2>
-    ${a.discussion?`<div class="field"><div class="fieldLabel">Iz diskusije</div><div class="fieldValue discussionPrint">${para(a.discussion)}</div></div>`:""}
-    ${a.conclusions?.length===1?`<div class="field"><div class="fieldLabel">Zaključak</div><div class="fieldValue">${para(a.conclusions[0].text)}</div></div>`:a.conclusions?.length>1?`<div class="field"><div class="fieldLabel">Zaključci</div><div class="fieldValue">${a.conclusions.map(c=>`<div style="display:flex;gap:8px;margin-bottom:3px"><b>${c.no}.</b><div>${para(c.text)}</div></div>`).join("")}</div></div>`:""}
-    ${a.processed&&!a.discussion&&!a.conclusion&&!linkedActions.length&&!linkedProjects.length?`<div class="field"><div class="fieldLabel">Ishod</div><div class="fieldValue">Razmotreno, bez posebnog zaključka.</div></div>`:""}
-    ${actions?`<div class="field"><div class="fieldLabel">Akcije</div><div class="fieldValue">${actions}</div></div>`:""}
-    ${projects?`<div class="field"><div class="fieldLabel">Projekat</div><div class="fieldValue">${projects}</div></div>`:""}
-    ${transfer?`<div class="field"><div class="fieldLabel">Prenos</div><div class="fieldValue transfer">${esc(transfer)}</div></div>`:""}
-  </section>`;
- }).join("");
- const unconsideredHTML=unconsideredAgenda.length?`<table><thead><tr><th>Tačka</th><th>Tema</th></tr></thead><tbody>${unconsideredAgenda.map(a=>`<tr><td>${a.no}</td><td>${esc(a.title)}</td></tr>`).join("")}</tbody></table>`:"";
-
- const notes=d.notes.map(x=>`<div class="noteItem"><b>${esc(x.title)}</b>${x.detail?`<div>${para(x.detail)}</div>`:""}</div>`).join("");
-
- const unlinked=d.actions.filter(x=>!x.agendaId).map(x=>`<div class="actionItem">
-   <div class="actionRef">—</div><div class="actionBody"><div class="actionTitle">${esc(x.title)}</div>
-   <div class="actionMeta">${x.owner?`<span><b>Odgovoran:</b> ${esc(x.owner)}</span>`:""}${x.due?`<span><b>Rok:</b> ${esc(x.due)}</span>`:""}</div></div></div>`).join("");
-
- const outcomeRows=[];
- d.actions.forEach(x=>{const a=d.agenda.find(z=>Number(z.id)===Number(x.agendaId)),ix=a?a.actions.findIndex(id=>Number(id)===Number(x.id)):-1,ref=a&&ix>=0?`${a.no}.${ix+1}`:"—";outcomeRows.push({ref,type:"Akcija",title:x.title,owner:x.owner||"—",due:x.due||"—",status:x.status||x.rawStatus||"Otvoreno",sort:a?Number(a.no):9999,sub:ix>=0?ix+1:999});});
- d.projects.forEach(x=>{const a=d.agenda.find(z=>Number(z.id)===Number(x.agendaId)),ix=a?a.projects.findIndex(id=>Number(id)===Number(x.id)):-1,base=a?a.actions.length:0,ref=a&&ix>=0?`${a.no}.${base+ix+1}`:"—";outcomeRows.push({ref,type:"Projekat",title:x.title,owner:"—",due:x.due||"—",status:x.status||"Aktivan",sort:a?Number(a.no):9999,sub:base+ix+1});});
- outcomeRows.sort((a,b)=>a.sort-b.sort||a.sub-b.sub);
- outcomeRows.splice(0,outcomeRows.length,...d.tasks);
- const outcomeTableRows=outcomeRows.map(x=>`<tr><td>${esc(x.ref)}</td><td>${esc(x.type)}</td><td>${esc(x.title)}</td><td>${esc(x.owner)}</td><td>${esc(x.due)}</td><td>${esc(x.status)}</td></tr>`).join("");
-
- return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(documentTitle||minutesFileName(d))}</title><style>
- @page{size:A4;margin:0}
- *{box-sizing:border-box}
- html,body{margin:0;padding:0}
- body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d2924;font-size:10pt;line-height:1.42;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .printSheet{padding:14mm 15mm 14mm;min-height:297mm}
- .brand{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:9mm;border-bottom:1.3px solid #008562}
- .brand img{width:44mm;height:auto;display:block}
- .docHead{text-align:right;padding-top:1mm}
- .docType{font-size:8.5pt;font-weight:700;letter-spacing:.12em;color:#008562;text-transform:uppercase}
- .docTitle{font-size:18pt;line-height:1.12;font-weight:700;margin-top:2mm}
- .docSub{font-size:9.5pt;color:#68736e;margin-top:2mm}
- .people{margin-top:5mm;border:1px solid #c9d1ce;background:#f1f7f4;display:grid;grid-template-columns:34mm 1fr}
- .people .label,.people .value{padding:2.7mm 3mm;border-bottom:1px solid #c9d1ce}
- .people .label{font-weight:700;color:#008562}
- .people>div:nth-last-child(-n+2){border-bottom:0}
- .sectionTitle{font-size:12pt;font-weight:700;color:#008562;margin:7mm 0 3mm;border-bottom:1px solid #c9d1ce;padding-bottom:2mm;break-after:avoid-page;page-break-after:avoid}
- .intro,.closing{font-size:9.7pt;line-height:1.5}
- .agendaLine{display:grid;grid-template-columns:8mm 1fr;padding:1.1mm 0;break-inside:avoid}
- .agendaLine span{font-weight:700;color:#008562}
- .agendaLine em,.topic h2 em{font-size:8pt;font-style:normal;color:#7d8a83;font-weight:400}
- .topic{margin-top:5mm;break-inside:avoid-page;page-break-inside:avoid;border-top:1px solid #008562;padding-top:2.5mm}
- .topic h2{font-size:11.4pt;margin:0 0 2mm;display:flex;gap:2mm;align-items:baseline}
- .topic h2 span{color:#008562}
- .field{display:grid;grid-template-columns:31mm 1fr;border-top:1px solid #e1e7e3}
- .field:last-child{border-bottom:1px solid #e1e7e3}
- .fieldLabel{font-weight:700;color:#008562;padding:2mm 2mm 2mm 0}
- .fieldValue{padding:2mm 0 2mm 2mm;border-left:1px solid #e1e7e3}
- .actionItem,.projectItem{display:grid;grid-template-columns:11mm 1fr;margin-bottom:2mm}
- .actionItem:last-child,.projectItem:last-child{margin-bottom:0}
- .actionRef{font-weight:700;color:#008562}
- .actionTitle{font-weight:600}
- .actionMeta{display:flex;gap:6mm;flex-wrap:wrap;color:#53615a;font-size:8.8pt;margin-top:.8mm}
- .actionDetail{font-size:8.8pt;color:#53615a;margin-top:.8mm}
- .transfer{font-style:italic;color:#53615a}
- .noteItem{padding:2mm 0;border-bottom:1px solid #e7ece9}
- table{width:100%;border-collapse:collapse;font-size:8.4pt;break-inside:auto}
- th{background:#008562;color:#fff;text-align:left;padding:2.2mm;font-weight:700}
- td{padding:2.1mm;border:1px solid #c9d1ce;vertical-align:top}
- tr{break-inside:avoid;page-break-inside:avoid}
- tbody tr:nth-child(even){background:#f1f7f4}
- .footer{margin-top:8mm;border-top:1px solid #c9d1ce;padding-top:2mm;color:#7b8781;font-size:7.5pt;display:flex;justify-content:space-between;break-inside:avoid}
- @media print{a{color:inherit;text-decoration:none}}
- </style></head><body><div class="printSheet">
- <header class="brand"><img src="./logo-grawe-2021.png" alt="GRAWE"><div class="docHead"><div class="docType">Zapisnik</div><div class="docTitle">${esc(d.title||"Sastanak")}</div><div class="docSub">${esc(d.date||"—")}${meetingNo?` · ${esc(meetingNo)}. sastanak`:""}</div></div></header>
- <div class="people"><div class="label">Prisustvovali</div><div class="value">${esc(present||"—")}</div>${absent?`<div class="label">Odsutni</div><div class="value">${esc(absent)}</div>`:""}</div>
- ${extras.intro?`<div class="sectionTitle">Uvod</div><div class="intro">${para(extras.intro)}</div>`:""}
- ${agenda?`<div class="sectionTitle">Dnevni red</div>${agenda}`:""}
- ${topics?`<div class="sectionTitle">Obrada tačaka dnevnog reda</div>${topics}`:""}
- ${unconsideredHTML?`<div class="sectionTitle">Tačke koje nijesu razmatrane i prenose se na sljedeći sastanak</div>${unconsideredHTML}`:""}
- ${notes?`<div class="sectionTitle">Beleške</div>${notes}`:""}
- ${unlinked?`<div class="sectionTitle">Ostale akcije</div>${unlinked}`:""}
- ${outcomeRows.length?`<div class="sectionTitle">Pregled ishoda</div><table><thead><tr><th>Tačka</th><th>Tip</th><th>Ishod / obaveza</th><th>Odgovoran</th><th>Rok</th><th>Status</th></tr></thead><tbody>${outcomeTableRows}</tbody></table>`:""}
- ${extras.closing?`<div class="sectionTitle">Završna napomena</div><div class="closing">${para(extras.closing)}</div>`:""}
- <div class="footer"><span>Obaveze</span><span>Generisano: ${esc(generatedAt)}</span></div>
- </div></body></html>`;
 }
 function minutesFileName(d){
  const raw=`Zapisnik-${d.title||"Sastanak"}-${d.date||""}`;
@@ -2621,6 +2525,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
    });
   }
   if(a.processed&&!a.discussion&&!a.points.length&&!linkedProjects.length)inlineField("Ishod","Razmotreno, bez posebnog zaključka.",{size:17});
+  if(!a.processed&&!a.discussion&&!a.points.length&&!linkedProjects.length&&!a.transferredTo&&!a.carry&&a.carryDecision!=="Ne prenosi")inlineField("Ishod","Nije razmatrano.",{size:17,italic:true,color:MUTED});
 
   linkedProjects.forEach((x,i)=>inlineField("Projekat",`${a.no}.${a.points.length+i+1} ${x.title}${x.due?` · Rok: ${x.due}`:""}${x.detail?`\n${x.detail}`:""}`,{size:17,weight:600}));
 
@@ -2664,12 +2569,13 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  pdfOutcomeRows.sort((a,b)=>a.sort-b.sort||a.sub-b.sub);pdfOutcomeRows.splice(0,pdfOutcomeRows.length,...d.tasks);
  if(pdfOutcomeRows.length){
   section("Pregled zadataka");
-  const cols=[65,105,330,145,115,115],heads=["Tačka","Tip","Zadatak","Odgovoran","Rok","Status"],headH=38,totalW=cols.reduce((a,b)=>a+b,0);
+  const cols=[65,435,145,115,115],heads=["Tačka","Zadatak","Odgovoran","Rok","Status"],headH=38,totalW=cols.reduce((a,b)=>a+b,0);
   ensure(headH+48);ctx.fillStyle="#e3efea";ctx.fillRect(M,y,totalW,headH);ctx.strokeStyle=GREEN;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(M+totalW,y);ctx.moveTo(M,y+headH);ctx.lineTo(M+totalW,y+headH);ctx.stroke();let xx=M;heads.forEach((h,i)=>{font(14,700);ctx.fillStyle=DARK;ctx.fillText(h,xx+7,y+24);xx+=cols[i]});y+=headH;
-  pdfOutcomeRows.forEach(x=>{const vals=[x.ref,x.type,x.title,x.owner,x.due,x.status],lines=vals.map((v,i)=>wrap(v,cols[i]-14,13,i===0?700:400)),rh=Math.max(...lines.map(v=>v.length))*17+10;ensure(rh);ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,y+rh);ctx.lineTo(M+totalW,y+rh);ctx.stroke();let cx=M;for(let i=0;i<cols.length;i++){drawLines(lines[i],cx+7,y+18,13,i===0?700:400,DARK,false,17);cx+=cols[i]}y+=rh;});
+  pdfOutcomeRows.forEach(x=>{const vals=[x.ref,x.type&&x.type!=="Zadatak"&&x.type!=="Akcija"?`${x.title} · ${x.type.toLowerCase()}`:x.title,x.owner,x.due,x.status],lines=vals.map((v,i)=>wrap(v,cols[i]-14,13,i===0?700:400)),rh=Math.max(...lines.map(v=>v.length))*17+10;ensure(rh);ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,y+rh);ctx.lineTo(M+totalW,y+rh);ctx.stroke();let cx=M;for(let i=0;i<cols.length;i++){drawLines(lines[i],cx+7,y+18,13,i===0?700:400,DARK,false,17);cx+=cols[i]}y+=rh;});
  }
 
  if(extras.closing){section("Završna napomena");const ls=wrap(extras.closing,W-2*M,18,400);ensure(ls.length*22+6);drawLines(ls,M,y+18,18,400,DARK,false,22);y+=ls.length*22+6}
+ if(d.nextMeeting){y+=14;inlineField("Sljedeći sastanak",d.nextMeeting,{size:17,weight:600})}
 
  const total=pages.length;
  pages.forEach((c,i)=>{
@@ -2724,6 +2630,7 @@ function meetingMinutesDialog(meetingId,tempExtras=null){
    ${a.discussion?`<div class="proField"><div class="proLabel">Iz diskusije</div><div>${discHTML(a.discussion)}</div></div>`:""}
    ${a.points.length?`<div class="proField"><div class="proLabel">Zaključci</div><div>${a.points.map(p=>pointHTML(p,true)).join("")}</div></div>`:""}
    ${a.processed&&!a.discussion&&!a.points.length&&!linkedProjects.length?`<div class="proField"><div class="proLabel">Ishod</div><div>Razmotreno, bez posebnog zaključka.</div></div>`:""}
+   ${!a.processed&&!a.discussion&&!a.points.length&&!linkedProjects.length&&!transfer?`<div class="proField"><div class="proLabel">Ishod</div><div>Nije razmatrano.</div></div>`:""}
    ${linkedProjects.length?`<div class="proField"><div class="proLabel">Projekat</div><div>${linkedProjects.map((x,i)=>`<div class="proOutcome"><b>${a.no}.${a.points.length+i+1}</b> ${esc(x.title)}${x.due?` · rok ${esc(x.due)}`:""}${x.detail?`<div>${esc(x.detail)}</div>`:""}<button class="minutesEdit" data-min-project="${x.id}">Ispravi projekat ›</button></div>`).join("")}</div></div>`:""}
    ${transfer?`<div class="proField"><div class="proLabel">Prenos</div><div><i>${esc(transfer)}</i></div></div>`:""}
   </div>`;
@@ -2740,35 +2647,36 @@ function meetingMinutesDialog(meetingId,tempExtras=null){
  d.projects.forEach(x=>{const a=d.agenda.find(z=>Number(z.id)===Number(x.agendaId)),ix=a?a.projects.findIndex(id=>Number(id)===Number(x.id)):-1,base=a?a.actions.length:0,ref=a&&ix>=0?`${a.no}.${base+ix+1}`:"—";outcomeRows.push({ref,type:"Projekat",title:x.title,owner:"—",due:x.due||"—",status:x.status||"Aktivan",sort:a?Number(a.no):9999,sub:base+ix+1});});
  outcomeRows.sort((a,b)=>a.sort-b.sort||a.sub-b.sub);
  outcomeRows.splice(0,outcomeRows.length,...d.tasks);
- const outcomeTableRows=outcomeRows.map(x=>`<tr><td>${esc(x.ref)}</td><td>${esc(x.type)}</td><td>${esc(x.title)}</td><td>${esc(x.owner)}</td><td>${esc(x.due)}</td><td>${esc(x.status)}</td></tr>`).join("");
+ const outcomeTableRows=outcomeRows.map(x=>`<tr><td>${esc(x.ref)}</td><td>${esc(x.title)}${x.type&&x.type!=="Zadatak"&&x.type!=="Akcija"?` <span class="minutesRecordMeta">· ${esc(x.type.toLowerCase())}</span>`:""}</td><td>${esc(x.owner)}</td><td>${esc(x.due)}</td><td>${esc(x.status)}</td></tr>`).join("");
 
- navOpen(`<div class="row between"><div><h2>Pregled zapisnika</h2><div class="sm mute">Dokument se automatski popunjava iz sastanka. Ručno koriguješ samo nekoliko polja u zaglavlju i opcionu napomenu.</div></div><button class="btn" id="minClose">×</button></div>
+ const opt=(k,lbl)=>`<button type="button" class="minAdd" data-min-show="${k}" ${extras[k]?"hidden":""}>+ ${lbl}</button>`;
+ navOpen(`<div class="minHead"><h2>Zapisnik</h2><div class="minHeadAct"><button class="btn" id="minPdf">Preuzmi PDF</button><button class="btn pri" id="minSend">Pošalji zapisnik</button><button class="btn minX" id="minClose" aria-label="Zatvori">×</button></div></div>
   <div class="proMinutesPreview">
    <div class="proBrand"><img src="./logo-grawe-2021.png" alt="GRAWE"><div><div class="proDocType">ZAPISNIK</div><div class="proDocTitle">${esc(d.title)}</div><div class="proDocMeta">${esc(d.date||"—")}<span class="proNoWrap"> · <input id="minMeetingNo" class="proInlineInput" inputmode="numeric" value="${esc(extras.meetingNo||"")}" placeholder="broj">. sastanak</span></div></div></div>
-   <div class="proPeople">
-    <label><span>Prisustvovali</span><textarea id="minPresent" class="minutesFreeText">${esc(extras.present||"")}</textarea></label>
-    <label><span>Odsutni</span><textarea id="minAbsent" class="minutesFreeText" placeholder="Opciono">${esc(extras.absent||"")}</textarea></label>
+   <div class="proPeople${extras.absent?"":" solo"}">
+    <label><span>Prisustvovali</span><textarea id="minPresent" class="minutesFreeText minGrow" rows="1">${esc(extras.present||"")}</textarea></label>
+    <label data-min-box="absent" ${extras.absent?"":"hidden"}><span>Odsutni</span><textarea id="minAbsent" class="minutesFreeText minGrow" rows="1" placeholder="Opciono">${esc(extras.absent||"")}</textarea></label>
    </div>
-   <div class="minutesSection"><h3>Uvod</h3><textarea id="minIntro" class="minutesFreeText" placeholder="Opciono">${esc(extras.intro||"")}</textarea></div>
+   <div class="minAdds">${opt("absent","Odsutni")}${opt("intro","Uvod")}</div>
+   <div class="minutesSection" data-min-box="intro" ${extras.intro?"":"hidden"}><h3>Uvod</h3><textarea id="minIntro" class="minutesFreeText minGrow" rows="2" placeholder="Opciono">${esc(extras.intro||"")}</textarea></div>
    <div class="minutesSection"><h3>Dnevni red</h3>${agendaList}</div>
    <div class="minutesSection"><h3>Obrada tačaka dnevnog reda</h3>${topics}</div>
    ${unconsideredHTML?`<div class="minutesSection"><h3>Tačke koje nijesu razmatrane i prenose se na sljedeći sastanak</h3>${unconsideredHTML}</div>`:""}
    ${notesHTML?`<div class="minutesSection"><h3>Beleške</h3>${notesHTML}</div>`:""}
    ${unlinkedHTML?`<div class="minutesSection"><h3>Ostale akcije</h3>${unlinkedHTML}</div>`:""}
-   ${outcomeRows.length?`<div class="minutesSection"><h3>Pregled zadataka</h3><div class="proActionTableWrap"><table class="proActionTable"><thead><tr><th>Tačka</th><th>Tip</th><th>Zadatak</th><th>Odgovoran</th><th>Rok</th><th>Status</th></tr></thead><tbody>${outcomeTableRows}</tbody></table></div></div>`:""}
-   <div class="minutesSection"><h3>Završna napomena</h3><textarea id="minClosing" class="minutesFreeText" placeholder="Opciono">${esc(extras.closing||"")}</textarea></div>
-  </div>
-  <div class="minutesActions">
-   <button class="btn pri" id="minSend">Pošalji zapisnik</button>
-   <button class="btn" id="minPdf">Preuzmi PDF</button>
-   <button class="btn" id="minSave">Sačuvaj ručna polja</button>
-  </div>
-  <button class="btn" style="width:100%;margin-top:8px" id="minBack">Nazad na sastanak</button>`,`minutes:${meetingId}`,{refresh:()=>meetingMinutesDialog(meetingId,readMinutesExtras())});
+   ${outcomeRows.length?`<div class="minutesSection"><h3>Pregled zadataka</h3><div class="proActionTableWrap"><table class="proActionTable"><thead><tr><th>Tačka</th><th>Zadatak</th><th>Odgovoran</th><th>Rok</th><th>Status</th></tr></thead><tbody>${outcomeTableRows}</tbody></table></div></div>`:""}
+   <div class="minutesSection" data-min-box="closing" ${extras.closing?"":"hidden"}><h3>Završna napomena</h3><textarea id="minClosing" class="minutesFreeText minGrow" rows="2" placeholder="Opciono">${esc(extras.closing||"")}</textarea></div>
+   <div class="minAdds">${opt("closing","Završna napomena")}</div>
+   ${d.nextMeeting?`<div class="minNext"><b>Sljedeći sastanak:</b> ${esc(d.nextMeeting)}</div>`:""}
+  </div>`,`minutes:${meetingId}`,{refresh:()=>meetingMinutesDialog(meetingId,readMinutesExtras())});
 
- $("#minClose").onclick=navBack;$("#minBack").onclick=navBack;
+ $("#minClose").onclick=()=>{m.ZapisnikDraft=readMinutesExtras();save();navBack()};
+ const grow=t=>{t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"};
+ let minT=null;
+ $("#dlgBody").querySelectorAll(".minGrow,#minMeetingNo").forEach(t=>{if(t.classList.contains("minGrow"))grow(t);t.addEventListener("input",()=>{if(t.classList.contains("minGrow"))grow(t);clearTimeout(minT);minT=setTimeout(()=>{m.ZapisnikDraft=readMinutesExtras();save()},400)})});
+ $("#dlgBody").querySelectorAll("[data-min-show]").forEach(b=>b.onclick=()=>{const k=b.dataset.minShow,box=$(`[data-min-box="${k}"]`);if(!box)return;box.hidden=false;b.hidden=true;if(k==="absent")box.closest(".proPeople")?.classList.remove("solo");const t=box.querySelector("textarea");if(t){grow(t);t.focus()}});
  $("#minPdf").onclick=()=>exportMinutesPDF(meetingMinutesData(m),readMinutesExtras());
  $("#minSend").onclick=()=>{const ex=readMinutesExtras();m.ZapisnikDraft=ex;save();sendMinutesDialog(m.ID,ex)};
- $("#minSave").onclick=()=>{m.ZapisnikDraft=readMinutesExtras();save();alert("Sačuvana su ručna polja zapisnika. Činjenice i akcije se uvijek čitaju iz izvornog sastanka.")};
  $("#dlgBody").querySelectorAll("[data-min-agenda]").forEach(b=>b.onclick=()=>noteDialog(Number(b.dataset.minAgenda)));
  $("#dlgBody").querySelectorAll("[data-min-action]").forEach(b=>b.onclick=()=>itemDialog(Number(b.dataset.minAction)));
  $("#dlgBody").querySelectorAll("[data-min-project]").forEach(b=>b.onclick=()=>seriesDialog(Number(b.dataset.minProject)));
@@ -4588,7 +4496,7 @@ function sendMinutesDialog(meetingId,extras){
  const fileName=minutesFileName(d0)+".pdf",dot=label.endsWith(".")?"":".";
  navOpen(`<div class="row between"><div><h2>Pošalji zapisnik</h2><div class="sm mute">${meetingLabel(m)}</div></div><button class="btn" id="smClose">×</button></div>
   <div class="sm mute" style="margin-top:8px">Unesi e-mail adrese učesnika — aplikacija ih pamti za sljedeće sastanke.</div>
-  <div class="list" style="margin-top:10px">${names.map((n,i)=>`<label class="card tight smRow"><input type="checkbox" data-sm-on="${i}" checked><b>${esc(n)}</b><input type="email" data-sm-mail="${i}" value="${esc(S.contacts[n]||"")}" placeholder="e-mail adresa"></label>`).join("")||`<div class="empty">Na zapisniku nema drugih prisutnih osim tebe.</div>`}</div>
+  <div class="list" style="margin-top:10px">${names.map((n,i)=>`<label class="card tight smRow"><input type="checkbox" data-sm-on="${i}" ${isMe(n)?"":"checked"}><b>${esc(n)}</b><input type="email" data-sm-mail="${i}" value="${esc(S.contacts[n]||"")}" placeholder="e-mail adresa"></label>`).join("")||`<div class="empty">Na zapisniku nema drugih prisutnih osim tebe.</div>`}</div>
   <label style="display:block;margin-top:10px">Dodatni primaoci (zarezom)<input id="smExtra" placeholder="adrese odvojene zarezom"></label>
   <label class="smCheck"><input type="checkbox" id="smBody" checked><span>U tijelo maila stavi i zaključke i zadatke</span></label>
   <div class="card tight" style="margin-top:12px;background:#f1f7f4"><b>Kako ide</b><div class="sm" style="margin-top:4px">1. Klikni „Pripremi mail”: PDF <b>${esc(fileName)}</b> se snima u Preuzimanja, a Outlook otvara novi mail sa primaocima i naslovom.<br>2. Prevuci PDF iz trake za preuzimanja (ili iz foldera Preuzimanja) u mail i pošalji. Pregledač ne može sam da priloži fajl u Outlook.</div></div>
@@ -4617,7 +4525,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-116").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-117").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

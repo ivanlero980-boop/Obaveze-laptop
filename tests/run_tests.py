@@ -275,6 +275,27 @@ async def minutes_pdf_and_mail_text(t: Ctx):
     check(pdf[:5] == b"%PDF-" and len(pdf) > 30000, "PDF zapisnika nije ispravan")
 
 @test
+async def minutes_compact_and_complete(t: Ctx):
+    """v117: optional fields on demand and saved automatically, empty topic says so, next meeting, you are not a default recipient."""
+    ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
+    m1 = dict(MEET, SerijaID=1); m2 = dict(MEET, ID=2, SerijaID=1, Datum=d(7))
+    empty = dict(TOPIC, ID=11, Zadatak="Preskočena tema")
+    await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}]), empty], [m1, m2], ser))
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    check(not await t.pg.is_visible("#minIntro") and not await t.pg.is_visible("#minAbsent"), "prazna opciona polja su prikazana")
+    await t.pg.click('[data-min-show="absent"]'); await t.pg.fill("#minAbsent", "Marko"); await t.wait(700)
+    check(await t.ev("meetingById(1).ZapisnikDraft.absent") == "Marko", "ručno polje se nije samo sačuvalo")
+    body = await t.pg.inner_text("#dlgBody")
+    check("Nije razmatrano." in body, "prazna tema nema ishod")
+    check("Sljedeći sastanak:" in body, "nema datuma sljedećeg sastanka")
+    check(await t.pg.locator("#minSave, #minBack").count() == 0, "stara dugmad su i dalje tu")
+    pdf = await t.pdf_bytes("#minPdf")
+    check(pdf[:5] == b"%PDF-", "PDF nije ispravan")
+    await t.ev("closeDlg();sendMinutesDialog(1)"); await t.wait()
+    names = await t.ev("[...document.querySelectorAll('[data-sm-on]')].map(c=>[c.closest('label').innerText.trim(),c.checked])")
+    check(["Ivan Lero", False] in names and ["Sanja Lončar", True] in names, f"primaoci: {names}")
+
+@test
 async def send_minutes_prepares_mail(t: Ctx):
     await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])], [dict(MEET)]))
     await t.ev("meetingDialog(1)"); await t.wait(); await t.pg.click("#sendMinutes"); await t.wait()
