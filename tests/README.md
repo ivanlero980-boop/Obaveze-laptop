@@ -28,16 +28,17 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | offline_start_and_use | Aplikacija se pokreće bez interneta (service worker) |
 | quick_add_mine_and_complete | Brzi unos pravi moju obavezu sa rokom; kružić završava sa datumom; realizacija se ažurira |
 | delegate_with_channel_and_follow_up | Delegiranje sa načinom (telefon/mail) i datumom; završavanje kružićem |
-| ivan_variants_count_as_mine | „Ivan Lero“ se računa kao moja obaveza |
+| ivan_variants_count_as_mine | „Ivan“ i „Ivan Lero“ su moje obaveze, „Ivan Marković“ je delegirano |
 | private_is_separate | Privatno se ne vidi u Mojoj nedjelji, vidi se u svom tabu |
 | pinned_item_stays_visible_next_week | Ručno uzeta nezavršena obaveza ne nestaje u novoj nedjelji |
 | close_week_snapshot_and_report | Zatvaranje nedjelje (Završeno / Sljedeća / Novi rok / Otkaži), zapis se ne mijenja naknadno, PDF izvještaj |
 | week_layout_calm | Red delegiranja pokazuje ko i kako, broj zatvorenih sastanaka, „Zatvori nedjelju“ istaknuto tek od petka |
-| move_my_obligation_to_meeting | Moja obaveza stavljena na sastanak premješta se u temu i nestaje iz Moje nedjelje; delegirana ostaje otvorena kao follow-up |
+| move_my_obligation_to_meeting | Moja obaveza na sastanku: ishod „Prebačeno u temu“ (nije otkazano, ne ulazi u realizaciju); brisanje teme vraća obavezu; delegirana ostaje follow-up |
 | kpi_and_detail_open | Pokazatelji su prisutni (bez ukinutog), detalj se otvara sa stavkama |
 | live_meeting_flow | Tema → diskusija → zaključci i zadaci kao jedna lista (1.1, 1.2), dodjela odgovornog, uklanjanje |
 | live_reorder_conclusions | Promjena redoslijeda zaključaka uživo (dugmad i Alt+Shift+↑/↓); brojevi, zadatak i zapisnik prate |
 | live_followup_attendance_finish | Uživo: „Na redu“/„Preskočeno“, follow-up završen iz vođenja, prisustvo upisano u zapisnik, ponuda zapisnika posle završavanja |
+| live_draft_due_is_a_fixed_date | „Sjutra“/„7 dana“ u nacrtu postaje konkretan datum koji se ne pomjera narednih dana |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
 | minutes_compact_and_complete | Zapisnik: opciona polja na klik i sama se čuvaju, prazna tema „Nije razmatrano.“, sljedeći sastanak, ti nijesi podrazumijevani primalac |
 | send_minutes_prepares_mail | Slanje zapisnika priprema mail i pamti adresu |

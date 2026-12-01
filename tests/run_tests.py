@@ -164,9 +164,10 @@ async def delegate_with_channel_and_follow_up(t: Ctx):
 
 @test
 async def ivan_variants_count_as_mine(t: Ctx):
-    await t.load(state([A(1, "Moja sa prezimenom", "Ivan Lero", d(1)), A(2, "Tuđa", "Ana", d(1))]))
-    mine = await t.ev("wkData(wkMonday(today())).mineOpen.map(x=>x.ID)")
-    check(mine == [1], f"'Ivan Lero' se ne računa kao moje: {mine}")
+    await t.load(state([A(1, "Moja sa prezimenom", "Ivan Lero", d(1)), A(2, "Tuđa", "Ana", d(1)), A(3, "Imenjak", "Ivan Marković", d(1)), A(4, "Samo ime", "  ivan ", d(2))]))
+    mine = await t.ev("wkData(wkMonday(today())).mineOpen.map(x=>x.ID).sort()")
+    check(mine == [1, 4], f"'Ivan Lero' i 'Ivan' su moji, 'Ivan Marković' nije: {mine}")
+    check(3 in await t.ev("wkData(wkMonday(today())).deleg.map(x=>x.ID)"), "'Ivan Marković' nije u delegiranim")
 
 @test
 async def private_is_separate(t: Ctx):
@@ -209,10 +210,17 @@ async def move_my_obligation_to_meeting(t: Ctx):
     x = await t.ev("S.items.find(x=>x.ID===1)")
     topic = await t.ev("S.items.find(x=>x.AgendaStavka&&x.IzvornaAkcijaID===1)")
     check(topic and topic["KolegijumID"] == 1 and x["PrebacenoNaTemuID"] == topic["ID"], "obaveza nije premještena u temu")
-    check(x["Status"] == "Završeno" and x.get("Otkazano"), "premještena obaveza je i dalje otvorena")
+    check(x["Status"] == "Završeno" and not x.get("Otkazano") and x.get("Ishod") == "Prebačeno u temu", f"ishod premještanja: {x}")
     view = await t.pg.inner_text("#view")
-    check("prebačeno na sastanak" in view and "1 na sastanku" in view, "Moja nedjelja ne pokazuje da je obaveza premještena")
+    check("prebačeno u temu" in view and "otkazano" not in view.lower(), "Moja nedjelja ne pokazuje ishod 'prebačeno u temu'")
+    check(await t.ev("wkKpiData(wkMonday(today()),wkData(wkMonday(today()))).plan") == 0, "premještena obaveza ulazi u realizaciju")
     check(await t.pg.locator('[data-wk-done="1"]').count() == 0, "premještena obaveza se i dalje može čekirati")
+    await t.ev(f"noteDialog({topic['ID']})"); await t.wait()
+    if await t.pg.locator("#topicDelete").count(): await t.pg.click("#topicDelete")
+    else: await t.pg.click("#noteDelete")
+    await t.wait(300)
+    check(await t.ev("S.items.find(x=>x.ID===1).Status") == "Otvoreno", "obaveza nije vraćena kad je tema obrisana")
+    check(await t.ev("!S.items.find(x=>x.ID===1).PrebacenoNaTemuID"), "vraćena obaveza još nosi vezu ka obrisanoj temi")
     await t.pg.hover('[data-wk-item="2"]'); await t.pg.click('[data-wk-actmeet="2"]'); await t.wait()
     await t.pg.click("#atNew"); await t.wait()
     await t.pg.fill("#kmParticipants", "Marko"); await t.pg.click("#kmSave"); await t.wait(400)
@@ -300,6 +308,16 @@ async def live_followup_attendance_finish(t: Ctx):
     check(dr["absent"] == "Sanja Lončar" and "Sanja" not in dr["present"] and "Marko Petrović" in dr["present"], f"prisustvo nije upisano: {dr}")
     await t.pg.click("#liveFinish"); await t.wait(); await t.pg.click("#finishMeetingYes"); await t.wait(400)
     check(await t.pg.is_visible("#afSend") and await t.pg.is_visible("#afView"), "posle završavanja nije ponuđen zapisnik")
+
+@test
+async def live_draft_due_is_a_fixed_date(t: Ctx):
+    """v124: choosing 'Sjutra' in a draft stores the concrete date; it does not move the next day."""
+    await t.load(state([dict(TOPIC)], [dict(MEET)]))
+    await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
+    await t.pg.fill("#liveNewConcl", "Nacrt zaključka"); await t.pg.fill("#laWho", "Sanja Lončar"); await t.pg.click('[data-live-due="tomorrow"]'); await t.wait(700)
+    check(await t.ev("liveDrafts()[10].dueDate") == d(1), "izbor 'Sjutra' nije sačuvan kao datum")
+    await t.ev(f"window.today=()=>'{d(3)}';renderLiveMain()"); await t.wait()
+    check(await t.pg.input_value("#laDate") == d(1), "rok nacrta se pomjerio kad se promijenio dan")
 
 @test
 async def minutes_pdf_and_mail_text(t: Ctx):

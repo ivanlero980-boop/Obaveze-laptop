@@ -1320,7 +1320,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v123 · 01.12.2026.";
+const APP_VERSION="v124 · 01.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2032,7 +2032,7 @@ function meetingSystem(m){
  return m.Sistem||s?.Sistem||"Osiguranje";
 }
 function actionStatusLabel(x){
- if(x.Status==="Završeno"&&x.PrebacenoNaTemuID)return "Prebačeno na sastanak";
+ if(x.Status==="Završeno"&&x.PrebacenoNaTemuID)return "Prebačeno u temu";
  if(x.Status==="Završeno")return "Završeno";
  if(x.Rok&&daysTo(x.Rok)<0)return "Kasni";
  return "Otvoreno";
@@ -2189,13 +2189,13 @@ function agendaDialog(meetingId){
 function participantText(arr){return (arr||[]).filter(Boolean).join(", ")}
 function cleanPresent(v){
  const s=String(v||"");const parts=s.split(/[\n,]/).map(x=>x.trim()).filter(Boolean);
- if(!parts.some(x=>/^ivan\s+\S/i.test(x)))return s;
+ if(!parts.some(x=>isMe(x)&&x.trim().toLocaleLowerCase()!=="ivan"))return s;
  return parts.filter(x=>x.toLocaleLowerCase()!=="ivan").join(", ");
 }
 function parseParticipants(v){return [...new Set((v||"").split(/[\n,]/).map(x=>x.trim()).filter(Boolean))]}
 function minutesParticipants(m){
  const arr=(m?.Ucesnici||[]).filter(Boolean).slice();
- if(!arr.some(x=>/^ivan(\s|$)/i.test(String(x).trim())))arr.unshift("Ivan");
+ if(!arr.some(x=>isMe(x)))arr.unshift("Ivan");
  return participantText(arr);
 }
 async function shareText(title,text){
@@ -3373,12 +3373,14 @@ function itemDialog(id){
  ${x.ZavrsniKomentar?`<div class="sm mute" style="margin-top:9px">Ishod / komentar završetka</div><div>${esc(x.ZavrsniKomentar)}</div>`:""}
  ${x.Tip==="Akcija"?`${deadlineHistoryHTML(x)}${ownerHistoryHTML(x)}`:""}
  <div class="btnrow" style="margin-top:15px"><button class="btn pri grow" id="edit">Uredi</button><button class="btn grow" id="shareItem">Podijeli</button>${x.Tip==="Akcija"&&x.Status!=="Završeno"?`<button class="btn" id="done">Završi</button>`:""}${x.Tip==="Akcija"&&x.Status==="Završeno"?`<button class="btn" id="reopen">Vrati u rad</button>`:""}</div>
+ ${x.Tip==="Akcija"&&isMoved(x)?`<div class="card tight" style="margin-top:8px;background:var(--accent-fill-2)"><b>Prebačeno u temu</b><div class="sm mute">${esc(x.ZavrsniKomentar||"")}${(()=>{const t=S.items.find(z=>Number(z.ID)===Number(x.PrebacenoNaTemuID));return t?"":" · tema više ne postoji"})()}</div><div class="btnrow" style="margin-top:8px"><button class="btn grow" id="actRestore">Vrati u Moju nedjelju</button></div></div>`:""}
  ${x.Tip==="Akcija"&&x.Status!=="Završeno"?`<div class="btnrow" style="margin-top:8px"><button class="btn grow" id="moveDeadline">Pomjeri rok</button><button class="btn grow" id="changeOwner">Promijeni odgovornog</button><button class="btn grow" id="actToMeeting">→ Sastanak</button></div>`:""}
  ${canDeleteAction?`<div class="btnrow" style="margin-top:8px"><button class="btn danger grow" id="deleteItem">Obriši akciju</button></div>`:""}`,
  `item:${id}`,{refresh:()=>itemDialog(id)});
  $("#close").onclick=()=>navBack({type:"changed",kind:x.Tip,id:x.ID});$("#edit").onclick=()=>editItem(x,x.Tip);$("#shareItem").onclick=()=>shareText(x.Tip||"Stavka",itemShareText(x));
  if($("#moveDeadline"))$("#moveDeadline").onclick=()=>moveDeadlineDialog(x.ID);
  if($("#actToMeeting"))$("#actToMeeting").onclick=()=>actionToMeeting(x.ID);
+ if($("#actRestore"))$("#actRestore").onclick=()=>{const t=S.items.find(z=>Number(z.ID)===Number(x.PrebacenoNaTemuID));if(t&&!confirm(`Tema „${t.Zadatak}“ ostaje na sastanku. Obaveza se vraća u Moju nedjelju kao otvorena. Nastaviti?`))return;reopenMoved(x);save();norm();render();itemDialog(x.ID)};
  if($("#changeOwner"))$("#changeOwner").onclick=()=>changeOwnerDialog(x.ID);
  if($("#done"))$("#done").onclick=()=>completeActionDialog(x.ID);
  if($("#reopen"))$("#reopen").onclick=()=>{x.Status="Otvoreno";delete x.ZavrsenDatum;delete x.ZavrsniKomentar;save();render();navBack({type:"changed",kind:"Akcija",id:x.ID})};
@@ -3633,7 +3635,7 @@ function agendaManageDialog(meetingId){
   <button class="btn pri" style="width:100%;margin-top:12px" id="agmSave">Sačuvaj izmjene</button>`,`agendaManage:${meetingId}`,{dedupe:false});
  $("#agmClose").onclick=navBack;
  $("#agmSave").onclick=()=>{let ok=true;$("#dlgBody").querySelectorAll("[data-agm-text]").forEach(t=>{const n=S.items.find(x=>Number(x.ID)===Number(t.dataset.agmText));const v=t.value.trim();if(!v){ok=false;return}if(n)n.Zadatak=v});if(!ok){alert("Tema ne može biti prazna.");return}save();norm();render();navBack({type:"changed",kind:"meeting",id:meetingId})};
- $("#dlgBody").querySelectorAll("[data-agm-delete]").forEach(b=>b.onclick=()=>{const n=S.items.find(x=>Number(x.ID)===Number(b.dataset.agmDelete));if(!n)return;if(agendaProcessed(n)){alert("Tema već ima zapis ili ishod i ne može se obrisati iz Agende.");return}if(confirm(`Obriši temu \"${n.Zadatak}\" sa Agende?`)){S.items=S.items.filter(x=>Number(x.ID)!==Number(n.ID));save();norm();render();agendaManageDialog(meetingId)}});
+ $("#dlgBody").querySelectorAll("[data-agm-delete]").forEach(b=>b.onclick=()=>{const n=S.items.find(x=>Number(x.ID)===Number(b.dataset.agmDelete));if(!n)return;if(agendaProcessed(n)){alert("Tema već ima zapis ili ishod i ne može se obrisati iz Agende.");return}if(confirm(`Obriši temu \"${n.Zadatak}\" sa Agende?`)){topicRemoved(n.ID);S.items=S.items.filter(x=>Number(x.ID)!==Number(n.ID));save();norm();render();agendaManageDialog(meetingId)}});
 }
 function noteDialog(id){
  const n=S.items.find(x=>x.ID===id);if(!n||n.Status==="Arhivirana"){navBack();return}
@@ -3646,7 +3648,7 @@ function noteDialog(id){
   if($("#noteToAgenda"))$("#noteToAgenda").onclick=()=>noteToAgendaDialog(n.ID);
   $("#noteConvert").onclick=()=>editItem(null,"Akcija",{Zadatak:n.Zadatak,Oblast:n.Oblast||"Poslovno",KolegijumID:n.KolegijumID||null,SerijaID:n.SerijaID||null,_fromNoteId:n.ID,AgendaIzvorID:isAgenda?n.ID:null});
   $("#noteShare").onclick=()=>shareText(isAgenda?"Stavka agende":"Beleška",itemShareText(n));$("#noteArchive").onclick=()=>completeNoteDialog(n.ID,isAgenda);
-  $("#noteDelete").onclick=()=>{if(confirm("Obriši ovu belešku?")){S.items=S.items.filter(x=>x.ID!==n.ID);save();render();navBack({type:"deleted",kind:"Beleška",id:n.ID})}};return;
+  $("#noteDelete").onclick=()=>{if(confirm("Obriši ovu belešku?")){topicRemoved(n.ID);S.items=S.items.filter(x=>x.ID!==n.ID);save();render();navBack({type:"deleted",kind:"Beleška",id:n.ID})}};return;
  }
  const relActions=related.filter(x=>x.Tip==="Akcija"),relProjects=related.filter(x=>x.Tip==="Projekat"),transferred=!!n.PrenesenoNaSastanakID;
  const wsMeeting=isDesktop()?meetingById(n.KolegijumID):null;
@@ -3678,7 +3680,7 @@ function noteDialog(id){
  $("#topicAction").onclick=()=>{saveTopic();editItem(null,"Akcija",{Zadatak:"",Oblast:"Poslovno",KolegijumID:n.KolegijumID||null,SerijaID:n.SerijaID||null,ProjekatID:n.PovezaniProjekatID||null,_fromNoteId:n.ID,AgendaIzvorID:n.ID})};
  $("#topicProject").onclick=()=>{saveTopic();agendaProjectDialog(n.ID)};
  $("#topicAdhoc").onclick=()=>{saveTopic();const sm=n.KolegijumID?meetingById(n.KolegijumID):null;newAdhocForTopic(n.Zadatak,{IzvornaTemaID:n.ID,PovezaniProjekatID:n.PovezaniProjekatID||null},sm?.Ucesnici||[])};$("#noteShare").onclick=()=>{saveTopic();shareText("Tema sastanka",itemShareText(n))};
- if($("#topicDelete"))$("#topicDelete").onclick=()=>{if(confirm(`Ukloni temu \"${n.Zadatak}\" sa sastanka?`)){S.items=S.items.filter(x=>Number(x.ID)!==Number(n.ID));save();norm();render();navBack({type:"deleted",kind:"Agenda",id:n.ID})}};
+ if($("#topicDelete"))$("#topicDelete").onclick=()=>{if(confirm(`Ukloni temu \"${n.Zadatak}\" sa sastanka?`)){topicRemoved(n.ID);S.items=S.items.filter(x=>Number(x.ID)!==Number(n.ID));save();norm();render();navBack({type:"deleted",kind:"Agenda",id:n.ID})}};
  const refocusNew=()=>setTimeout(()=>$("#topicConclusionNew")?.focus(),0);
  $("#topicConclusionNew").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey&&!(e.ctrlKey||e.metaKey)){e.preventDefault();if(!e.target.value.trim())return;saveTopic();noteDialog(n.ID);refocusNew()}});
  $("#dlgBody").querySelectorAll("[data-cdel]").forEach(b=>b.onclick=()=>{const cid=Number(b.dataset.cdel);if(!confirmRemoveConclusion(cid))return;b.closest(".conclRow").remove();saveTopic();noteDialog(n.ID)});
@@ -3733,7 +3735,7 @@ function noteArchiveDialog(id){
  <div class="btnrow" style="margin-top:18px"><button class="btn grow" id="noteRestore">Vrati u Beleške</button><button class="btn danger grow" id="noteDeleteArchived">Obriši</button></div>`,`noteArchive:${id}`,{dedupe:false});
  $("#nac").onclick=navBack;
  $("#noteRestore").onclick=()=>{n.Status="Aktivna";delete n.ArhiviranDatum;delete n.ZavrsniKomentar;save();render();navBack({type:"changed",kind:"Beleška",id:n.ID})};
- $("#noteDeleteArchived").onclick=()=>{if(confirm("Trajno obriši ovu belešku?")){S.items=S.items.filter(x=>x.ID!==n.ID);save();render();navBack({type:"deleted",kind:"Beleška",id:n.ID})}};
+ $("#noteDeleteArchived").onclick=()=>{if(confirm("Trajno obriši ovu belešku?")){topicRemoved(n.ID);S.items=S.items.filter(x=>x.ID!==n.ID);save();render();navBack({type:"deleted",kind:"Beleška",id:n.ID})}};
 }
 function projectArchiveDialog(id){
  const p=S.items.find(x=>x.Tip==="Projekat"&&Number(x.ID)===Number(id));if(!p)return;
@@ -3848,7 +3850,7 @@ function closedReportEntries(){
 
  S.items.filter(x=>x.Tip==="Akcija"&&x.Status==="Završeno"&&inRange(x.ZavrsenDatum)).forEach(x=>{
   entries.push({
-   kind:"Akcija",id:x.ID,date:x.ZavrsenDatum,title:x.Zadatak||"Akcija",cancelled:!!x.Otkazano,
+   kind:"Akcija",id:x.ID,date:x.ZavrsenDatum,title:x.Zadatak||"Akcija",cancelled:isCancelled(x),moved:isMoved(x),
    person:x.Odgovoran||"",seriesId:Number(x.SerijaID)||null,area:x.Oblast||"",importance:x.Znacaj||"Operativno",priority:x.Prioritet||"Normalan",
    due:x.Rok||"",detail:x.ZavrsniKomentar||x["Detalji dogovora"]||x.Napomena||"",
    project:x.Projekat||"",meetingId:Number(x.KolegijumID)||null
@@ -3905,6 +3907,7 @@ function closedReportPeriodLabel(){
 function closedReportContext(x){
  const parts=[];
  if(x.cancelled)parts.push("OTKAZANO");
+ if(x.moved)parts.push("PREBAČENO U TEMU");
  if(x.person)parts.push(`Odgovoran: ${x.person}`);
  if(x.due)parts.push(`Rok: ${fmtDate(x.due)}`);
  if(x.seriesId){
@@ -4144,6 +4147,7 @@ function liveNextMeetingDate(m){
 }
 function liveAddDays(k){const d=new Date(today()+"T00:00:00");d.setDate(d.getDate()+k);return iso(d)}
 function liveDueValue(m,d){
+ if(d?.dueDate)return d.dueDate;
  const due=d?.due||"7";
  if(due==="today")return today();
  if(due==="tomorrow")return liveAddDays(1);
@@ -4228,7 +4232,7 @@ function renderLiveMain(){
  const loose=acts.filter(a=>!a.ZakljucakID||!concl.some(c=>Number(c.ID)===Number(a.ZakljucakID)));
  const people=[...new Set([...(m.Ucesnici||[]),...(S.people||[])])].filter(Boolean);
  const nextDate=liveNextMeetingDate(m);if(dr.due==="next"&&!nextDate)dr.due="7";const dueVal=liveDueValue(m,dr);
- const dueBtn=(k,l)=>`<button type="button" class="laDueBtn${dr.due===k?" on":""}" data-live-due="${k}">${l}</button>`;
+ const dueBtn=(k,l)=>`<button type="button" class="laDueBtn${dueVal&&liveDueValue(m,{due:k})===dueVal?" on":""}" data-live-due="${k}">${l}</button>`;
  const proj=n.PovezaniProjekatID?projectById(n.PovezaniProjekatID):null;
  const locked=m.Status==="Završen";
  box.innerHTML=`<div class="lmTop"><div><div class="lmIdx">Tema ${idx+1} od ${topics.length}</div><h1>${esc(n.Zadatak)}</h1>${liveFollowUpHTML(n,locked)}${matHTML(n,`t:${n.ID}`,!locked)}</div>
@@ -4274,7 +4278,7 @@ function renderLiveMain(){
  const draftChanged=()=>{liveSaveDrafts();const wasOn=document.querySelector(`[data-live-topic="${n.ID}"] .ltDraft`);if(!!wasOn!==liveDraftHas(n.ID))renderLiveAgenda()};
  if(nc)nc.oninput=()=>{dr.concl=nc.value;markDraft(nc,"#conclDraftNote",!!nc.value.trim());draftChanged()};
  const lwho=$("#laWho");
- if(lwho){lwho.addEventListener("input",()=>{dr.who=lwho.value;const r=$("#laDueRow");if(r)r.hidden=!lwho.value.trim();liveSaveDrafts()});lwho.onkeydown=e=>{if(e.key==="Enter"&&!e.altKey){e.preventDefault();addPoint()}}}
+ if(lwho){lwho.addEventListener("input",()=>{dr.who=lwho.value;if(dr.who.trim()&&!dr.dueDate){dr.dueDate=liveDueValue(m,dr)}const r=$("#laDueRow");if(r)r.hidden=!lwho.value.trim();liveSaveDrafts()});lwho.onkeydown=e=>{if(e.key==="Enter"&&!e.altKey){e.preventDefault();addPoint()}}}
  box.querySelectorAll("[data-lt-del]").forEach(b=>b.onclick=()=>{const a=S.items.find(x=>Number(x.ID)===Number(b.dataset.ltDel));if(!a)return;if(!confirm(`Obrisati zadatak „${a.Zadatak}“ (${a.Odgovoran||"?"})?\n\nBriše se i iz Akcija i Moje nedjelje.`))return;S.items=S.items.filter(x=>x!==a);liveFlush();save();norm();renderLiveMain();liveRefreshSide()});
  box.querySelectorAll("[data-lc-link]").forEach(b=>b.onclick=()=>{const a=S.items.find(x=>Number(x.ID)===Number(b.dataset.lcLink));if(!a)return;liveFlush();
   navOpen(`<div class="row between"><div><h2>Spoji sa zaključkom</h2><div class="sm mute">${esc(a.Zadatak)} · ${esc(a.Odgovoran||"")}</div></div><button class="btn" id="lklClose">×</button></div><div class="sm mute" style="margin-top:8px">Zadatak ostaje isti (odgovorni, rok, status); u zapisniku se prikazuje uz izabrani zaključak, u jednom redu.</div><div class="list" style="margin-top:12px">${concl.map((c,k)=>`<button class="card tight" data-lkl="${c.ID}" style="text-align:left"><b>${idx+1}.${k+1}</b> ${esc(c.Tekst)}</button>`).join("")}</div>`,`liveLink:${a.ID}`,{dedupe:true});
@@ -4286,7 +4290,7 @@ function renderLiveMain(){
   if(who&&!due){alert("Zadatak mora imati rok.");$("#laDate")?.focus();return}
   const c={ID:++S.lastZakljucakId,Tekst:v};n.Zakljucci=[...concl,c];n.Zakljucak=n.Zakljucci.map(z=>z.Tekst).join("\n");
   if(who)S.items.push({ID:++S.lastId,Tip:"Akcija",Zadatak:v,Odgovoran:who,Rok:due,Status:"Otvoreno",Znacaj:"Operativno",Prioritet:"Normalan",Oblast:"Poslovno",KolegijumID:m.ID,SerijaID:m.SerijaID||null,ProjekatID:n.PovezaniProjekatID||null,AgendaIzvorID:n.ID,ZakljucakID:c.ID,Sistem:meetingSystem(m),Izvor:"","Detalj izvora":"","Detalji dogovora":"",Napomena:"",Projekat:"",ProjectID:null,RokIstorija:[],OdgovorniIstorija:[]});
-  dr.concl="";dr.who="";liveSaveDrafts();
+  dr.concl="";dr.who="";dr.dueDate="";liveSaveDrafts();
   liveFlush();save();norm();renderLiveMain();liveRefreshSide();setTimeout(()=>$("#liveNewConcl")?.focus(),0);
  };
  if(nc)nc.onkeydown=e=>{if(e.key!=="Enter"||e.altKey)return;e.preventDefault();addPoint()};
@@ -4297,7 +4301,7 @@ function renderLiveMain(){
   liveFlush();save();renderLiveMain();liveRefreshSide();
  });
  const disc=$("#liveDisc");if(disc){const g=()=>{disc.style.height="auto";disc.style.height=Math.max(70,disc.scrollHeight+2)+"px"};g();disc.oninput=()=>{n.IzDiskusije=disc.value;g();liveSaveSoon()}}
- box.querySelectorAll("[data-live-due]").forEach(b=>b.onclick=()=>{dr.due=b.dataset.liveDue;dr.dueDate="";box.querySelectorAll("[data-live-due]").forEach(z=>z.classList.toggle("on",z===b));$("#laDate").value=liveDueValue(m,dr);liveSaveDrafts()});
+ box.querySelectorAll("[data-live-due]").forEach(b=>b.onclick=()=>{dr.due=b.dataset.liveDue;dr.dueDate=liveDueValue(m,{due:dr.due});box.querySelectorAll("[data-live-due]").forEach(z=>z.classList.toggle("on",z===b));$("#laDate").value=dr.dueDate;liveSaveDrafts()});
  const dt=$("#laDate");if(dt)dt.onchange=()=>{dr.due="custom";dr.dueDate=dt.value;box.querySelectorAll("[data-live-due]").forEach(z=>z.classList.remove("on"));liveSaveDrafts()};
  box.querySelectorAll("[data-live-item]").forEach(el=>el.onclick=()=>{liveFlush();itemDialog(Number(el.dataset.liveItem))});
  bindMaterials(box.querySelector(".lmTop"),()=>renderLiveMain());
@@ -4367,7 +4371,8 @@ function wkDefaultDue(start){const fri=wkAdd(start,4);return fri<today()?today()
 const DELEG_HOW=[["Mail","mailom"],["Telefon","telefonom"],["Lično","lično"]];
 function delegLabel(x){if(!x||!x.DelegNacin||x.KolegijumID)return "";const w=(DELEG_HOW.find(z=>z[0]===x.DelegNacin)||[0,x.DelegNacin])[1];return `${w}${x.DelegDatum?` ${wkShort(x.DelegDatum).replace(/^\S+ /,"")}`:""}`}
 function delegHowHTML(name,sel){return `<span class="delegSeg" role="radiogroup" aria-label="Kako je delegirano">${DELEG_HOW.map(([v])=>`<label><input type="radio" name="${name}" value="${v}" ${sel===v?"checked":""}><span>${v}</span></label>`).join("")}</span>`}
-function isMe(name){return /^ivan(\s|$)/i.test(String(name||"").trim())}
+const MY_NAMES=["ivan","ivan lero"];
+function isMe(name){return MY_NAMES.includes(String(name||"").trim().replace(/\s+/g," ").toLocaleLowerCase())}
 function wkIsMine(x){return isMe(x.Odgovoran)}
 function wkMeetTargetsHTML(ser,sel){
  const ms=(S.meetings||[]).filter(m=>m.Status!=="Završen"&&m.Datum>=today()).sort((a,b)=>(a.Datum||"").localeCompare(b.Datum||""));
@@ -4417,20 +4422,29 @@ function actionToMeeting(id){const x=S.items.find(z=>Number(z.ID)===Number(id));
  if(wkIsMine(x)){agendaTargetDialog(x.Zadatak,{IzvornaAkcijaID:x.ID},{people:[],note:"Obaveza se premješta na sastanak: nestaje iz Moje nedjelje i dalje se vodi kao tema. Zaključci sa sastanka prave nove zadatke sa rokom.",onPlaced:(rec,where)=>moveActionToTopic(x,rec,where)});return}
  agendaTargetDialog(x.Zadatak,{PovezanaAkcijaID:x.ID},{people:[x.Odgovoran],note:"Obaveza ostaje otvorena kod "+(x.Odgovoran||"odgovornog")+" sa istim rokom; tema u agendi je povezana sa njom (follow-up)."})}
 function moveActionToTopic(x,rec,where){
- x.Status="Završeno";x.Otkazano=true;x.ZavrsenDatum=today();x.PrebacenoNaTemuID=rec.ID;x.ZavrsniKomentar=`Prebačeno na sastanak: ${where}`;
+ x.Status="Završeno";delete x.Otkazano;x.Ishod="Prebačeno u temu";x.ZavrsenDatum=today();x.PrebacenoNaTemuID=rec.ID;x.ZavrsniKomentar=`Prebačeno na sastanak: ${where}`;
  rec.Napomena=[rec.Napomena,x.Rok?`Prvobitni rok obaveze: ${fmtDate(x.Rok)}`:""].filter(Boolean).join("\n");
 }
 
+function reopenMoved(x){x.Status="Otvoreno";["ZavrsenDatum","Ishod","PrebacenoNaTemuID","Otkazano"].forEach(k=>delete x[k]);x.ZavrsniKomentar=""}
+function topicRemoved(topicId){// a topic that continued my obligation is being removed: offer to bring the obligation back
+ const xs=S.items.filter(x=>Number(x.PrebacenoNaTemuID)===Number(topicId));if(!xs.length)return;
+ if(confirm(`Ova tema je nastavak obaveze „${xs[0].Zadatak}“.\n\nVratiti obavezu u Moju nedjelju (otvorenu, sa prvobitnim rokom)?\n\nOtkaži = obaveza ostaje zatvorena.`))xs.forEach(reopenMoved);
+ else xs.forEach(x=>{x.ZavrsniKomentar=[x.ZavrsniKomentar,"tema na sastanku obrisana"].filter(Boolean).join(" · ")});
+}
+function isMoved(x){return !!x.PrebacenoNaTemuID}
+function isCancelled(x){return !!x.Otkazano&&!x.PrebacenoNaTemuID}
+function notDone(x){return !!x.Otkazano||!!x.PrebacenoNaTemuID}
 function bizItem(x){return (x.Oblast||"Poslovno")!=="Privatno"}
 function origDue(x){const h=Array.isArray(x.RokIstorija)&&x.RokIstorija.length?x.RokIstorija[0].Od:"";return h||x.Rok||""}
 function wkKpiData(st,d){
  const end=wkAdd(st,6),T=today(),from=wkAdd(T,-56);
- const done=d.mineDone.filter(x=>!x.Otkazano).length,plan=done+d.mineOpen.length,real=plan?Math.round(done/plan*100):null;
+ const done=d.mineDone.filter(x=>!notDone(x)).length,plan=done+d.mineOpen.length,real=plan?Math.round(done/plan*100):null;
  const hist=[];for(let k=1;k<=6;k++){const s=wkAdd(st,-7*k),L=(S.weekLog||{})[s];if(!L||!Array.isArray(L.entries))continue;const G=wkSnapshotGroups(L),c=key=>G.find(g=>g.key===key).rows.length;const dn=c("done"),pl=dn+c("next")+c("rok")+c("open");if(pl)hist.unshift({s,p:Math.round(dn/pl*100)})}
  const openBiz=activeActions().filter(bizItem);
  const late=openBiz.filter(x=>x.Rok&&x.Rok<T),avgLate=late.length?Math.round(late.reduce((n,x)=>n-daysTo(x.Rok),0)/late.length):0;
  const stuck=openBiz.filter(x=>(Number(x.PrenosBroj)||0)>=2||(Array.isArray(x.RokIstorija)&&x.RokIstorija.length>=2));
- const closedIn=x=>x.Tip==="Akcija"&&bizItem(x)&&x.Status==="Završeno"&&!x.Otkazano&&x.ZavrsenDatum>=from&&x.ZavrsenDatum<=T;
+ const closedIn=x=>x.Tip==="Akcija"&&bizItem(x)&&x.Status==="Završeno"&&!notDone(x)&&x.ZavrsenDatum>=from&&x.ZavrsenDatum<=T;
  const onTime=x=>{const o=origDue(x);return o&&x.ZavrsenDatum<=o};
  const delegDone=S.items.filter(x=>closedIn(x)&&!wkIsMine(x));
  const delegLateOpen=openBiz.filter(x=>!wkIsMine(x)&&origDue(x)&&origDue(x)<T&&origDue(x)>=from);
@@ -4457,7 +4471,7 @@ function wkActivity(st){
  const concl=topics.reduce((n,t)=>n+topicPoints(t,0).length,0);
  const acts=S.items.filter(x=>x.Tip==="Akcija"&&ids.has(Number(x.KolegijumID)));
  const delegated=acts.filter(x=>!wkIsMine(x)).length,openActs=acts.filter(x=>x.Status!=="Završeno");
- const done=S.items.filter(x=>x.Tip==="Akcija"&&bizItem(x)&&x.Status==="Završeno"&&!x.Otkazano&&x.ZavrsenDatum>=st&&x.ZavrsenDatum<=end).length;
+ const done=S.items.filter(x=>x.Tip==="Akcija"&&bizItem(x)&&x.Status==="Završeno"&&!notDone(x)&&x.ZavrsenDatum>=st&&x.ZavrsenDatum<=end).length;
  return {ms,held,openPast,concl,acts:acts.length,delegated,done,openActs};
 }
 function wkKpiHTML(st,d){
@@ -4571,8 +4585,8 @@ function vNedjelja(){
  const meta=x=>{const p=x.ProjekatID?projectById(x.ProjekatID):null;return [p?projectLabel(p):"",x.PrenosBroj?`preneseno ${x.PrenosBroj}×`:""].filter(Boolean).join(" · ")};
  const pin=x=>wkPinned(x,st,d.end)?`<span class="wkTag">${x.UNedjelji<st?`ostalo iz nedjelje ${esc(wkShort(x.UNedjelji).replace(/^\S+ /,""))}`:"uzeto u ovu nedjelju"} · rok ${esc(wkShort(x.Rok).replace(/^\S+ /,""))}</span>`:"";
  const mineRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno"></button><span class="wkText"><b>${esc(x.Zadatak)}</b>${meta(x)||src(x)||pin(x)?`<small>${src(x)}${src(x)&&meta(x)?" · ":""}${esc(meta(x))}${pin(x)}</small>`:""}</span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${wkPinned(x,st,d.end)?`<button class="wkUnpin" data-wk-unpin="${x.ID}" title="Vrati iz ove nedjelje">Ukloni iz nedjelje</button>`:due(x)}</div>`;
- const doneRowD=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${esc(x.Odgovoran||"")} · ${x.PrebacenoNaTemuID?"prebačeno na sastanak":x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
- const doneRow=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${x.PrebacenoNaTemuID?"prebačeno na sastanak":x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
+ const doneRowD=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${esc(x.Odgovoran||"")} · ${isMoved(x)?"prebačeno u temu":x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
+ const doneRow=x=>`<div class="wkRow done" data-wk-item="${x.ID}"><span class="wkCheck on" aria-hidden="true">✓</span><span class="wkText"><b>${esc(x.Zadatak)}</b><small>${isMoved(x)?"prebačeno u temu":x.Otkazano?"otkazano":"završeno"} ${esc(wkShort(x.ZavrsenDatum))}</small></span></div>`;
  const delegRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno" title="${esc(x.Odgovoran||"")} je završio/la"></button><span class="wkText"><b>${esc(x.Zadatak)}</b><small><span class="wkOwner">${esc(x.Odgovoran||"")}</span>${src(x)?` · ${src(x)}`:""}${meta(x)?` · ${esc(meta(x))}`:""}</small></span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${due(x)}</div>`;
  const people=[...new Set(S.people||[])].filter(p=>!isMe(p));
  const ser=recurringSeries().filter(s=>s.Status!=="Završen");
@@ -4600,7 +4614,7 @@ function vNedjelja(){
    ${extra?`<div class="wkQuickRow wkQuickExtra">${extra}</div>`:""}
   </section>
   <div class="wkGrid">
-   <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!x.Otkazano).length?`${d.mineDone.filter(x=>!x.Otkazano).length} realizovano · `:""}${d.mineDone.some(x=>x.Otkazano&&!x.PrebacenoNaTemuID)?`${d.mineDone.filter(x=>x.Otkazano&&!x.PrebacenoNaTemuID).length} otkazano · `:""}${d.mineDone.some(x=>x.PrebacenoNaTemuID)?`${d.mineDone.filter(x=>x.PrebacenoNaTemuID).length} na sastanku · `:""}${d.mineOpen.length} otvoreno</span></div>
+   <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!notDone(x)).length?`${d.mineDone.filter(x=>!notDone(x)).length} realizovano · `:""}${d.mineDone.some(isCancelled)?`${d.mineDone.filter(isCancelled).length} otkazano · `:""}${d.mineDone.some(isMoved)?`${d.mineDone.filter(isMoved).length} prebačeno u temu · `:""}${d.mineOpen.length} otvoreno</span></div>
     ${d.mineOpen.map(mineRow).join("")}${d.mineDone.map(doneRow).join("")}${!d.mineOpen.length&&!d.mineDone.length?`<div class="wkEmpty">Nema obaveza za ovu nedjelju.</div>`:""}
     <div class="wkFoot"><button class="linkBtn" id="wkPick">+ Uzmi iz kasnijih</button></div></section>
    <section class="wkPanel"><div class="wkHead"><h2>Delegirano</h2><span>${d.delegDone.length?`${d.delegDone.length} završeno · `:""}${d.deleg.length} otvoreno</span></div>
@@ -4680,8 +4694,9 @@ function wkLogNorm(log){
 function wkSnapshotGroups(log){
  const L=wkLogNorm(log),E=L.entries;
  return [
-  {key:"done",title:"Realizovano",rows:[...(L.doneInWeek||[]).filter(x=>!x.cancel).map(x=>({id:x.id,t:x.t,info:`završeno ${wkShort(x.date)}`})),...E.filter(e=>e.dec==="done").map(e=>({id:e.id,t:e.t,info:"završeno pri zatvaranju"}))]},
+  {key:"done",title:"Realizovano",rows:[...(L.doneInWeek||[]).filter(x=>!x.cancel&&!x.moved).map(x=>({id:x.id,t:x.t,info:`završeno ${wkShort(x.date)}`})),...E.filter(e=>e.dec==="done").map(e=>({id:e.id,t:e.t,info:"završeno pri zatvaranju"}))]},
   {key:"cancel",title:"Otkazano",rows:[...(L.doneInWeek||[]).filter(x=>x.cancel).map(x=>({id:x.id,t:x.t,info:`otkazano ${wkShort(x.date)}`})),...E.filter(e=>e.dec==="cancel").map(e=>({id:e.id,t:e.t,info:"otkazano pri zatvaranju"}))]},
+  {key:"moved",title:"Prebačeno u temu sastanka",rows:(L.doneInWeek||[]).filter(x=>x.moved).map(x=>({id:x.id,t:x.t,info:`prebačeno ${wkShort(x.date)}`}))},
   {key:"next",title:"U sljedeću nedjelju — rok ostaje",rows:E.filter(e=>e.dec==="next").map(e=>({id:e.id,t:e.t,info:e.rokBefore?`rok ${fmtDate(e.rokBefore)}${e.rokBefore<L.closedAt?" (kasni)":""}`:""}))},
   {key:"rok",title:"Novi rok",rows:E.filter(e=>e.dec==="rok").map(e=>({id:e.id,t:e.t,info:e.rokBefore?`${fmtDate(e.rokBefore)} → ${fmtDate(e.rokAfter)}`:(e.rokAfter?`novi rok ${fmtDate(e.rokAfter)}`:"")}))},
   {key:"open",title:"Ostalo otvoreno — bez odluke",rows:E.filter(e=>e.dec==="open").map(e=>({id:e.id,t:e.t,info:e.rokBefore?`rok ${fmtDate(e.rokBefore)}`:""}))},
@@ -4691,7 +4706,7 @@ function wkSnapshotGroups(log){
 function wkSnapshotHTML(st,log){
  const L=wkLogNorm(log),G=wkSnapshotGroups(log),cnt=k=>G.find(g=>g.key===k).rows.length;
  return `<section class="wkSnap"><div class="wkHead"><h2>Zapis zatvaranja</h2><span>zatvoreno ${esc(fmtDate(L.closedAt||""))}${L.updatedAt&&L.updatedAt!==L.closedAt?` · dopunjeno ${esc(fmtDate(L.updatedAt))}`:""}</span></div>
-  <div class="wkSnapStats"><div><b class="g">${cnt("done")}</b><span>realizovano</span></div><div><b>${cnt("cancel")}</b><span>otkazano</span></div><div><b>${cnt("next")+cnt("rok")}</b><span>preneseno</span></div><div><b>${cnt("open")}</b><span>bez odluke</span></div><div><b>${cnt("deleg")}</b><span>delegirano</span></div></div>
+  <div class="wkSnapStats"><div><b class="g">${cnt("done")}</b><span>realizovano</span></div><div><b>${cnt("cancel")}</b><span>otkazano</span></div>${cnt("moved")?`<div><b>${cnt("moved")}</b><span>u temu</span></div>`:""}<div><b>${cnt("next")+cnt("rok")}</b><span>preneseno</span></div><div><b>${cnt("open")}</b><span>bez odluke</span></div><div><b>${cnt("deleg")}</b><span>delegirano</span></div></div>
   ${L.legacy?`<div class="wkPastNote">Nedjelja je zatvorena prije v86 — zapis sadrži samo odluke, bez presjeka stanja.</div>`:""}
   <div class="wkSnapGrid">${G.filter(g=>g.rows.length).map(g=>`<div class="wkSnapGroup"><div class="wkHead2">${g.title} <span>${g.rows.length}</span></div>${g.rows.map(r=>`<div class="wkSnapRow" data-wks-item="${r.id}"><b>${esc(r.t)}</b><small>${esc(r.info)}</small></div>`).join("")}</div>`).join("")||`<div class="wkEmpty">Zapis je prazan.</div>`}</div>
   <div class="wkFoot"><button class="btn" id="wkRep">Izvještaj nedjelje (PDF)</button><button class="linkBtn" id="wkDoneList">Završene stavke u ovim datumima</button></div></section>`;
@@ -4702,7 +4717,7 @@ function weekCloseDialog(st){
  const dec={},dates={};
  const draw=()=>{
   const n=k=>Object.values(dec).filter(v=>v===k).length;
-  const doneW=d.mineDone.filter(x=>!x.Otkazano).length,cancW=d.mineDone.filter(x=>x.Otkazano).length;
+  const doneW=d.mineDone.filter(x=>!notDone(x)).length,cancW=d.mineDone.filter(isCancelled).length;
   navOpen(`<div class="row between"><div><h2>${prev?"Dopuni zatvaranje":"Zatvori nedjelju"} ${esc(wkLabel(st))}</h2><div class="sm mute">Za svaku otvorenu obavezu odluči. „Sljedeća nedjelja” ne mijenja rok; „Novi rok” ga mijenja i upisuje u istoriju roka. Stavke bez odluke ostaju otvorene i bilježe se kao takve.</div></div><button class="btn" id="wcClose">×</button></div>
    ${prev?`<div class="wkPastNote" style="margin-top:10px">Nedjelja je već zatvorena ${esc(fmtDate(prev.closedAt||""))}. Nove odluke se dodaju postojećem zapisu; ranije odluke ostaju.</div>`:""}
    <div class="wkSummary"><div><b class="g">${doneW+n("done")}</b><span>realizovano</span></div><div><b>${cancW+n("cancel")}</b><span>otkazano</span></div><div><b>${n("next")+n("rok")}</b><span>preneseno</span></div><div><b>${d.mineOpen.length-Object.values(dec).filter(Boolean).length}</b><span>bez odluke</span></div></div>
@@ -4717,7 +4732,7 @@ function weekCloseDialog(st){
   $("#dlgBody").querySelectorAll("[data-wc-date]").forEach(i=>i.onchange=()=>{dates[i.dataset.wcDate]=i.value});
   $("#wcApply").onclick=()=>{
    for(const x of d.mineOpen){if(dec[x.ID]==="rok"&&!(dates[x.ID]||nextFri)){alert("Unesi novi rok.");return}}
-   const doneInWeek=d.mineDone.map(x=>({id:x.ID,t:x.Zadatak,date:x.ZavrsenDatum,cancel:!!x.Otkazano}));
+   const doneInWeek=d.mineDone.map(x=>({id:x.ID,t:x.Zadatak,date:x.ZavrsenDatum,cancel:isCancelled(x),moved:isMoved(x)}));
    const deleg=d.deleg.map(x=>({id:x.ID,t:x.Zadatak,who:x.Odgovoran||"",rok:x.Rok||"",late:daysTo(x.Rok)<0}));
    const entries=[];
    d.mineOpen.forEach(x=>{const v=dec[x.ID]||"open";const e={id:x.ID,t:x.Zadatak,who:x.Odgovoran||"",rokBefore:x.Rok||"",dec:v};
@@ -4761,7 +4776,7 @@ async function buildWeekReportPdfBlob(st,log){
  font(32,700);ctx.fillStyle=DARK;ctx.fillText(`Nedjelja ${wkLabel(st)}`,M,y+28);y+=50;
  font(18,400);ctx.fillStyle=MUTED;ctx.fillText(`Zatvoreno ${fmtDate(L.closedAt||"")}${L.updatedAt&&L.updatedAt!==L.closedAt?` · dopunjeno ${fmtDate(L.updatedAt)}`:""}`,M,y+18);y+=40;
  const cnt=k=>G.find(g=>g.key===k).rows.length;
- const stats=[["Realizovano",cnt("done")],["Otkazano",cnt("cancel")],["Preneseno",cnt("next")+cnt("rok")],["Bez odluke",cnt("open")],["Delegirano",cnt("deleg")]];
+ const stats=[["Realizovano",cnt("done")],["Otkazano",cnt("cancel")],...(cnt("moved")?[["Prebačeno u temu",cnt("moved")]]:[]),["Preneseno",cnt("next")+cnt("rok")],["Bez odluke",cnt("open")],["Delegirano",cnt("deleg")]];
  const bw=(W-2*M)/stats.length;stats.forEach(([l,v],i)=>{ctx.fillStyle=LIGHT;ctx.fillRect(M+i*bw+4,y,bw-8,92);font(36,700);ctx.fillStyle=i===0?GREEN:DARK;ctx.fillText(String(v),M+i*bw+22,y+50);font(15,400);ctx.fillStyle=MUTED;ctx.fillText(l,M+i*bw+22,y+76)});y+=124;
  G.forEach(g=>{if(!g.rows.length)return;ensure(90);font(21,700);ctx.fillStyle=GREEN;ctx.fillText(`${g.title} (${g.rows.length})`,M,y+22);y+=34;ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();
   g.rows.forEach((r,i)=>{const tl=wrap(r.t,W-2*M-360,18,600),hh=Math.max(48,16+tl.length*24);ensure(hh);if(i%2===1){ctx.fillStyle=LIGHT;ctx.fillRect(M,y,W-2*M,hh)}font(18,600);ctx.fillStyle=DARK;tl.forEach((l,k)=>ctx.fillText(l,M+12,y+30+k*24));font(15,400);ctx.fillStyle=MUTED;ctx.textAlign="right";ctx.fillText(r.info||"",W-M-12,y+30);ctx.textAlign="left";y+=hh;ctx.strokeStyle=LINE;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke()});
@@ -4819,7 +4834,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261201-123").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261201-124").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
