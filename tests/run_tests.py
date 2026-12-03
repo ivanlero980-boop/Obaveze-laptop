@@ -660,6 +660,28 @@ async def conclusions_without_deadline_list(t: Ctx):
     check("Odluka bez praćenja" in await t.pg.inner_text("#meetingResults"), "vraćena odluka nije na listi")
 
 @test
+async def search_rule_and_held_by_month(t: Ctx):
+    """v131: search ignores č/ć/š/ž/đ and word order; meetings are found by topics and conclusions; finished actions on request; held meetings by month."""
+    old = (T.replace(day=1) - datetime.timedelta(days=75)).isoformat()
+    meets = [dict(MEET, ID=1, Naslov="Odbor", Datum=d(-2), Status="Završen"), dict(MEET, ID=2, Naslov="Stari", Datum=old, Status="Završen")]
+    items = [A(1, "Analiza provizija", "Sanja Lončar", d(3)), A(2, "Đurđevdanski izvještaj", "Ivan", d(-1), Status="Završeno", ZavrsenDatum=d(-1)),
+             dict(TOPIC, KolegijumID=1, Zadatak="Strategija", Zakljucci=[{"ID": 1, "Tekst": "Reosiguranje ide na tender"}])]
+    await t.load(state(items, meets))
+    await t.nav("akcije"); await t.pg.click('[data-scope-filter="all"]'); await t.wait()
+    await t.pg.fill("#actionSearch", "loncar ANALIZA"); await t.wait()
+    check("Analiza provizija" in await t.pg.inner_text("#tasks"), "pretraga bez kvačica i obrnutim redom ne nalazi akciju")
+    await t.pg.fill("#actionSearch", "djurdjevdanski"); await t.wait()
+    check("Đurđevdanski" not in await t.pg.inner_text("#tasks"), "završena akcija se prikazuje bez 'i završene'")
+    await t.pg.check("#actionWithDone"); await t.wait()
+    check("Đurđevdanski izvještaj" in await t.pg.inner_text("#tasks"), "'i završene' ne nalazi završenu akciju (dj/đ)")
+    await t.ev("route='sastanci';meetingsView.tab='held';meetingsView.search='';render()"); await t.wait()
+    months = await t.ev("[...document.querySelectorAll('.mtgMonth')].map(x=>[x.querySelector('summary').innerText.split(' ')[0],x.open])")
+    check(len(months) == 2 and months[0][1] is True and months[1][1] is False, f"održani po mjesecima: {months}")
+    await t.pg.fill("#meetingSearchMain", "tender reosiguranje"); await t.wait(400)
+    res = await t.pg.inner_text("#meetingResults")
+    check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
+
+@test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
     await t.load(state([], [{"ID": 1, "SerijaID": 1, "Datum": d(1), "Ucesnici": [], "Status": "Aktivan"}], ser))
