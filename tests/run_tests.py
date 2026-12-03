@@ -720,6 +720,18 @@ async def global_search(t: Ctx):
     await btn.click(); await t.wait(300)
     check(await t.ev("document.getElementById('dlgBody').innerText.includes('Reosiguranje 2027')"), "klik mišem ne otvara rezultat")
     await t.ev("closeDlg()"); await t.wait()
+    # v134: a filter without typing lists everything of that kind in the period
+    await t.ev("closeDlg()"); await t.wait()
+    await t.pg.click("#navSearch"); await t.wait(); await t.pg.fill("#gsInput", ""); await t.wait(300)
+    await t.pg.click('[data-gs-k="zakljucci"]'); await t.wait()
+    res = await t.pg.inner_text("#gsResults")
+    check("Tender za reosiguranje u januaru" in res and "Pripremiti tender" not in res, "izbor 'Zaključci' bez kucanja ne prikazuje spisak zaključaka")
+    await t.pg.click('[data-gs-p="7"]'); await t.wait()
+    check("Tender za reosiguranje u januaru" in await t.pg.inner_text("#gsResults"), "zaključak sa sastanka od prije 3 dana nije u 7 dana")
+    await t.pg.click('[data-gs-k="obaveze"]'); await t.wait()
+    res = await t.pg.inner_text("#gsResults")
+    check("Pripremiti tender" in res and "Stari tender" not in res, "Obaveze + 7 dana ne filtrira po periodu")
+    await t.ev("closeDlg()"); await t.wait()
     await t.pg.keyboard.press("Control+k"); await t.wait()
     check(await t.pg.is_visible("#gsInput"), "Ctrl+K ne otvara pretragu")
 
