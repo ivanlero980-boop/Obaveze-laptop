@@ -765,6 +765,11 @@ async def reminders_leave_no_trace(t: Ctx):
     await t.pg.click('[data-rem-act="900"]'); await t.wait()
     x = await t.ev("S.items.find(x=>x.ID===900)")
     check(x["Tip"] == "Akcija" and x["Odgovoran"] == "Ivan" and x["Rok"] == d(3), f"pretvaranje u obavezu: {x}")
+    # v146: converting from the reminder window keeps what was just typed
+    await t.ev(f"closeDlg();S.items.push({{ID:901,Tip:'Podsjetnik',Zadatak:'Staro',Rok:'{d(1)}',Status:'Otvoreno'}});save();reminderDialog(901);true"); await t.wait()
+    await t.pg.fill("#remText", "Novi tekst"); await t.pg.fill("#remDate", d(5)); await t.pg.click("#remAct"); await t.wait()
+    x = await t.ev("S.items.find(x=>x.ID===901)")
+    check(x["Tip"] == "Akcija" and x["Zadatak"] == "Novi tekst" and x["Rok"] == d(5), f"pretvaranje ne preuzima upravo unesene izmjene: {x}")
     check(not t.errors, f"JS greške: {t.errors}")
 
 @test
