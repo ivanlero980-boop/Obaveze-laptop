@@ -62,6 +62,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | close_with_next_step | Završavanje sa „Šta dalje“: dorada (ostaje otvoreno, novi rok, istorija, oznaka u listi), sljedeći korak (povezana nova obaveza), na sastanak (tema sa ishodom) |
 | obligations_menu_mine_and_followup | „Obaveze“ umjesto „Akcije“, podmeni Moje / Follow-up (bez Sve), broj koje kasne |
 | reminders_leave_no_trace | Podsjetnik: moj, sa danom; odrađen se briše (Poništi), ne računa se kao obaveza; može se pretvoriti u obavezu |
+| one_on_one_series | Serija „jedan na jedan“ sa osobom: njene otvorene obaveze odasvud, zadaci bez odgovornog sa naših razgovora, šta ja dugujem, hronologija razgovora |
 | carried_topic_shows_earlier_terms | Prenesena tema ima sklopljen blok „Ranije“ (diskusija, ishodi, moje bilješke sa ranijih termina), van zapisnika; zatvoreni zapisnici u pretrazi kao „Zapisnici“, otvaraju se na temi |
 | outcome_decision_or_task | Ishod teme je Odluka ili Zadatak; zadatak može čekati odgovornog; stari zaključci kao odluka i na listi dok se ne razvrstaju; zapisnik grupiše Odluke/Zadatke |
 | private_notes_stay_private | „Moje bilješke“ na temi: vidljive na ekranu sastanka, uživo i u pretrazi; nikad u zapisniku, PDF podacima, tekstu, pozivnici ni dijeljenju |

@@ -717,6 +717,31 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def one_on_one_series(t: Ctx):
+    """v145: a series can be 'jedan na jedan' with a person: it shows all their open obligations from anywhere, tasks from our talks without an owner, what I owe from those talks, and the chronology of our talks."""
+    ser = [{"ID": 3, "Naziv": "Sanja", "Grupa": "1:1", "JedanNaJedan": True, "Osoba": "Sanja Lončar", "Status": "Aktivan", "Ucesnici": ["Sanja Lončar"]}]
+    meets = [dict(MEET, ID=1, SerijaID=3, Naslov="", Datum=d(-14), Status="Završen"), dict(MEET, ID=2, SerijaID=3, Naslov="", Datum=d(-7), Status="Završen"),
+             dict(MEET, ID=9, Naslov="Odbor", Datum=d(-3), Status="Završen")]
+    items = [dict(TOPIC, ID=30, KolegijumID=1, Zadatak="Razvoj karijere", IzDiskusije="Želi više odgovornosti", MojeBiljeske="ponuditi kurs"),
+             dict(TOPIC, ID=31, KolegijumID=2, Zadatak="Kanal moto", IzDiskusije="Prodaja pala", Zakljucci=[{"ID": 1, "Tekst": "Analiza pada prodaje", "Vrsta": "Zadatak"}]),
+             A(40, "Izvještaj za Odbor", "Sanja Lončar", d(-1), KolegijumID=9), A(41, "Delegirana ponuda", "Sanja Lončar", d(4), DelegNacin="Mail"),
+             A(42, "Odobriti budžet obuke", "Ivan", d(2), KolegijumID=2), A(43, "Markov posao", "Marko", d(2))]
+    await t.load(state(items, meets, ser))
+    await t.ev("route='sastanci';meetingsView.series=3;meetingsView.tab='upcoming';render()"); await t.wait()
+    v = await t.pg.inner_text("#view")
+    for txt in ["Otvoreno sa Sanja Lončar", "Izvještaj za Odbor", "Delegirana ponuda", "1 kasni", "Analiza pada prodaje", "Ti duguješ", "Odobriti budžet obuke", "Hronologija razgovora · 2", "Želi više odgovornosti", "ponuditi kurs"]:
+        check(txt.lower() in v.lower(), f"1:1 prikaz nema: {txt}")
+    check("Markov posao" not in v, "1:1 prikazuje tuđe obaveze")
+    check(v.index("Prodaja pala") < v.index("Želi više odgovornosti"), "hronologija nije od najnovijeg")
+    await t.ev("editSeries(null)"); await t.wait()
+    await t.pg.check("#series11"); await t.pg.fill("#series11Person", "Marko Popović"); await t.wait()
+    check(await t.pg.input_value("#seriesName") == "Marko Popović", "naziv serije se ne popuni imenom")
+    await t.pg.click("#seriesSave"); await t.wait()
+    sr = await t.ev("S.meetingSeries.find(x=>x.Osoba==='Marko Popović')")
+    check(sr and sr["JedanNaJedan"] and sr["Grupa"] == "1:1" and "Marko Popović" in sr["Ucesnici"], f"nova 1:1 serija: {sr}")
+    check(not t.errors, f"JS greške: {t.errors}")
+
+@test
 async def reminders_leave_no_trace(t: Ctx):
     """v144: a reminder ('pozovi Aleksandru') is mine with a day; when done it is deleted (with a short undo), it never counts as an obligation; it can be turned into an obligation."""
     await t.load(state())
