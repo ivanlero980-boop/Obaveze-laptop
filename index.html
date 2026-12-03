@@ -1379,6 +1379,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .gsChip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:var(--fs-caption);color:var(--text);cursor:pointer}
 .gsChip.on{background:var(--accent-fill);border-color:#bcd8cb;color:var(--green-deep);font-weight:600}
 .gsResults{margin-top:12px}
+.gsErr{color:var(--negative,#B5574B)}
 .gsHint{padding:24px 6px;color:var(--mute);font-size:var(--fs-sub);line-height:1.6}
 .gsGroup{margin-bottom:14px}
 .gsGroupHead{font-size:var(--fs-micro);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 4px 4px}
@@ -1396,7 +1397,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><button type="button" class="navSearch" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Pretraži sve</span><kbd>Ctrl K</kbd></button><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v132 · 03.12.2026.";
+const APP_VERSION="v133 · 03.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2291,7 +2292,7 @@ function agendaDialog(meetingId){
   save();norm();render();navBack({type:"changed",kind:"meeting",id:meetingId});
  };
 }
-function participantText(arr){return (arr||[]).filter(Boolean).join(", ")}
+function participantText(arr){return Array.isArray(arr)?arr.filter(Boolean).join(", "):String(arr||"")}
 function cleanPresent(v){
  const s=String(v||"");const parts=s.split(/[\n,]/).map(x=>x.trim()).filter(Boolean);
  if(!parts.some(x=>isMe(x)&&x.trim().toLocaleLowerCase()!=="ivan"))return s;
@@ -3313,10 +3314,12 @@ function gsSnippet(fields,words,skip){
  return "";
 }
 function gsMeetingName(m){return m?meetingLabel(m).replace(/<[^>]+>/g,""):""}
+let gsSkipped=[];
 function gsIndex(){
  const out=[],T=today();
- const push=e=>out.push(e);
- S.items.forEach(x=>{
+ const push=e=>out.push(e),safe=fn=>x=>{try{fn(x)}catch(err){gsSkipped.push(err&&err.message||String(err))}};
+ gsSkipped=[];
+ (S.items||[]).forEach(safe(x=>{
   if(x.Tip==="Akcija"){
    const m=x.KolegijumID?meetingById(x.KolegijumID):null,done=x.Status==="Završeno";
    const k=x.Rok?daysTo(x.Rok):null;
@@ -3340,15 +3343,15 @@ function gsIndex(){
     fields:[x.Zadatak,x.Tekst,x.Napomena,x["Detalji dogovora"],x.Zakljucak],open:()=>noteDialog(x.ID)});
    (x.Materijali||[]).forEach(f=>push({kind:"materijali",group:"Materijali",id:`f${f.ID}`,title:f.Naziv,date:"",meta:x.Zadatak,fields:[f.Naziv],open:()=>matOpen(f.ID)}));
   }
- });
- (S.meetings||[]).forEach(m=>{
+ }));
+ (S.meetings||[]).forEach(safe(m=>{
   const ser=m.SerijaID?seriesById(m.SerijaID):null;
   push({kind:"sastanci",group:"Sastanci",id:`m${m.ID}`,title:gsMeetingName(m)+(m.Vrijeme?` · ${m.Vrijeme}`:""),date:m.Datum||"",
    meta:[{prep:"priprema",held:"održan, nije zatvoren",closed:"zatvoren"}[meetingPhase(m)],participantText(m.Ucesnici)].filter(Boolean).join(" · "),
    fields:[ser?.Naziv,m.Naslov,m.Napomena,participantText(m.Ucesnici),fmtDate(m.Datum||"")],open:()=>meetingDialog(m.ID)});
   (m.Materijali||[]).forEach(f=>push({kind:"materijali",group:"Materijali",id:`f${f.ID}`,title:f.Naziv,date:m.Datum||"",meta:gsMeetingName(m),fields:[f.Naziv,f.PrethodniNaziv],open:()=>matOpen(f.ID)}));
- });
- (S.meetingSeries||[]).filter(p=>p.Tip==="Projektna").forEach(p=>push({kind:"projekti",group:"Projekti",id:`p${p.ID}`,title:projectLabel(p),date:p.Rok||"",meta:[p.Status||"",p.Odgovoran||""].filter(Boolean).join(" · "),fields:[p.Naziv,p.Opis,p.Napomena,p.Odgovoran],open:()=>projectDialog(p.ID)}));
+ }));
+ (S.meetingSeries||[]).filter(p=>p&&p.Tip==="Projektna").forEach(safe(p=>push({kind:"projekti",group:"Projekti",id:`p${p.ID}`,title:projectLabel(p),date:p.Rok||"",meta:[p.Status||"",p.Odgovoran||""].filter(Boolean).join(" · "),fields:[p.Naziv,p.Opis,p.Napomena,p.Odgovoran],open:()=>projectDialog(p.ID)})));
  return out;
 }
 function gsResults(){
@@ -3363,8 +3366,12 @@ function gsResults(){
  return {words,groups,total:hits.length};
 }
 function globalSearch(){
- const draw=()=>{
-  const r=gsResults(),box=$("#gsResults");if(!box)return;let n=0;
+ gsView.kind="all";gsView.period="all";gsView.active=0;
+ const draw=()=>{const box=$("#gsResults");if(!box)return;
+  try{drawInner(box)}catch(err){console.error(err);box._flat=[];box.innerHTML=`<div class="gsHint gsErr">Pretraga nije uspjela: ${esc(err&&err.message||String(err))}. Javi ovu poruku.</div>`}
+ };
+ const drawInner=box=>{
+  const r=gsResults();let n=0;
   const kindOfGroup={"Obaveze":"obaveze","Zaključci":"zakljucci","Sastanci":"sastanci","Teme sa sastanaka":"sastanci","Beleške":"beleske","Projekti":"projekti","Materijali":"materijali"};
   box.innerHTML=!r.words.length?`<div class="gsHint">Pretražuje obaveze (i završene), sastanke, teme, diskusiju, zaključke, beleške, projekte i nazive materijala.<br>Nije bitno č/ć/š/ž/đ ni redoslijed riječi. Strelicama biraš, Enter otvara, Esc zatvara.</div>`
    :!r.total?`<div class="gsHint">Ništa nije nađeno za „${esc(gsView.q)}“${gsView.kind!=="all"||gsView.period!=="all"?" — probaj „Sve“ i „Sve vrijeme“":""}.</div>`
@@ -3376,6 +3383,7 @@ function globalSearch(){
   box.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>gsOpen(flat[Number(b.dataset.gs)]));
   box.querySelectorAll("[data-gs-kind]").forEach(b=>b.onclick=()=>{gsView.kind=b.dataset.gsKind;gsView.active=0;drawChips();draw()});
   const c=$("#gsCount");if(c)c.textContent=r.words.length?`${r.total} ${plSr(r.total,["rezultat","rezultata","rezultata"])}`:"";
+  if(gsSkipped.length)console.warn("Pretraga: preskočeni zapisi",gsSkipped);
  };
  const chip=(arr,cur,attr)=>arr.map(([v,l])=>`<button type="button" class="gsChip${cur===v?" on":""}" ${attr}="${v}">${l}</button>`).join("");
  const drawChips=()=>{$("#gsKinds").innerHTML=chip(GS_KINDS,gsView.kind,"data-gs-k");$("#gsPeriods").innerHTML=chip(GS_PERIODS,gsView.period,"data-gs-p");
@@ -3391,7 +3399,7 @@ function globalSearch(){
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!flat.length)return;gsView.active=(gsView.active+(e.key==="ArrowDown"?1:-1)+flat.length)%flat.length;draw();$("#gsResults .gsRes.active")?.scrollIntoView({block:"nearest"})}
   else if(e.key==="Enter"){e.preventDefault();gsView.q=inp.value;const f=($("#gsResults")._flat||[]);if(f[gsView.active])gsOpen(f[gsView.active]);else draw()}};
 }
-function gsOpen(e){if(!e)return;closeDlg();setTimeout(()=>e.open(),0)}
+function gsOpen(e){if(!e)return;closeDlg();setTimeout(()=>{try{e.open()}catch(err){console.error(err);openDlg(`<h2>Ne mogu da otvorim rezultat</h2><p class="mute">${esc(err&&err.message||String(err))}</p><div class="btnrow"><button class="btn pri" onclick="closeDlg()">U redu</button></div>`)}},0)}
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==="k"||e.key==="K")){e.preventDefault();if(!$("#gsInput"))globalSearch()}});
 
 function meetingPhase(m){
@@ -5167,7 +5175,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261203-132").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261203-133").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

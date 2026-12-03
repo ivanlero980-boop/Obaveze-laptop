@@ -709,6 +709,16 @@ async def global_search(t: Ctx):
     check("Stari tender" not in await t.pg.inner_text("#gsResults"), "filter perioda ne radi")
     await t.pg.press("#gsInput", "Enter"); await t.wait(300)
     check(await t.ev("document.getElementById('dlgBody').innerText.includes('Pripremiti tender za reosiguranje')"), "Enter ne otvara prvi rezultat")
+    # v133: mouse click opens a result; typing key by key works; one broken record does not break search
+    await t.ev("closeDlg()"); await t.wait()
+    await t.ev("S.items.push({ID:999,Tip:'Beleška',Zadatak:'Pokvaren zapis munchener',Zakljucci:'nije lista',AgendaStavka:true});true")
+    await t.pg.click("#navSearch"); await t.wait()
+    await t.pg.fill("#gsInput", ""); await t.pg.keyboard.type("munch", delay=30); await t.wait(400)
+    btn = t.pg.locator("#gsResults [data-gs]", has_text="Reosiguranje 2027").first
+    check(await btn.count() == 1, "kucanje slovo po slovo ne daje rezultate (ili jedan pokvaren zapis ruši pretragu)")
+    first = await btn.inner_text()
+    await btn.click(); await t.wait(300)
+    check(await t.ev("document.getElementById('dlgBody').innerText.includes('Reosiguranje 2027')"), "klik mišem ne otvara rezultat")
     await t.ev("closeDlg()"); await t.wait()
     await t.pg.keyboard.press("Control+k"); await t.wait()
     check(await t.pg.is_visible("#gsInput"), "Ctrl+K ne otvara pretragu")
