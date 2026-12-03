@@ -1414,11 +1414,28 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .gsSnip{font-size:var(--fs-caption);color:var(--text)}
 .gsRes mark{background:#fff0b8;color:inherit;border-radius:2px;padding:0 1px}
 .gsMore{border:0;background:none;color:var(--green-deep);font-size:var(--fs-caption);font-weight:600;padding:4px 10px;cursor:pointer}
+
+/* v138 zapisnik: zelena samo za vrstu dokumenta, naslove odjeljaka i linije (GRAWE standard za Odbor) */
+.proMinutesPreview{color:#26292C}
+.proMinutesPreview .minutesSection h3{color:var(--green);text-transform:none;letter-spacing:0;font-size:var(--fs-row);font-weight:700;padding-bottom:5px;border-bottom:1px solid #C9D1CE;margin-bottom:10px}
+.proMinutesPreview .minutesSection{border-top:0}
+.proMinutesPreview .proLabel{color:#4A5450;font-weight:700}
+.proMinutesPreview .proField>.proLabel{display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.05em;margin:6px 0 2px}
+.proPeople label>span{color:#26292C}
+.proAgendaList b,.proMinutesPreview .ptNo,.minNext b{color:#26292C}
+.proMinutesPreview .ptMeta{color:#4A5450;font-weight:600}
+.proMinutesPreview .ptSub{color:#4A5450}
+.proMinutesPreview .minutesEdit{color:#4A5450;font-weight:600;font-size:var(--fs-caption)}
+.proMinutesPreview .minutesEdit:hover{color:var(--green-deep)}
+.proActionTable th,.proCarryTable th{background:#E3EFEA;color:#26292C;font-weight:700;border:0;border-top:1.5px solid var(--green);border-bottom:1.5px solid var(--green)}
+.proActionTable td,.proCarryTable td{border:0;border-bottom:1px solid #C9D1CE}
+.proActionTable tbody tr:nth-child(even){background:transparent}
+.proMinutesPreview .proField:last-child{border-bottom:0}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><button type="button" class="navSearch" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Pretraži sve</span><kbd>Ctrl K</kbd></button><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v137 · 03.12.2026.";
+const APP_VERSION="v138 · 03.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2619,7 +2636,7 @@ function loadMinutesLogo(){
  });
 }
 async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt()){
- const W=1100,H=1556,M=84,BOTTOM=1472,GREEN="#008562",DARK="#1e2823",MUTED="#65736c",LINE="#c9d1ce";
+ const W=1100,H=1556,M=84,BOTTOM=1472,GREEN="#008562",DARK="#26292C",MUTED="#4A5450",LINE="#c9d1ce";
  const pages=[];let canvas,ctx,y=0;const logo=await loadMinutesLogo();
  const actionById=id=>d.actions.find(x=>Number(x.id)===Number(id));
  const projectById=id=>d.projects.find(x=>Number(x.id)===Number(id));
@@ -2665,7 +2682,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
   words.forEach(w=>{if(!spill){const t=first?first+" "+w:w;if(first&&ctx.measureText(t).width>firstW){spill=true;rest.push(w)}else first=t}else rest.push(w)});
   const restLines=rest.length?wrap(rest.join(" "),fullW,size,weight,italic):[];
   const lh=Math.round(size*1.22),h=Math.max(27,lh+restLines.length*lh+4);
-  ensure(h);font(labelSize,700);ctx.fillStyle=GREEN;ctx.fillText(labelText,M,y+20);
+  ensure(h);font(labelSize,700);ctx.fillStyle=DARK;ctx.fillText(labelText,M,y+20);
   font(size,weight,italic);ctx.fillStyle=color;ctx.fillText(first,M+lw+gap,y+20);
   if(restLines.length)drawLines(restLines,M,y+20+lh,size,weight,color,italic,lh);
   y+=h;
@@ -2685,7 +2702,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
    const norm=String(value).split(/\n+/).map(s=>s.trim()).filter(Boolean).join(", ");
    font(17,700);const lt=label+":",lw=ctx.measureText(lt).width,gap=9;
    const lines=wrap(norm,W-2*M-lw-gap,18,400),lh=22,h=Math.max(24,lines.length*lh+2);
-   font(17,700);ctx.fillStyle=GREEN;ctx.fillText(lt,M,y+18);
+   font(17,700);ctx.fillStyle=DARK;ctx.fillText(lt,M,y+18);
    drawLines(lines,M+lw+gap,y+18,18,400,DARK,false,lh);y+=h;
   };
   attendance("Prisustvovali",present||"—");attendance("Odsutni",absent);
@@ -2697,7 +2714,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  section("Dnevni red");
  d.agenda.forEach(a=>{
   const numW=36,lines=wrap(a.title,W-2*M-numW,18,400),lh=22,h=lines.length*lh+1;ensure(h);
-  font(18,700);ctx.fillStyle=GREEN;ctx.fillText(`${a.no}.`,M,y+17);
+  font(18,700);ctx.fillStyle=DARK;ctx.fillText(`${a.no}.`,M,y+17);
   drawLines(lines,M+numW,y+17,18,400,DARK,false,lh);y+=h;
  });
  y+=18;
@@ -2710,7 +2727,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
   ensure(estimated);
   drawLines(titleLines,M,y+18,19,700,DARK,false,23);y+=titleLines.length*23+4;
 
-  const blockLabel=t=>{ensure(28);font(16,700);ctx.fillStyle=GREEN;ctx.fillText(t,M,y+18);y+=26};
+  const blockLabel=t=>{ensure(28);font(15,700);ctx.fillStyle=MUTED;ctx.fillText(t,M,y+18);y+=26};
   if(a.discussion){
    blockLabel("Iz diskusije");const dl=discLines(a.discussion),multi=dl.length>1,ind=multi?24:0;
    dl.forEach(t=>{const ls=wrap(t,W-2*M-ind,17,400),hh=ls.length*22+4;ensure(hh);if(multi){font(17,700);ctx.fillStyle=MUTED;ctx.fillText("•",M+6,y+17)}drawLines(ls,M+ind,y+17,17,400,DARK,false,22);y+=hh});
@@ -2723,7 +2740,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
     const metaTxt=[pt.owner?`Odgovoran: ${pt.owner}`:"",pt.due?`Rok: ${pt.due}`:"",pt.done?pt.status:""].filter(Boolean).join(" · ");
     const ml=metaTxt?wrap(metaTxt,bw,16,700):[],ex=(pt.extra||[]).flatMap(e=>wrap(`→ ${e.title} · ${[e.owner,e.due].filter(Boolean).join(" · ")}`,bw,16,400));
     const hh=tl.length*23+sub.length*20+ml.length*20+ex.length*20+8;ensure(hh);
-    font(17,700);ctx.fillStyle=GREEN;ctx.fillText(pt.no,M,y+18);
+    font(17,700);ctx.fillStyle=DARK;ctx.fillText(pt.no,M,y+18);
     let yy=y+18;yy+=drawLines(tl,M+numW,yy,18,500,DARK,false,23);
     if(sub.length)yy+=drawLines(sub,M+numW,yy,16,400,MUTED,false,20);
     if(ml.length)yy+=drawLines(ml,M+numW,yy,16,700,MUTED,false,20);
@@ -5318,7 +5335,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261203-137").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261203-138").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
