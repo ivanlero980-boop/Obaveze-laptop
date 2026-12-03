@@ -42,6 +42,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | live_draft_due_is_a_fixed_date | „Sjutra“/„7 dana“ u nacrtu postaje konkretan datum koji se ne pomjera narednih dana |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
 | minutes_compact_and_complete | Zapisnik: opciona polja na klik i sama se čuvaju, prazna tema „Nije razmatrano.“, sljedeći sastanak, ti nijesi podrazumijevani primalac |
+| minutes_open_obligations_from_earlier_terms | Zapisnik: otvorene obaveze iz ranijih termina serije na dan sastanka (dospjele sa kašnjenjem i nedospjele), bez završenih i premještenih; uključivanje/isključivanje se pamti i važi za PDF |
 | send_minutes_prepares_mail | Slanje zapisnika priprema mail i pamti adresu |
 | carried_topic_keeps_links | Prenesena tema zadržava vezu sa obavezom |
 | preparation_shows_open_items_per_person | Priprema prikazuje otvoreno po učesniku; „→ na agendu“ pravi povezanu temu (blok „Za follow-up“) |

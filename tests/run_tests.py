@@ -377,6 +377,31 @@ async def minutes_compact_and_complete(t: Ctx):
     check(["Ivan Lero", False] in names and ["Sanja Lončar", True] in names, f"primaoci: {names}")
 
 @test
+async def minutes_open_obligations_from_earlier_terms(t: Ctx):
+    """v128: minutes list obligations from earlier terms that were open on the meeting day — overdue and not yet due — with an on/off switch."""
+    ser = [{"ID": 1, "Naziv": "JG Georg", "Status": "Aktivan", "Ucesnici": []}]
+    meets = [{"ID": 5, "SerijaID": 1, "Datum": d(-20), "Ucesnici": [], "Status": "Završen"}, {"ID": 6, "SerijaID": 1, "Datum": d(-10), "Ucesnici": [], "Status": "Završen"},
+             {"ID": 7, "SerijaID": 1, "Datum": d(-2), "Ucesnici": ["Georg"], "Status": "Aktivan"}]
+    items = [A(1, "Dospjela stara", "Georg", d(-5), KolegijumID=5), A(2, "Nedospjela", "Marko", d(5), KolegijumID=6),
+             A(3, "Završena prije", "Georg", d(-6), KolegijumID=6, Status="Završeno", ZavrsenDatum=d(-4)),
+             A(4, "Završena poslije sastanka", "Georg", d(-6), KolegijumID=6, Status="Završeno", ZavrsenDatum=d(-1)),
+             A(5, "Premještena", "Ivan", d(-6), KolegijumID=6, Status="Završeno", PrebacenoNaTemuID=99, ZavrsenDatum=d(-9)),
+             A(6, "Sa ovog sastanka", "Georg", d(1), KolegijumID=7), dict(TOPIC, ID=10, KolegijumID=7, SerijaID=1, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])]
+    await t.load(state(items, meets, ser))
+    od = await t.ev("meetingMinutesData(meetingById(7)).openEarlier")
+    check([r["title"] for r in od["overdue"]] == ["Završena poslije sastanka", "Dospjela stara"], f"dospjele: {od['overdue']}")
+    check([r["title"] for r in od["upcoming"]] == ["Nedospjela"], f"nedospjele: {od['upcoming']}")
+    check(od["overdue"][1]["late"] == "3 d", f"kašnjenje na dan sastanka: {od['overdue'][1]}")
+    await t.ev("meetingMinutesDialog(7)"); await t.wait()
+    body = await t.pg.inner_text("#dlgBody")
+    check("Dospjelo, a nije izvršeno (2)" in body and "Otvoreno, nije dospjelo (1)" in body, "zapisnik nema pregled otvorenih obaveza")
+    pdf_on = await t.pdf_bytes("#minPdf")
+    await t.pg.uncheck("#minShowOpen"); await t.wait(300)
+    check(await t.ev("meetingById(7).ZapisnikDraft.showOpen") is False, "isključivanje pregleda nije zapamćeno")
+    pdf_off = await t.pdf_bytes("#minPdf")
+    check(pdf_on[:5] == b"%PDF-" and pdf_off[:5] == b"%PDF-" and len(pdf_on) > len(pdf_off), "PDF ne prati uključivanje pregleda")
+
+@test
 async def send_minutes_prepares_mail(t: Ctx):
     await t.load(state([dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}])], [dict(MEET)]))
     await t.ev("meetingDialog(1)"); await t.wait(); await t.pg.click("#sendMinutes"); await t.wait()
