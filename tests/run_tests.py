@@ -682,6 +682,45 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def close_with_next_step(t: Ctx):
+    """v137: closing asks 'Šta dalje': rework keeps it open with new deadline and history; next step closes and opens a linked obligation; meeting closes and puts the outcome on an agenda."""
+    items = [A(1, "Analiza troškova", "Sanja Lončar", d(2)), A(2, "Prikupiti ponude", "Ivan", d(1))]
+    await t.load(state(items, [dict(MEET, ID=1, Datum=d(2), Status="Aktivan")]))
+    # rework
+    await t.ev("itemDialog(1)"); await t.wait(); await t.pg.click("#done"); await t.wait()
+    await t.pg.click('.cadModes label:has-text("Vraćam na doradu")')
+    check(await t.pg.inner_text("#cadSave") == "Vrati na doradu", "dugme ne prati izbor")
+    await t.pg.fill("#cadRework", "Fali poređenje sa planom"); await t.pg.click('[data-due-for="cadReworkDue"][data-due-add="3"]')
+    await t.pg.click("#cadSave"); await t.wait()
+    x = await t.ev("S.items.find(z=>z.ID===1)")
+    check(x["Status"] == "Otvoreno" and x["Rok"] == d(3) and len(x.get("Dorade", [])) == 1 and x["Dorade"][0]["StariRok"] == d(2), f"dorada nije upisana: {x}")
+    await t.ev("closeDlg()"); await t.nav("akcije"); await t.pg.click('[data-scope-filter="all"]'); await t.wait()
+    check("dorada 1" in await t.pg.inner_text("#tasks"), "lista ne pokazuje 'dorada 1'")
+    # next step
+    await t.ev("completeActionDialog(1)"); await t.wait()
+    await t.pg.click('.cadModes label:has-text("Sljedeći korak")')
+    check(await t.pg.input_value("#cadNextWho") == "Sanja Lončar", "odgovorni nije prenesen")
+    await t.pg.fill("#cadNextWho", "Marko"); await t.pg.click("#cadSave"); await t.wait()
+    x = await t.ev("S.items.find(z=>z.ID===1)")
+    nx = await t.ev("S.items.find(z=>z.PrethodnaAkcijaID===1)")
+    check(x["Status"] == "Završeno" and nx and nx["Odgovoran"] == "Marko" and nx["Rok"] == d(7) and nx["Status"] == "Otvoreno" and nx["Zadatak"] == "Nastavak: Analiza troškova", f"sljedeći korak nije napravljen: {nx}")
+    await t.ev(f"closeDlg();itemDialog({nx['ID']})"); await t.wait()
+    check("Prethodni korak" in await t.pg.inner_text("#dlgBody"), "nema veze na prethodni korak")
+    await t.pg.click("[data-chain-item]"); await t.wait()
+    body = await t.pg.inner_text("#dlgBody")
+    check("Dorada 1" in body and "Sljedeći korak" in body and "Fali poređenje" in body, "lanac/istorija dorada se ne vidi na prethodnoj obavezi")
+    # to a meeting
+    await t.ev("closeDlg();completeActionDialog(2)"); await t.wait()
+    await t.pg.click('.cadModes label:has-text("Na sastanak")'); await t.pg.fill("#cadComment", "Stigle tri ponude")
+    await t.pg.click("#cadSave"); await t.wait()
+    await t.pg.click('[data-at-meeting="1"]'); await t.wait()
+    x = await t.ev("S.items.find(z=>z.ID===2)")
+    topic = await t.ev("S.items.find(z=>z.PovezanaAkcijaID===2&&z.KolegijumID===1)")
+    check(x["Status"] == "Završeno" and topic and "Stigle tri ponude" in (topic.get("Napomena") or ""), f"ishod nije otišao na sastanak: {x} {topic}")
+    check(not await t.pg.is_visible("#cadSave"), "prozor 'Završi akciju' ostaje otvoren nakon izbora sastanka")
+    check(not t.errors, f"JS greške: {t.errors}")
+
+@test
 async def search_jumps_to_place_and_back(t: Ctx):
     """v135: result opens the exact topic/conclusion (scrolled, highlighted); '← Nazad na rezultate' and Esc keep query, filters, selection; projects open; recently opened."""
     ser = [{"ID": 1, "Naziv": "Uprava", "Status": "Aktivan", "Ucesnici": []},
