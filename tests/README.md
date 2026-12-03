@@ -56,6 +56,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | series_carries_topics_to_next_term | Teme „prenosi se“ dolaze na novi termin serije ma kako je napravljen; postojeći termin ih preuzima jednim klikom; zatvaranje ih šalje na već zakazan sljedeći termin |
 | conclusions_without_deadline_list | Kartica „Zaključci bez roka“: samo zaključci koji vise; dodjela odgovornog, prosljeđivanje i „odluka, ne prati se“ ih skidaju sa liste; označene se mogu vratiti |
 | search_rule_and_held_by_month | Pretraga bez obzira na č/ć/š/ž/đ i redoslijed riječi; sastanci po temama i zaključcima; završene akcije na zahtjev; održani po mjesecima |
+| global_search | Jedinstvena pretraga (meni i Ctrl+K): obaveze i završene, sastanci, teme, diskusija, zaključci, arhivirane beleške, materijali; grupe, filteri vrste i perioda, Enter otvara |
 | sidebar_series_submenu_toggles | Podmeni Sastanci se otvara, sklapa i zatvara na drugom ekranu |
 | sidebar_tools_and_counts | Backup, Istorija i Osobe dostupni iz lijevog menija; broj crven kad nešto kasni, sa objašnjenjem; podsjetnik za backup |
 | print_minutes_hides_edit_buttons | Pri štampi zapisnika ne vide se dugmad „Ispravi“ |

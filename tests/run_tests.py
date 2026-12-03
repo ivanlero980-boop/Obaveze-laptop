@@ -682,6 +682,38 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def global_search(t: Ctx):
+    """v132: one search (sidebar and Ctrl+K) over obligations, meetings, topics, discussion, conclusions, notes and materials; filters; Enter opens."""
+    ser = [{"ID": 1, "Naziv": "JG Georg", "Status": "Aktivan", "Ucesnici": []}]
+    topic = dict(TOPIC, KolegijumID=1, Zadatak="Reosiguranje 2027", IzDiskusije="Ponuda Münchener Re je skuplja", Zakljucci=[{"ID": 1, "Tekst": "Tender za reosiguranje u januaru"}],
+                 Materijali=[{"ID": "f1", "Naziv": "Reosiguranje_ponude.xlsx"}])
+    items = [topic, A(1, "Pripremiti tender za reosiguranje", "Sanja Lončar", d(-2), KolegijumID=1),
+             A(2, "Stari tender reosiguranja", "Marko", d(-60), Status="Završeno", ZavrsenDatum=d(-50)),
+             {"ID": 3, "Tip": "Beleška", "Zadatak": "Ideja: reosiguranje kroz grupu", "Status": "Arhivirana", "Oblast": "Poslovno"}]
+    await t.load(state(items, [dict(MEET, ID=1, SerijaID=1, Datum=d(-3), Status="Završen")], ser))
+    await t.pg.click("#navSearch"); await t.wait()
+    await t.pg.fill("#gsInput", "reosiguranj tender"); await t.wait(400)
+    res = await t.pg.inner_text("#gsResults")
+    for s in ["Pripremiti tender za reosiguranje", "Stari tender reosiguranja", "Tender za reosiguranje u januaru"]:
+        check(s in res, f"nedostaje u rezultatima: {s}")
+    check("ZAKLJUČCI" in res.upper() and "OBAVEZE" in res.upper(), "rezultati nisu grupisani po vrsti")
+    await t.pg.fill("#gsInput", "munchener"); await t.wait(400)
+    check("Reosiguranje 2027" in await t.pg.inner_text("#gsResults"), "tema nije nađena po diskusiji (ü/u)")
+    await t.pg.fill("#gsInput", "reosiguranje"); await t.wait(400)
+    res = await t.pg.inner_text("#gsResults")
+    check("Ideja: reosiguranje kroz grupu" in res and "Reosiguranje_ponude.xlsx" in res, "arhivirana beleška ili materijal nisu nađeni")
+    check("Stari tender reosiguranja" in res, "pretraga ne nalazi drugi padež (reosiguranje → reosiguranja)")
+    await t.pg.click('[data-gs-k="obaveze"]'); await t.wait()
+    check("Ideja: reosiguranje" not in await t.pg.inner_text("#gsResults"), "filter 'Obaveze' ne radi")
+    await t.pg.click('[data-gs-p="30"]'); await t.wait()
+    check("Stari tender" not in await t.pg.inner_text("#gsResults"), "filter perioda ne radi")
+    await t.pg.press("#gsInput", "Enter"); await t.wait(300)
+    check(await t.ev("document.getElementById('dlgBody').innerText.includes('Pripremiti tender za reosiguranje')"), "Enter ne otvara prvi rezultat")
+    await t.ev("closeDlg()"); await t.wait()
+    await t.pg.keyboard.press("Control+k"); await t.wait()
+    check(await t.pg.is_visible("#gsInput"), "Ctrl+K ne otvara pretragu")
+
+@test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
     await t.load(state([], [{"ID": 1, "SerijaID": 1, "Datum": d(1), "Ucesnici": [], "Status": "Aktivan"}], ser))
