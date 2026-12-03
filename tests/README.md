@@ -40,6 +40,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | live_reorder_conclusions | Promjena redoslijeda zaključaka uživo (dugmad i Alt+Shift+↑/↓); brojevi, zadatak i zapisnik prate |
 | live_followup_attendance_finish | Uživo: „Na redu“/„Preskočeno“, follow-up završen iz vođenja, prisustvo upisano u zapisnik, ponuda zapisnika posle završavanja |
 | live_draft_due_is_a_fixed_date | „Sjutra“/„7 dana“ u nacrtu postaje konkretan datum koji se ne pomjera narednih dana |
+| forward_conclusion_to_other_meeting | Zaključak se prosljeđuje kao tema drugog sastanka (zakazanog ili novog ad hoc), iz vođenja uživo i sa zatvorenog sastanka; zapisnik izvornog sastanka pokazuje gdje je proslijeđen |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
 | minutes_compact_and_complete | Zapisnik: opciona polja na klik i sama se čuvaju, prazna tema „Nije razmatrano.“, sljedeći sastanak, ti nijesi podrazumijevani primalac |
 | minutes_open_obligations_from_earlier_terms | Zapisnik: otvorene obaveze iz ranijih termina serije na dan sastanka (dospjele sa kašnjenjem i nedospjele), bez završenih i premještenih; uključivanje/isključivanje se pamti i važi za PDF |

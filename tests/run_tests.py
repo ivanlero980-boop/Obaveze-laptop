@@ -344,6 +344,28 @@ async def live_draft_due_is_a_fixed_date(t: Ctx):
     check(await t.pg.input_value("#laDate") == d(1), "rok nacrta se pomjerio kad se promijenio dan")
 
 @test
+async def forward_conclusion_to_other_meeting(t: Ctx):
+    """v129: a conclusion goes on as a topic of another meeting (existing or new ad hoc); the source minutes show where it went."""
+    topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Odluka"}, {"ID": 2, "Tekst": "Organizovati lokalni sastanak o reosiguranju"}])
+    other = dict(MEET, ID=2, Naslov="Kolegijum prodaje", Datum=d(3))
+    await t.load(state([topic], [dict(MEET, Naslov="Predsjednik odbora"), other]))
+    await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
+    await t.pg.click('[data-lc-fwd="2"]'); await t.wait(); await t.pg.click('[data-at-meeting="2"]'); await t.wait(300)
+    nt = await t.ev("S.items.find(x=>x.AgendaStavka&&x.KolegijumID===2)")
+    check(nt and nt["Zadatak"] == "Organizovati lokalni sastanak o reosiguranju" and nt["IzvornaTemaID"] == 10 and nt["IzvorniZakljucakID"] == 2, f"nova tema: {nt}")
+    check("Iz zaključka 1.2" in (nt.get("Napomena") or ""), f"tema ne kaže odakle je: {nt.get('Napomena')}")
+    check(await t.ev("route") == "uzivo" and "na agendi:" in await t.pg.inner_text(".lmBody, #liveMain, main"), "vođenje uživo ne pokazuje gdje je zaključak proslijeđen")
+    await t.ev("closeDlg();meetingById(1).Status='Završen';save();meetingDialog(1)"); await t.wait()
+    await t.pg.hover('.mdPt:has([data-pt-fwd="10:1"])'); await t.pg.click('[data-pt-fwd="10:1"]'); await t.wait()
+    await t.pg.click("#atNew"); await t.wait(); await t.pg.fill("#kmParticipants", "Marko"); await t.pg.click("#kmSave"); await t.wait(400)
+    check(await t.ev("S.meetings.length") == 3 and await t.ev("S.items.some(x=>x.AgendaStavka&&x.IzvorniZakljucakID===1&&meetingById(x.KolegijumID)?.SerijaID===null)"), "zaključak zatvorenog sastanka nije otišao na novi ad hoc")
+    txt = await t.ev("meetingConclusionsText(meetingById(1))")
+    check(txt.count("Proslijeđeno na agendu") == 2, f"zapisnik ne pokazuje proslijeđene zaključke: {txt}")
+    await t.ev("closeDlg()")
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    check("Proslijeđeno na agendu: Kolegijum prodaje" in await t.pg.inner_text("#dlgBody"), "pregled zapisnika nema oznaku proslijeđivanja")
+
+@test
 async def minutes_pdf_and_mail_text(t: Ctx):
     topic = dict(TOPIC, IzDiskusije="Teza A\nTeza B", Zakljucci=[{"ID": 1, "Tekst": "Odluka"}, {"ID": 2, "Tekst": "Zadatak X"}])
     act = A(20, "Zadatak X", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=2)
