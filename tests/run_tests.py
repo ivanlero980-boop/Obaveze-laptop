@@ -682,6 +682,46 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def search_jumps_to_place_and_back(t: Ctx):
+    """v135: result opens the exact topic/conclusion (scrolled, highlighted); '← Nazad na rezultate' and Esc keep query, filters, selection; projects open; recently opened."""
+    ser = [{"ID": 1, "Naziv": "Uprava", "Status": "Aktivan", "Ucesnici": []},
+           {"ID": 2, "Naziv": "Projekat Lovćen", "Tip": "Projektna", "Status": "Aktivan", "Ucesnici": []}]
+    long = "Duga diskusija. " * 60
+    topics = [dict(TOPIC, ID=10 + k, KolegijumID=1, Zadatak=f"Tema {k}", IzDiskusije=long,
+                   Zakljucci=[{"ID": 100 + k * 10 + j, "Tekst": f"Zaključak {k}.{j}"} for j in range(3)]) for k in range(1, 5)]
+    topics[3]["Zakljucci"][2]["Tekst"] = "Raspisati tender za reosiguranje flote"
+    await t.load(state(topics, [dict(MEET, ID=1, SerijaID=1, Datum=d(-2))], ser))
+    await t.pg.click("#navSearch"); await t.wait()
+    await t.pg.fill("#gsInput", "flote"); await t.wait(300)
+    await t.pg.click('[data-gs-k="zakljucci"]'); await t.wait()
+    await t.pg.click("#gsResults [data-gs]"); await t.wait(150)
+    check(await t.ev("!!document.querySelector('#dlgBody .mdHead')"), "zaključak ne otvara sastanak")
+    check(await t.ev("document.querySelector('[data-pt=\"14:142\"]')?.classList.contains('gsFlash')"), "pronađeni zaključak nije istaknut")
+    await t.wait(400)
+    check(await t.ev("(()=>{const r=document.querySelector('[data-pt=\"14:142\"]').getBoundingClientRect();return r.top>0&&r.bottom<innerHeight})()"), "prikaz nije pomjeren na pronađeni zaključak")
+    check(await t.pg.is_visible(".gsBack"), "nema '← Nazad na rezultate'")
+    await t.pg.click(".gsBack"); await t.wait()
+    check(await t.pg.input_value("#gsInput") == "flote", "povratak ne čuva pojam")
+    check(await t.ev("document.querySelector('[data-gs-k=\"zakljucci\"]').classList.contains('on')"), "povratak ne čuva filter")
+    check(await t.ev("!!document.querySelector('#gsResults .gsRes.active')"), "povratak ne čuva izabrani rezultat")
+    # topic result jumps to the topic; Esc also returns to results
+    await t.pg.click('[data-gs-k="all"]'); await t.pg.fill("#gsInput", "tema 3"); await t.wait(300)
+    await t.pg.locator("#gsResults [data-gs]", has_text="Tema 3").first.click(); await t.wait(150)
+    check(await t.ev("document.querySelector('[data-meeting-note=\"13\"]')?.classList.contains('gsFlash')"), "tema nije istaknuta")
+    await t.pg.keyboard.press("Escape"); await t.wait()
+    check(await t.pg.is_visible("#gsInput") and await t.pg.input_value("#gsInput") == "tema 3", "Esc ne vraća na rezultate")
+    # project result opens the project
+    await t.pg.fill("#gsInput", "lovcen"); await t.wait(300)
+    await t.pg.click("#gsResults [data-gs]"); await t.wait()
+    check(await t.ev("document.getElementById('dlgBody').innerText.includes('Projekat Lovćen')") and await t.pg.is_visible(".gsBack"), "projekat se ne otvara iz pretrage")
+    await t.ev("closeDlg()"); await t.wait()
+    # recently opened shows when nothing is typed
+    await t.pg.click("#navSearch"); await t.wait(); await t.pg.fill("#gsInput", ""); await t.wait(300)
+    res = await t.pg.inner_text("#gsResults")
+    check("NEDAVNO OTVARANO" in res.upper() and "Projekat Lovćen" in res and "Uprava" in res, "nema bloka 'Nedavno otvarano'")
+    check(not t.errors, f"JS greške: {t.errors}")
+
+@test
 async def global_search(t: Ctx):
     """v132: one search (sidebar and Ctrl+K) over obligations, meetings, topics, discussion, conclusions, notes and materials; filters; Enter opens."""
     ser = [{"ID": 1, "Naziv": "JG Georg", "Status": "Aktivan", "Ucesnici": []}]

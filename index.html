@@ -956,7 +956,7 @@ body.liveMode #view{max-width:none}
  #dlg{position:static!important;inset:auto!important;width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;overflow:visible!important;transform:none!important;background:#fff!important}
  #dlg::backdrop{display:none!important;background:none!important}
  #dlgBody,.sheet{max-height:none!important;height:auto!important;overflow:visible!important;padding:0!important;box-shadow:none!important;border:0!important;width:auto!important}
- #dlgBody>.row.between,.minutesActions,#minBack,.minutesEdit,#dlgBody button{display:none!important}
+ #dlgBody>.row.between,.gsBackBar,.minutesActions,#minBack,.minutesEdit,#dlgBody button{display:none!important}
  .proMinutesPreview{border:0!important;box-shadow:none!important;padding:0!important}
  #dlgBody textarea,#dlgBody input{border:0!important;background:none!important;resize:none!important;padding:0!important;box-shadow:none!important;overflow:visible!important}
  .minutesSection:has(textarea:placeholder-shown),.proPeople label:has(textarea:placeholder-shown){display:none!important}
@@ -1379,6 +1379,12 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .gsChip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:var(--fs-caption);color:var(--text);cursor:pointer}
 .gsChip.on{background:var(--accent-fill);border-color:#bcd8cb;color:var(--green-deep);font-weight:600}
 .gsResults{margin-top:12px}
+.gsBackBar{position:sticky;top:4px;z-index:20;margin:0 0 10px;pointer-events:none}
+.gsBack{pointer-events:auto;border:1px solid var(--line-grawe,#C9D1CE);background:var(--paper,#fff);color:#00704F;font:inherit;font-size:var(--fs-sub);font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;box-shadow:0 2px 10px rgba(38,41,44,.10)}
+.gsBack:hover{background:var(--accent-fill,#E3EFEA)}
+@keyframes gsFlash{0%,45%{background:var(--accent-fill,#E3EFEA);box-shadow:0 0 0 6px var(--accent-fill,#E3EFEA)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.gsFlash{animation:gsFlash 2.6s ease-out;border-radius:6px}
+.gsRecent{margin-bottom:6px}
 .gsErr{color:var(--negative,#B5574B)}
 .gsHint{padding:24px 6px;color:var(--mute);font-size:var(--fs-sub);line-height:1.6}
 .gsGroup{margin-bottom:14px}
@@ -1397,7 +1403,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><button type="button" class="navSearch" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Pretraži sve</span><kbd>Ctrl K</kbd></button><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v134 · 03.12.2026.";
+const APP_VERSION="v135 · 03.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2223,6 +2229,7 @@ function projectDetailDialog(id){
  bindCards($("#dlgBody"));
 }
 function seriesDialog(id,options={}){
+ if(projectById(id))recentPush(`p${Number(id)}`);
  const selectMode=options===true||options?.selectMode===true;
  const s=seriesById(id);if(!s){navBack();return}
  if(s.Tip==="Projektna"){projectDetailDialog(id);return}
@@ -3330,17 +3337,17 @@ function gsIndex(){
    const m=x.KolegijumID?meetingById(x.KolegijumID):null,s=!m&&x.SerijaID?seriesById(x.SerijaID):null;
    const where=m?gsMeetingName(m):s?`${seriesFullName(s)} · sljedeći termin`:"";
    push({kind:"sastanci",group:"Teme sa sastanaka",id:`t${x.ID}`,title:x.Zadatak,date:m?.Datum||"",meta:[where,x.Status==="Arhivirana"?"arhivirano":""].filter(Boolean).join(" · "),
-    fields:[x.Zadatak,x.IzDiskusije,x.Napomena,x["Detalji dogovora"]],open:()=>m?meetingDialog(m.ID):noteDialog(x.ID)});
+    fields:[x.Zadatak,x.IzDiskusije,x.Napomena,x["Detalji dogovora"]],open:()=>gsGoTopic(x,m)});
    const idx=m?liveTopics(m).findIndex(z=>Number(z.ID)===Number(x.ID))+1:0;
    const pts=topicPoints(x,idx||0);
    (x.Zakljucci||[]).forEach(c=>{const p=pts.find(z=>Number(z.cid)===Number(c.ID))||{};
     push({kind:"zakljucci",group:"Zaključci",id:`c${x.ID}_${c.ID}`,title:c.Tekst,date:m?.Datum||"",
      meta:[idx?`${p.no}`:"",x.Zadatak,where,p.owner?`${p.owner}${p.due?` · rok ${p.due}`:""}`:c.NePrati?"odluka":"bez roka",(p.fwd||[]).length?`→ ${p.fwd[0]}`:""].filter(Boolean).join(" · "),
-     fields:[c.Tekst,p.sub],open:()=>m?meetingDialog(m.ID):noteDialog(x.ID)})});
+     fields:[c.Tekst,p.sub],open:()=>gsGoTopic(x,m,c.ID)})});
    (x.Materijali||[]).forEach(f=>push({kind:"materijali",group:"Materijali",id:`f${f.ID}`,title:f.Naziv,date:m?.Datum||"",meta:[x.Zadatak,where].filter(Boolean).join(" · "),fields:[f.Naziv,f.PrethodniNaziv],open:()=>matOpen(f.ID)}));
   }else if(x.Tip==="Beleška"){
    push({kind:"beleske",group:"Beleške",id:`n${x.ID}`,title:x.Zadatak,date:x.Datum||x.Dodato||"",meta:[x.Status==="Arhivirana"?"arhivirano":x.Status==="Završeno"?"obrađeno":"",(x.Oblast||"Poslovno")==="Privatno"?"privatno":""].filter(Boolean).join(" · "),
-    fields:[x.Zadatak,x.Tekst,x.Napomena,x["Detalji dogovora"],x.Zakljucak],open:()=>noteDialog(x.ID)});
+    fields:[x.Zadatak,x.Tekst,x.Napomena,x["Detalji dogovora"],x.Zakljucak],open:()=>x.Status==="Arhivirana"?noteArchiveDialog(x.ID):noteDialog(x.ID)});
    (x.Materijali||[]).forEach(f=>push({kind:"materijali",group:"Materijali",id:`f${f.ID}`,title:f.Naziv,date:"",meta:x.Zadatak,fields:[f.Naziv],open:()=>matOpen(f.ID)}));
   }
  }));
@@ -3351,7 +3358,7 @@ function gsIndex(){
    fields:[ser?.Naziv,m.Naslov,m.Napomena,participantText(m.Ucesnici),fmtDate(m.Datum||"")],open:()=>meetingDialog(m.ID)});
   (m.Materijali||[]).forEach(f=>push({kind:"materijali",group:"Materijali",id:`f${f.ID}`,title:f.Naziv,date:m.Datum||"",meta:gsMeetingName(m),fields:[f.Naziv,f.PrethodniNaziv],open:()=>matOpen(f.ID)}));
  }));
- (S.meetingSeries||[]).filter(p=>p&&p.Tip==="Projektna").forEach(safe(p=>push({kind:"projekti",group:"Projekti",id:`p${p.ID}`,title:projectLabel(p),date:p.Rok||"",meta:[p.Status||"",p.Odgovoran||""].filter(Boolean).join(" · "),fields:[p.Naziv,p.Opis,p.Napomena,p.Odgovoran],open:()=>projectDialog(p.ID)})));
+ (S.meetingSeries||[]).filter(p=>p&&p.Tip==="Projektna").forEach(safe(p=>push({kind:"projekti",group:"Projekti",id:`p${p.ID}`,title:projectLabel(p),date:p.Rok||"",meta:[p.Status||"",p.Odgovoran||""].filter(Boolean).join(" · "),fields:[p.Naziv,p.Opis,p.Napomena,p.Odgovoran],open:()=>seriesDialog(p.ID,{fromProjectsTab:true})})));
  return out;
 }
 function gsResults(){
@@ -3370,23 +3377,59 @@ function gsResults(){
  const groups=order.map(g=>({name:g,rows:hits.filter(h=>h.group===g).sort((a,b)=>b.score-a.score||String(b.date).localeCompare(String(a.date)))})).filter(g=>g.rows.length);
  return {words,groups,total:hits.length,browse};
 }
+function gsGoTopic(x,m,cid){
+ if(x.Status==="Arhivirana")return noteArchiveDialog(x.ID);
+ if(!m)return noteDialog(x.ID);
+ meetingDialog(m.ID);
+ gsFocus(cid?`[data-pt="${x.ID}:${cid}"]`:"",`[data-meeting-note="${x.ID}"]`);
+}
+function gsFocus(sel,fallback){
+ setTimeout(()=>{const body=$("#dlgBody");if(!body)return;
+  const el=(sel&&body.querySelector(sel))||(fallback&&body.querySelector(fallback));if(!el)return;
+  el.scrollIntoView({block:"center"});el.classList.remove("gsFlash");void el.offsetWidth;el.classList.add("gsFlash");
+  setTimeout(()=>el.classList.remove("gsFlash"),2800)},60);
+}
+// recently opened (meetings, notes/topics, projects) — UI only, separate key, not part of the data
+const RECENT_KEY="obaveze_laptop_recent";
+function recentList(){try{const v=JSON.parse(localStorage.getItem(RECENT_KEY)||"[]");return Array.isArray(v)?v:[]}catch{return []}}
+function recentPush(id){try{localStorage.setItem(RECENT_KEY,JSON.stringify([id,...recentList().filter(z=>z!==id)].slice(0,12)))}catch{}}
+function recentEntries(){
+ const map=new Map(gsIndex().map(e=>[e.id,e]));
+ return recentList().map(id=>id[0]==="x"?map.get("t"+id.slice(1))||map.get("n"+id.slice(1)):map.get(id)).filter(Boolean).slice(0,5);
+}
+function navDecorate(){
+ const body=$("#dlgBody");if(!body)return;
+ const top=dialogNavStack[dialogNavStack.length-1],bar=body.querySelector(":scope > .gsBackBar");
+ if(top&&top.key==="globalSearch"&&dialogNavCurrent&&dialogNavCurrent.key!=="globalSearch"){
+  if(!bar){body.insertAdjacentHTML("afterbegin",`<div class="gsBackBar"><button type="button" class="gsBack">← Nazad na rezultate</button></div>`);body.querySelector(":scope > .gsBackBar .gsBack").onclick=()=>dismissDlg()}
+ }else if(bar)bar.remove();
+}
+function gsRowHTML(e,i,words){
+ const snip=gsSnippet(e.fields,words,e.title);
+ return `<button type="button" class="gsRes${i===gsView.active?" active":""}${e.state==="done"?" done":""}" data-gs="${i}"><span class="gsTitle">${gsHighlight(e.title,words)}</span>${e.meta?`<span class="gsMeta${e.state==="late"?" late":""}">${esc(e.meta)}${e.date&&!e.meta.includes(fmtDate(e.date))?` · ${esc(fmtDate(e.date))}`:""}</span>`:e.date?`<span class="gsMeta">${esc(fmtDate(e.date))}</span>`:""}${snip&&srchNorm(snip)!==srchNorm(e.title)?`<span class="gsSnip">${gsHighlight(snip,words)}</span>`:""}</button>`;
+}
 function globalSearch(){
  gsView.kind="all";gsView.period="all";gsView.active=0;
  const draw=()=>{const box=$("#gsResults");if(!box)return;
   try{drawInner(box)}catch(err){console.error(err);box._flat=[];box.innerHTML=`<div class="gsHint gsErr">Pretraga nije uspjela: ${esc(err&&err.message||String(err))}. Javi ovu poruku.</div>`}
  };
  const drawInner=box=>{
-  const r=gsResults();let n=0;
+  const r=gsResults();let n=0,flat=[];
   const kindOfGroup={"Obaveze":"obaveze","Zaključci":"zakljucci","Sastanci":"sastanci","Teme sa sastanaka":"sastanci","Beleške":"beleske","Projekti":"projekti","Materijali":"materijali"};
-  box.innerHTML=!r.words.length&&!r.browse?`<div class="gsHint">Pretražuje obaveze (i završene), sastanke, teme, diskusiju, zaključke, beleške, projekte i nazive materijala.<br>Bez kucanja: izaberi vrstu ili period (npr. Zaključci + 7 dana) za spisak svega iz tog perioda.<br>Nije bitno č/ć/š/ž/đ ni redoslijed riječi. Strelicama biraš, Enter otvara, Esc zatvara.</div>`
-   :!r.total&&r.browse?`<div class="gsHint">Nema stavki za izabrani filter${gsView.period!=="all"?" u tom periodu":""}.</div>`
-   :!r.total?`<div class="gsHint">Ništa nije nađeno za „${esc(gsView.q)}“${gsView.kind!=="all"||gsView.period!=="all"?" — probaj „Sve“ i „Sve vrijeme“":""}.</div>`
-   :r.groups.map(g=>{const all=gsView.kind!=="all",rows=all?g.rows:g.rows.slice(0,6);
-     return `<div class="gsGroup"><div class="gsGroupHead">${esc(g.name)} <span>${g.rows.length}</span></div>${rows.map(e=>{const i=n++;const snip=gsSnippet(e.fields,r.words,e.title);
-      return `<button type="button" class="gsRes${i===gsView.active?" active":""}${e.state==="done"?" done":""}" data-gs="${i}"><span class="gsTitle">${gsHighlight(e.title,r.words)}</span>${e.meta?`<span class="gsMeta${e.state==="late"?" late":""}">${esc(e.meta)}${e.date&&!e.meta.includes(fmtDate(e.date))?` · ${esc(fmtDate(e.date))}`:""}</span>`:e.date?`<span class="gsMeta">${esc(fmtDate(e.date))}</span>`:""}${snip&&srchNorm(snip)!==srchNorm(e.title)?`<span class="gsSnip">${gsHighlight(snip,r.words)}</span>`:""}</button>`}).join("")}${!all&&g.rows.length>6?`<button type="button" class="gsMore" data-gs-kind="${kindOfGroup[g.name]}">Prikaži sve (${g.rows.length})</button>`:""}</div>`}).join("");
-  const flat=r.groups.flatMap(g=>gsView.kind!=="all"?g.rows:g.rows.slice(0,6));
+  const hint=`<div class="gsHint">Pretražuje obaveze (i završene), sastanke, teme, diskusiju, zaključke, beleške, projekte i nazive materijala.<br>Bez kucanja: izaberi vrstu ili period (npr. Zaključci + 7 dana) za spisak svega iz tog perioda.<br>Nije bitno č/ć/š/ž/đ ni redoslijed riječi. Strelicama biraš, Enter otvara, Esc zatvara.</div>`;
+  if(!r.words.length&&!r.browse){
+   flat=recentEntries();
+   box.innerHTML=(flat.length?`<div class="gsGroup gsRecent"><div class="gsGroupHead">Nedavno otvarano</div>${flat.map(e=>gsRowHTML(e,n++,[])).join("")}</div>`:"")+hint;
+  }else if(!r.total){
+   box.innerHTML=r.browse?`<div class="gsHint">Nema stavki za izabrani filter${gsView.period!=="all"?" u tom periodu":""}.</div>`
+    :`<div class="gsHint">Ništa nije nađeno za „${esc(gsView.q)}“${gsView.kind!=="all"||gsView.period!=="all"?" — probaj „Sve“ i „Sve vrijeme“":""}.</div>`;
+  }else{
+   const all=gsView.kind!=="all";
+   box.innerHTML=r.groups.map(g=>{const rows=all?g.rows:g.rows.slice(0,6);flat.push(...rows);
+    return `<div class="gsGroup"><div class="gsGroupHead">${esc(g.name)} <span>${g.rows.length}</span></div>${rows.map(e=>gsRowHTML(e,n++,r.words)).join("")}${!all&&g.rows.length>6?`<button type="button" class="gsMore" data-gs-kind="${kindOfGroup[g.name]}">Prikaži sve (${g.rows.length})</button>`:""}</div>`}).join("");
+  }
   box._flat=flat;
-  box.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>gsOpen(flat[Number(b.dataset.gs)]));
+  box.querySelectorAll("[data-gs]").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.gs);gsView.active=i;box.querySelectorAll(".gsRes.active").forEach(z=>z.classList.remove("active"));b.classList.add("active");gsOpen(flat[i])});
   box.querySelectorAll("[data-gs-kind]").forEach(b=>b.onclick=()=>{gsView.kind=b.dataset.gsKind;gsView.active=0;drawChips();draw()});
   const c=$("#gsCount");if(c)c.textContent=r.words.length||r.browse?`${r.total} ${plSr(r.total,["rezultat","rezultata","rezultata"])}`:"";
   if(gsSkipped.length)console.warn("Pretraga: preskočeni zapisi",gsSkipped);
@@ -3395,17 +3438,20 @@ function globalSearch(){
  const drawChips=()=>{$("#gsKinds").innerHTML=chip(GS_KINDS,gsView.kind,"data-gs-k");$("#gsPeriods").innerHTML=chip(GS_PERIODS,gsView.period,"data-gs-p");
   $("#dlgBody").querySelectorAll("[data-gs-k]").forEach(b=>b.onclick=()=>{gsView.kind=b.dataset.gsK;gsView.active=0;drawChips();draw();$("#gsInput").focus()});
   $("#dlgBody").querySelectorAll("[data-gs-p]").forEach(b=>b.onclick=()=>{gsView.period=b.dataset.gsP;gsView.active=0;drawChips();draw();$("#gsInput").focus()})};
- openDlg(`<div class="gsWrap"><div class="gsTop"><span class="gsIcon" aria-hidden="true">⌕</span><input id="gsInput" type="search" placeholder="Pretraži sve…" value="${esc(gsView.q)}" autocomplete="off" aria-label="Pretraži sve"><span class="gsCount" id="gsCount"></span><button class="btn gsX" id="gsClose" aria-label="Zatvori">×</button></div>
-  <div class="gsChips" id="gsKinds"></div><div class="gsChips gsPeriods" id="gsPeriods"></div><div class="gsResults" id="gsResults" role="listbox"></div></div>`);
+ navOpen(`<div class="gsWrap"><div class="gsTop"><span class="gsIcon" aria-hidden="true">⌕</span><input id="gsInput" type="search" placeholder="Pretraži sve…" value="${esc(gsView.q)}" autocomplete="off" aria-label="Pretraži sve"><span class="gsCount" id="gsCount"></span><button class="btn gsX" id="gsClose" aria-label="Zatvori">×</button></div>
+  <div class="gsChips" id="gsKinds"></div><div class="gsChips gsPeriods" id="gsPeriods"></div><div class="gsResults" id="gsResults" role="listbox"></div></div>`,"globalSearch",{onResume:()=>{
+   // back from a result: same query, filters, list position and selection; recent list may have changed
+   const box=$("#gsResults");if(box&&!srchWords(gsView.q).length&&gsView.kind==="all"&&gsView.period==="all")draw();
+   setTimeout(()=>{$("#gsResults .gsRes.active")?.scrollIntoView({block:"nearest"});$("#gsInput")?.focus({preventScroll:true})},0)}});
  drawChips();draw();
  const inp=$("#gsInput");setTimeout(()=>{inp.focus();inp.select()},0);
  $("#gsClose").onclick=closeDlg;
  let tm=null;inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{gsView.q=inp.value;gsView.active=0;draw()},120)};
  inp.onkeydown=e=>{const flat=$("#gsResults")._flat||[];
   if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(!flat.length)return;gsView.active=(gsView.active+(e.key==="ArrowDown"?1:-1)+flat.length)%flat.length;draw();$("#gsResults .gsRes.active")?.scrollIntoView({block:"nearest"})}
-  else if(e.key==="Enter"){e.preventDefault();gsView.q=inp.value;const f=($("#gsResults")._flat||[]);if(f[gsView.active])gsOpen(f[gsView.active]);else draw()}};
+  else if(e.key==="Enter"){e.preventDefault();clearTimeout(tm);if(inp.value!==gsView.q){gsView.q=inp.value;gsView.active=0;draw()}const f=($("#gsResults")._flat||[]);if(f[gsView.active])gsOpen(f[gsView.active])}};
 }
-function gsOpen(e){if(!e)return;closeDlg();setTimeout(()=>{try{e.open()}catch(err){console.error(err);openDlg(`<h2>Ne mogu da otvorim rezultat</h2><p class="mute">${esc(err&&err.message||String(err))}</p><div class="btnrow"><button class="btn pri" onclick="closeDlg()">U redu</button></div>`)}},0)}
+function gsOpen(e){if(!e)return;try{e.open()}catch(err){console.error(err);openDlg(`<h2>Ne mogu da otvorim rezultat</h2><p class="mute">${esc(err&&err.message||String(err))}</p><div class="btnrow"><button class="btn pri" onclick="navBack()">U redu</button></div>`)}}
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==="k"||e.key==="K")){e.preventDefault();const g=$("#gsInput");if(g&&$("#dlg")?.open)g.focus();else globalSearch()}});
 
 function meetingPhase(m){
@@ -3431,7 +3477,7 @@ function followUpHTML(m){
  return blocks+prevBlock+serLine;
 }
 function meetingDialog(id){
- const m=meetingById(id);if(!m)return;
+ const m=meetingById(id);if(!m)return;recentPush(`m${m.ID}`);
  const linked=meetingItems(id), openA=meetingActions(id).slice().sort(attentionSort);
  const allNotes=linked.filter(x=>x.Tip==="Beleška"&&x.Status!=="Arhivirana");
  const agenda=allNotes.filter(x=>x.AgendaStavka).slice().sort((a,b)=>(a.ID||0)-(b.ID||0));
@@ -3448,7 +3494,7 @@ function meetingDialog(id){
   return `<div class="mdTopic${cls}" data-meeting-note="${n.ID}"><div class="mdTopicHead"><span class="mdNo">${k+1}</span><b>${esc(n.Zadatak)}</b>${chips?`<span class="mdChips">${chips}</span>`:""}</div>
    ${n.IzDiskusije?`<div class="mdDisc">${discHTML(n.IzDiskusije)}</div>`:""}
    ${matHTML(n,`t:${n.ID}`,!finished)}
-   ${pts.length?`<div class="mdPts">${pts.map(q=>`<div class="mdPt"><span class="mdPtNo">${q.no}</span><span class="mdPtText">${esc(q.text)}</span>${q.owner?`<span class="mdPtWho">${esc(q.owner)}${q.due?` · ${esc(q.due)}`:""}${q.done?" · ✓":""}</span>`:""}${q.cid?`<button type="button" class="mdPtFwd" data-pt-fwd="${n.ID}:${q.cid}" title="Proslijedi kao temu na agendu drugog sastanka">→ Sastanak</button>`:""}</div>${(q.fwd||[]).map(f=>`<div class="mdPtFwdTo">→ na agendi: ${esc(f)}</div>`).join("")}`).join("")}</div>`:""}
+   ${pts.length?`<div class="mdPts">${pts.map(q=>`<div class="mdPt"${q.cid?` data-pt="${n.ID}:${q.cid}"`:""}><span class="mdPtNo">${q.no}</span><span class="mdPtText">${esc(q.text)}</span>${q.owner?`<span class="mdPtWho">${esc(q.owner)}${q.due?` · ${esc(q.due)}`:""}${q.done?" · ✓":""}</span>`:""}${q.cid?`<button type="button" class="mdPtFwd" data-pt-fwd="${n.ID}:${q.cid}" title="Proslijedi kao temu na agendu drugog sastanka">→ Sastanak</button>`:""}</div>${(q.fwd||[]).map(f=>`<div class="mdPtFwdTo">→ na agendi: ${esc(f)}</div>`).join("")}`).join("")}</div>`:""}
   </div>`;
  };
  const taskRow=x=>{const k=x.Rok?daysTo(x.Rok):null,[v,c]=k===null?["",""]:k<0?[`kasni ${-k} d`,"bad"]:k===0?["danas","mid"]:[wkShort(x.Rok),""];return `<div class="prepRow" data-prep-item="${x.ID}"><button class="wkCheck" data-prep-done="${x.ID}" aria-label="Označi kao završeno"></button><div class="prepMain"><b>${esc(x.Zadatak)}</b><span>${esc(x.Odgovoran||"")}</span></div><span class="kpiVerdict ${c}">${esc(v)}</span></div>`};
@@ -3561,7 +3607,7 @@ function navOpen(html,key=null,options={}){
   body.innerHTML=html;
   dialogNavCurrent.refresh=options.refresh||dialogNavCurrent.refresh||null;
   dialogNavCurrent.onResume=options.onResume||dialogNavCurrent.onResume||null;
-  if(!d.open)d.showModal();
+  if(!d.open)d.showModal();navDecorate();
   return;
  }
  if(found>=0){
@@ -3569,7 +3615,7 @@ function navOpen(html,key=null,options={}){
   dialogNavStack.splice(found);
   body.innerHTML=html;
   dialogNavCurrent={...picked,nodes:null,scrollTop:0,refresh:options.refresh||picked.refresh||null,onResume:options.onResume||picked.onResume||null};
-  if(!d.open)d.showModal();
+  if(!d.open)d.showModal();navDecorate();
   return;
  }
  if(dialogNavCurrent){
@@ -3581,15 +3627,18 @@ function navOpen(html,key=null,options={}){
  body.innerHTML=html;
  dlgDirty=false;
  dialogNavCurrent={key,refresh:options.refresh||null,onResume:options.onResume||null,nodes:null,scrollTop:0};
- if(!d.open)d.showModal();
+ if(!d.open)d.showModal();navDecorate();
 }
 function navReplace(html,key=null,options={}){
  const body=$("#dlgBody"),d=$("#dlg");if(!body||!d)return;
  body.innerHTML=html;dlgDirty=false;
  dialogNavCurrent={key:key||dialogNavCurrent?.key||`anon:${++dialogNavSeq}`,refresh:options.refresh||dialogNavCurrent?.refresh||null,onResume:options.onResume||dialogNavCurrent?.onResume||null,nodes:null,scrollTop:0};
- if(!d.open)d.showModal();
+ if(!d.open)d.showModal();navDecorate();
 }
 function navBack(result=null){
+ const r=navBackInner(result);navDecorate();return r;
+}
+function navBackInner(result=null){
  const body=$("#dlgBody"),d=$("#dlg");
  dialogNavCurrent=null;
  while(dialogNavStack.length){
@@ -3966,6 +4015,7 @@ function agendaManageDialog(meetingId){
 }
 function noteDialog(id){
  const n=S.items.find(x=>x.ID===id);if(!n||n.Status==="Arhivirana"){navBack();return}
+ recentPush(`x${n.ID}`);
  const isAgenda=n.AgendaStavka===true,isMeetingAgenda=!!(isAgenda&&n.KolegijumID),related=isMeetingAgenda?agendaRelatedItems(n.ID):[];
  if(!isMeetingAgenda){
   navOpen(`<div class="row between"><h2>${isAgenda?"Stavka agende":"Beleška"}</h2><button class="btn" id="noteClose">×</button></div><div class="noteFull"><b>${esc(n.Zadatak)}</b></div>${n.Tekst?`<div class="noteBox" style="margin-top:12px">${esc(n.Tekst)}</div>`:""}<div class="meta" style="margin-top:10px"><span class="chip">${isAgenda?"Agenda":esc(n.Oblast||"Poslovno")}</span>${n.Znacaj?`<span class="chip">${esc(n.Znacaj)}</span>`:""}${n.Prioritet?`<span class="chip">${esc(n.Prioritet)}</span>`:""}</div>
@@ -5181,7 +5231,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261203-134").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261203-135").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
