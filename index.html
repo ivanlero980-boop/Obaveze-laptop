@@ -1415,6 +1415,12 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .gsRes mark{background:#fff0b8;color:inherit;border-radius:2px;padding:0 1px}
 .gsMore{border:0;background:none;color:var(--green-deep);font-size:var(--fs-caption);font-weight:600;padding:4px 10px;cursor:pointer}
 
+/* v139: GRAWE font za PDF zapisnika (Source Sans 3, lokalno, radi i bez interneta) */
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-It.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 /* v138 zapisnik: zelena samo za vrstu dokumenta, naslove odjeljaka i linije (GRAWE standard za Odbor) */
 .proMinutesPreview{color:#26292C}
 .proMinutesPreview .minutesSection h3{color:var(--green);text-transform:none;letter-spacing:0;font-size:var(--fs-row);font-weight:700;padding-bottom:5px;border-bottom:1px solid #C9D1CE;margin-bottom:10px}
@@ -1435,7 +1441,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><button type="button" class="navSearch" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Pretraži sve</span><kbd>Ctrl K</kbd></button><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v138 · 03.12.2026.";
+const APP_VERSION="v139 · 03.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -2635,7 +2641,12 @@ function loadMinutesLogo(){
   const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>resolve(null);img.src="./logo-grawe-2021.png";
  });
 }
+function loadPdfFonts(){
+ if(!document.fonts||!document.fonts.load)return Promise.resolve(false);
+ return Promise.all(["400","italic 400","500","600","700"].map(w=>document.fonts.load(`${w} 20px "Source Sans 3"`))).then(()=>true,()=>false);
+}
 async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt()){
+ await loadPdfFonts();
  const W=1100,H=1556,M=84,BOTTOM=1472,GREEN="#008562",DARK="#26292C",MUTED="#4A5450",LINE="#c9d1ce";
  const pages=[];let canvas,ctx,y=0;const logo=await loadMinutesLogo();
  const actionById=id=>d.actions.find(x=>Number(x.id)===Number(id));
@@ -2649,7 +2660,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  const present=extras.present!==undefined?cleanPresent(extras.present):d.participants,absent=extras.absent||"";
 
  const font=(size,weight=400,italic=false)=>{
-  ctx.font=`${italic?"italic ":""}${weight} ${size}px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif`;
+  ctx.font=`${italic?"italic ":""}${weight} ${Math.round(size*1.06*10)/10}px "Source Sans 3",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif`;
  };
  const wrap=(txt,maxW,size=20,weight=400,italic=false)=>{
   font(size,weight,italic);const paras=String(txt||"").split(/\n/),out=[];
@@ -2793,7 +2804,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  pdfOutcomeRows.sort((a,b)=>a.sort-b.sort||a.sub-b.sub);pdfOutcomeRows.splice(0,pdfOutcomeRows.length,...d.tasks);
  if(pdfOutcomeRows.length){
   section("Pregled zadataka");
-  const cols=[65,435,145,115,115],heads=["Tačka","Zadatak","Odgovoran","Rok","Status"],headH=38,totalW=cols.reduce((a,b)=>a+b,0);
+  const cols=[65,492,145,115,115],heads=["Tačka","Zadatak","Odgovoran","Rok","Status"],headH=38,totalW=cols.reduce((a,b)=>a+b,0);
   ensure(headH+48);ctx.fillStyle="#e3efea";ctx.fillRect(M,y,totalW,headH);ctx.strokeStyle=GREEN;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(M+totalW,y);ctx.moveTo(M,y+headH);ctx.lineTo(M+totalW,y+headH);ctx.stroke();let xx=M;heads.forEach((h,i)=>{font(14,700);ctx.fillStyle=DARK;ctx.fillText(h,xx+7,y+24);xx+=cols[i]});y+=headH;
   pdfOutcomeRows.forEach(x=>{const vals=[x.ref,x.type&&x.type!=="Zadatak"&&x.type!=="Akcija"?`${x.title} · ${x.type.toLowerCase()}`:x.title,x.owner,x.due,x.status],lines=vals.map((v,i)=>wrap(v,cols[i]-14,13,i===0?700:400)),rh=Math.max(...lines.map(v=>v.length))*17+10;ensure(rh);ctx.strokeStyle=LINE;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(M,y+rh);ctx.lineTo(M+totalW,y+rh);ctx.stroke();let cx=M;for(let i=0;i<cols.length;i++){drawLines(lines[i],cx+7,y+18,13,i===0?700:400,DARK,false,17);cx+=cols[i]}y+=rh;});
  }
@@ -2813,7 +2824,7 @@ async function buildMinutesPdfBlob(d,extras={},generatedAt=minutesGeneratedAt())
  const total=pages.length;
  pages.forEach((c,i)=>{
   const cctx=c.getContext("2d");cctx.strokeStyle=LINE;cctx.lineWidth=1;cctx.beginPath();cctx.moveTo(M,H-49);cctx.lineTo(W-M,H-49);cctx.stroke();
-  cctx.font='14px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif';cctx.fillStyle=MUTED;
+  cctx.font='15px "Source Sans 3",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif';cctx.fillStyle=MUTED;
   cctx.textAlign="left";cctx.fillText("GRAWE neživotno osiguranje A.D. Podgorica",M,H-24);
   cctx.textAlign="center";cctx.fillText(`Strana ${i+1}/${total}`,W/2,H-24);
   cctx.textAlign="right";cctx.fillText(`Generisano: ${generatedAt}`,W-M,H-24);cctx.textAlign="left";
@@ -4571,7 +4582,7 @@ function importData(){
 async function checkForUpdate(){
  const vt=$("#navVerTxt");if(vt)vt.textContent="Provjeravam ažuriranje…";setTimeout(()=>{if(vt)vt.textContent="Verzija "+APP_VERSION},1500);
  try{
-  const html=await (await fetch("index.html?check="+Date.now(),{cache:"no-store"})).text();
+  const html=await (await fetch("index.html?check="+Date.now(),{cache:"reload"})).text();
   const m=html.match(/const APP_VERSION="([^"]+)"/);
   const latest=m?m[1]:null;
   if(!latest)throw new Error("version");
@@ -5335,7 +5346,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261203-138").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261203-139",{updateViaCache:"none"}).then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

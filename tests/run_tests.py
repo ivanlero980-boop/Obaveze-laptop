@@ -13,16 +13,27 @@ Pokretanje:
 
 Opciono: CHROME_PATH=/putanja/do/chrome za sistemski Chrome umjesto Playwright Chromium-a.
 """
-import asyncio, datetime, functools, http.server, json, os, pathlib, sys, tempfile, threading, traceback
+import asyncio, datetime, functools, http.server, json, os, pathlib, re, sys, tempfile, threading, traceback
 from playwright.async_api import async_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 KEY = "obaveze_laptop_v1"
 
+PROXY = {"stale": False}
+
 def serve_repo():
     """Serves the repository over http://127.0.0.1 (service worker, PDF canvas and offline mode need http)."""
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a, **k): pass
+        def do_GET(self):
+            # Simulated company proxy: keeps an old index.html and ignores no-cache headers; only an address it has not seen gets through.
+            path, _, query = self.path.partition("?")
+            if PROXY["stale"] and path.endswith(("/", "/index.html")) and "_fresh=" not in query:
+                body = (ROOT / "index.html").read_text(encoding="utf-8")
+                body = re.sub(r'const APP_VERSION="[^"]*"', 'const APP_VERSION="v001 · staro"', body).encode("utf-8")
+                self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers()
+                self.wfile.write(body); return
+            return super().do_GET()
     handler = functools.partial(Quiet, directory=str(ROOT))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -135,6 +146,21 @@ async def offline_start_and_use(t: Ctx):
         check("Offline obaveza" in await t.pg.inner_text("#view"), "aplikacija se ne pokreće bez interneta")
     finally:
         await t.pg.context.set_offline(False)
+
+@test
+async def company_proxy_does_not_serve_old_version(t: Ctx):
+    """v139: a proxy on the company network that keeps an old index.html must not bring back an old version once the app is installed."""
+    await t.load(state())
+    await t.ev("navigator.serviceWorker.ready.then(()=>true)"); await t.wait(800)
+    await t.pg.reload(); await t.wait(500)
+    current = await t.ev("APP_VERSION")
+    PROXY["stale"] = True
+    try:
+        for _ in range(2):
+            await t.pg.reload(); await t.wait(500)
+            check(await t.ev("APP_VERSION") == current, f"preko proksija se otvorila stara verzija: {await t.ev('APP_VERSION')}")
+    finally:
+        PROXY["stale"] = False
 
 # ---------------------------------------------------------------- moja nedjelja
 
@@ -394,6 +420,7 @@ async def minutes_compact_and_complete(t: Ctx):
     check(await t.pg.locator("#minSave, #minBack").count() == 0, "stara dugmad su i dalje tu")
     pdf = await t.pdf_bytes("#minPdf")
     check(pdf[:5] == b"%PDF-", "PDF nije ispravan")
+    check(await t.ev("document.fonts.check('700 20px \"Source Sans 3\"')&&document.fonts.check('italic 400 20px \"Source Sans 3\"')"), "GRAWE font (Source Sans 3) nije učitan za PDF")
     await t.ev("closeDlg();sendMinutesDialog(1)"); await t.wait()
     names = await t.ev("[...document.querySelectorAll('[data-sm-on]')].map(c=>[c.closest('label').innerText.trim(),c.checked])")
     check(["Ivan Lero", False] in names and ["Sanja Lončar", True] in names, f"primaoci: {names}")

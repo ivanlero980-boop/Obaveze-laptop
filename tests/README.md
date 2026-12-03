@@ -26,6 +26,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | old_data_without_new_fields_loads | Stari zapisi (bez novih polja, stari ključ) se učitavaju; stari zaključak se pretvara u listu |
 | backup_roundtrip | Backup → potvrda → vraćanje daje identične podatke |
 | offline_start_and_use | Aplikacija se pokreće bez interneta (service worker) |
+| company_proxy_does_not_serve_old_version | Proksi na poslovnoj mreži koji drži stari index.html ne vraća staru verziju instalirane aplikacije |
 | quick_add_mine_and_complete | Brzi unos pravi moju obavezu sa rokom; kružić završava sa datumom; realizacija se ažurira |
 | delegate_with_channel_and_follow_up | Delegiranje sa načinom (telefon/mail) i datumom; završavanje kružićem |
 | ivan_variants_count_as_mine | „Ivan“ i „Ivan Lero“ su moje obaveze, „Ivan Marković“ je delegirano |
@@ -42,7 +43,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | live_draft_due_is_a_fixed_date | „Sjutra“/„7 dana“ u nacrtu postaje konkretan datum koji se ne pomjera narednih dana |
 | forward_conclusion_to_other_meeting | Zaključak se prosljeđuje kao tema drugog sastanka (zakazanog ili novog ad hoc), iz vođenja uživo i sa zatvorenog sastanka; zapisnik izvornog sastanka pokazuje gdje je proslijeđen |
 | minutes_pdf_and_mail_text | Tekst zapisnika po tačkama bez duplikata, prisutni bez duplog „Ivan“, PDF |
-| minutes_compact_and_complete | Zapisnik: opciona polja na klik i sama se čuvaju, prazna tema „Nije razmatrano.“, sljedeći sastanak, ti nijesi podrazumijevani primalac |
+| minutes_compact_and_complete | Zapisnik: opciona polja na klik i sama se čuvaju, prazna tema „Nije razmatrano.“, sljedeći sastanak, ti nijesi podrazumijevani primalac; PDF u fontu Source Sans 3 |
 | minutes_open_obligations_from_earlier_terms | Zapisnik: otvorene obaveze iz ranijih termina serije na dan sastanka (dospjele sa kašnjenjem i nedospjele), bez završenih i premještenih; uključivanje/isključivanje se pamti i važi za PDF |
 | send_minutes_prepares_mail | Slanje zapisnika priprema mail i pamti adresu |
 | carried_topic_keeps_links | Prenesena tema zadržava vezu sa obavezom |
