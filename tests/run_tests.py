@@ -563,6 +563,36 @@ async def calendar_ics_recurring_and_moved(t: Ctx):
     check(len(await t.ev("S.meetings")) == 1 and "nije podržano" in out, "nepodržano ponavljanje nije jasno prijavljeno")
 
 @test
+async def series_carries_topics_to_next_term(t: Ctx):
+    """v127: topics marked 'prenosi se' reach the next term however it is created; an existing term can pull them; closing feeds an existing next term."""
+    ser = [{"ID": 1, "Naziv": "JG Georg", "Status": "Aktivan", "Ucesnici": ["Georg"]}]
+    meets = [{"ID": 5, "SerijaID": 1, "Datum": d(-14), "Ucesnici": ["Georg"], "Status": "Završen"},
+             {"ID": 6, "SerijaID": 1, "Datum": d(-7), "Ucesnici": ["Georg"], "Status": "Završen"}]
+    tp = lambda i, mid, name, **k: dict(TOPIC, ID=i, KolegijumID=mid, SerijaID=1, Zadatak=name, **k)
+    items = [tp(10, 5, "Budžet IT", PrenesiDalje=True), tp(11, 5, "Riješeno", PrenesiDalje=False, Zakljucci=[{"ID": 1, "Tekst": "Ok"}]),
+             tp(12, 6, "Reosiguranje 2027", PrenesiDalje=True), tp(13, 5, "Već preneseno", PrenesiDalje=True, PrenesenoNaSastanakID=6)]
+    await t.load(state(items, meets, ser))
+    # 1) new term through "+ Novi sastanak", series chosen in the form
+    await t.ev("editMeeting(null,true)"); await t.wait()
+    await t.pg.select_option("#kmSeries", "1"); await t.wait()
+    box = await t.pg.inner_text("#kmCarryBox")
+    check("Budžet IT" in box and "Reosiguranje 2027" in box and "Već preneseno" not in box and "Riješeno" not in box, f"forma ne prikazuje teme za prenos: {box}")
+    await t.pg.fill("#kmParticipants", "Georg"); await t.pg.click("#kmSave"); await t.wait(400)
+    new = await t.ev("Math.max(...S.meetings.map(m=>m.ID))")
+    got = await t.ev(f"S.items.filter(x=>x.AgendaStavka&&x.KolegijumID==={new}).map(x=>x.Zadatak).sort()")
+    check(got == ["Budžet IT", "Reosiguranje 2027"], f"novi termin nije dobio prenesene teme: {got}")
+    check(await t.ev(f"S.items.find(x=>x.ID===10).PrenesenoNaSastanakID") == new, "izvorna tema nije označena kao prenesena")
+    # 2) a term created earlier without them can pull them in one click
+    await t.ev(f"closeDlg();S.items.push({{...S.items.find(x=>x.ID===12),ID:50,KolegijumID:6,Zadatak:'Kasni prenos',PrenesenoNaSastanakID:null}});S.meetings.push({{ID:30,SerijaID:1,Datum:'{d(14)}',Ucesnici:['Georg'],Status:'Aktivan'}});save();meetingDialog(30)"); await t.wait()
+    check("Kasni prenos" in await t.pg.inner_text("#dlgBody"), "sastanak ne pokazuje teme koje čekaju prenos")
+    await t.pg.click("#mdCarryNow"); await t.wait()
+    check(await t.ev("S.items.some(x=>x.AgendaStavka&&x.KolegijumID===30&&x.Zadatak==='Kasni prenos')"), "'Prenesi na ovaj sastanak' ne radi")
+    # 3) closing a term sends unfinished topics straight to the next existing term
+    await t.ev(f"closeDlg();S.items.push({{...S.items.find(x=>x.ID===10),ID:60,KolegijumID:{new},Zadatak:'Nije stiglo',PrenesiDalje:false,PrenesenoNaSastanakID:null}});save()")
+    await t.ev(f"finishMeetingDialog({new})"); await t.wait(); await t.pg.click("#finishMeetingYes"); await t.wait(300)
+    check(await t.ev("S.items.some(x=>x.AgendaStavka&&x.KolegijumID===30&&x.Zadatak==='Nije stiglo')"), "zatvaranje nije prenijelo temu na sljedeći postojeći termin")
+
+@test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
     await t.load(state([], [{"ID": 1, "SerijaID": 1, "Datum": d(1), "Ucesnici": [], "Status": "Aktivan"}], ser))

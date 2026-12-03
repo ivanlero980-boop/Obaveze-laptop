@@ -51,6 +51,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | meeting_materials_from_computer | Fajlovi sa računara uz temu i sastanak: otvaranje (PDF u prozoru, Office kao kopija), vidljivi uživo, „Lista materijala — fajlovi nijesu uključeni“, upozorenje pri slanju i u Backupu, „Ponovo poveži“ zadržava zapis |
 | calendar_ics_time_zones | Uvoz: UTC, Outlook VTIMEZONE (zima/ljeto), IANA zona; nepoznata zona prijavljena |
 | calendar_ics_recurring_and_moved | Uvoz: sljedeći termin ponavljajuće serije, pomjereni termin ažurira isti sastanak, otkazani prijavljen, nepodržano pravilo prijavljeno |
+| series_carries_topics_to_next_term | Teme „prenosi se“ dolaze na novi termin serije ma kako je napravljen; postojeći termin ih preuzima jednim klikom; zatvaranje ih šalje na već zakazan sljedeći termin |
 | sidebar_series_submenu_toggles | Podmeni Sastanci se otvara, sklapa i zatvara na drugom ekranu |
 | sidebar_tools_and_counts | Backup, Istorija i Osobe dostupni iz lijevog menija; broj crven kad nešto kasni, sa objašnjenjem; podsjetnik za backup |
 | print_minutes_hides_edit_buttons | Pri štampi zapisnika ne vide se dugmad „Ispravi“ |
