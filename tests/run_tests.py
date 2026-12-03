@@ -717,6 +717,32 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def reminders_leave_no_trace(t: Ctx):
+    """v144: a reminder ('pozovi Aleksandru') is mine with a day; when done it is deleted (with a short undo), it never counts as an obligation; it can be turned into an obligation."""
+    await t.load(state())
+    await t.pg.click('[data-wk-kind="remind"]'); await t.wait()
+    check(await t.pg.input_value("#wkDue") == d(0), "podsjetnik nema današnji dan unaprijed")
+    await t.pg.fill("#wkInput", "Pozovi Aleksandru"); await t.pg.press("#wkInput", "Enter"); await t.wait()
+    r = await t.ev("S.items.filter(x=>x.Tip==='Podsjetnik').map(x=>[x.Zadatak,x.Rok])")
+    check(r == [["Pozovi Aleksandru", d(0)]], f"podsjetnik: {r}")
+    check("Pozovi Aleksandru" in await t.pg.inner_text(".wkRemind"), "nema bloka Podsjetnici na Mojoj nedjelji")
+    check(await t.ev("activeActions().length") == 0 and "Pozovi" not in await t.pg.inner_text(".wkGrid"), "podsjetnik se računa kao obaveza")
+    await t.ev(f"S.items.push({{ID:900,Tip:'Podsjetnik',Zadatak:'Čestitka Marku',Rok:'{d(3)}',Status:'Otvoreno'}});save();render();true"); await t.wait()
+    check("Kasnije · 1" in await t.pg.inner_text(".wkRemind"), "kasniji podsjetnik nije sklopljen")
+    await t.pg.click(".wkRemind [data-rem-done]"); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.Tip==='Podsjetnik').length") == 1, "odrađen podsjetnik nije obrisan")
+    await t.pg.click("#undoBtn"); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.Tip==='Podsjetnik').length") == 2, "Poništi ne vraća podsjetnik")
+    await t.pg.click(".wkRemind [data-rem-done]"); await t.wait()
+    check(await t.ev("JSON.stringify(S).includes('Aleksandru')") is False, "o odrađenom podsjetniku je ostao trag")
+    await t.nav("akcije")
+    check("Čestitka Marku" in await t.pg.inner_text("#tasks"), "Obaveze > Moje ne prikazuje podsjetnike")
+    await t.pg.click('[data-rem-act="900"]'); await t.wait()
+    x = await t.ev("S.items.find(x=>x.ID===900)")
+    check(x["Tip"] == "Akcija" and x["Odgovoran"] == "Ivan" and x["Rok"] == d(3), f"pretvaranje u obavezu: {x}")
+    check(not t.errors, f"JS greške: {t.errors}")
+
+@test
 async def obligations_menu_mine_and_followup(t: Ctx):
     """v143: 'Akcije' is now 'Obaveze' with a submenu Moje / Follow-up (no 'Sve'); the screens say 'obaveza'."""
     await t.load(state([A(1, "Moja stvar", "Ivan", d(2)), A(2, "Sanjina stvar", "Sanja Lončar", d(-1))]))

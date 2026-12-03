@@ -1422,6 +1422,15 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Semibold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 .navSub .mtgWhen.late{color:var(--negative,#B5574B)!important;font-weight:600}
+/* v144: podsjetnici */
+.wkRemind{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 0 4px;margin:-12px 0 22px}
+.wkRemind .wkHead{padding:8px 18px 4px}
+.remRow{cursor:pointer}.remRow .wkCheck{border-style:dashed}
+.remToAct{font-size:var(--fs-caption);color:var(--mute);white-space:nowrap}.remToAct:hover{color:var(--green-deep)}
+.remList{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#undoBar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;display:flex;gap:14px;align-items:center;background:#26292C;color:#fff;padding:10px 14px 10px 18px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);font-size:var(--fs-sub)}
+#undoBar[hidden]{display:none}
+#undoBar button{border:0;background:none;color:#B3DACF;font:inherit;font-weight:700;cursor:pointer}
 /* v141: ishod teme — Odluka / Zadatak */
 .lcNewRow{grid-template-columns:auto 1fr 220px!important;align-items:center}
 .lcKindSeg{display:inline-flex;border:1px solid var(--line-grawe,#C9D1CE);border-radius:999px;padding:2px;background:#fff}
@@ -1476,7 +1485,7 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><button type="button" class="navSearch" id="navSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Pretraži sve</span><kbd>Ctrl K</kbd></button><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Obaveze</span><span class="navCount" data-navcount="akcije"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubObaveze" hidden></div><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v143 · 03.12.2026.";
+const APP_VERSION="v144 · 03.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -1929,8 +1938,9 @@ function vAkcije(){
   const arr=baseFiltered(),g=groups(arr);
   $("#actionCount").textContent=actionView.scope==="mine"?`${arr.length} ${plSr(arr.length,["otvorena obaveza","otvorene obaveze","otvorenih obaveza"])} na meni`:`${arr.length} ${plSr(arr.length,["obaveza","obaveze","obaveza"])} drugih koje pratim`;
   const dn=doneFound();
-  $("#tasks").innerHTML=(section("Kasni",g.late,"late")+section("Danas",g.today,"today")+section("Dospijeva u narednih 7 dana",g.week,"week")+section("Kasnije",g.later,"later",true)+section("Završene",dn,"done"))||`<div class="empty">Nema obaveza u ovom prikazu.${actionView.search&&!actionView.withDone?" Uključi „i završene“ da pretražiš i završene.":""}</div>`;
-  bindCards();
+  const rem=actionView.scope==="mine"&&!actionView.search?openReminders():[];
+  $("#tasks").innerHTML=(rem.length?`<section class="actionGroup remGroup"><div class="actionGroupHead"><span>Podsjetnici</span><span class="actionGroupCount">${rem.length}</span></div><div class="list remList">${rem.map(reminderRowHTML).join("")}</div></section>`:"")+(section("Kasni",g.late,"late")+section("Danas",g.today,"today")+section("Dospijeva u narednih 7 dana",g.week,"week")+section("Kasnije",g.later,"later",true)+section("Završene",dn,"done"))||`<div class="empty">Nema obaveza u ovom prikazu.${actionView.search&&!actionView.withDone?" Uključi „i završene“ da pretražiš i završene.":""}</div>`;
+  bindCards();bindReminders($("#tasks"));
   if($("#toggleLater"))$("#toggleLater").onclick=()=>{actionView.laterOpen=!actionView.laterOpen;draw()};
  };
  $("#view").innerHTML=head(actionView.scope==="mine"?"Moje obaveze":"Follow-up")+`
@@ -5168,6 +5178,50 @@ function wkData(start){
  const toFinish=(S.meetings||[]).filter(m=>m.Status!=="Završen"&&m.Datum<=today()&&(m.Datum<today()||meetingItems(m.ID).some(x=>x.Tip==="Akcija"||(x.Zakljucci||[]).length||x.IzDiskusije))).sort((a,b)=>(b.Datum||"").localeCompare(a.Datum||""));
  return {end,mineOpen,mineDone,deleg,delegDone,meetingGroups,queued,inbox,toFinish};
 }
+// Podsjetnik: sitnica bez traga (npr. „pozovi Aleksandru“). Uvijek moj, ima dan; kad se odradi, briše se.
+// Ne ulazi u obaveze, realizaciju nedjelje, istoriju ni izvještaje.
+function openReminders(){return S.items.filter(x=>x.Tip==="Podsjetnik").sort((a,b)=>(a.Rok||"").localeCompare(b.Rok||"")||a.ID-b.ID)}
+function reminderRowHTML(x){const k=x.Rok?daysTo(x.Rok):0;const lbl=k<0?`<span class="wkDue late">Kasni ${-k} d</span>`:k===0?`<span class="wkDue soon">Danas</span>`:`<span class="wkDue">${esc(wkShort(x.Rok))}</span>`;
+ return `<div class="wkRow remRow" data-rem="${x.ID}"><button class="wkCheck" data-rem-done="${x.ID}" aria-label="Odrađeno — briše se" title="Odrađeno (briše se, bez traga)"></button><span class="wkText"><b>${esc(x.Zadatak)}</b></span>${lbl}<button class="linkBtn remToAct" data-rem-act="${x.ID}" title="Pretvori u obavezu sa tragom">→ obaveza</button></div>`}
+function remindersBlockHTML(all){
+ const T=today(),now=all.filter(x=>!x.Rok||x.Rok<=T),later=all.filter(x=>x.Rok&&x.Rok>T);
+ if(!all.length)return "";
+ return `<section class="wkRemind"><div class="wkHead"><h2>Podsjetnici</h2><span>${now.length?`${now.length} za danas`:"ništa za danas"}${later.length?` · ${later.length} kasnije`:""}</span></div>
+  ${now.map(reminderRowHTML).join("")}${later.length?`<details class="fuDone remLater"><summary>Kasnije · ${later.length}</summary>${later.map(reminderRowHTML).join("")}</details>`:""}</section>`;
+}
+let undoTimer=null;
+function showUndo(text,onUndo){
+ let el=document.getElementById("undoBar");if(!el){el=document.createElement("div");el.id="undoBar";el.setAttribute("role","status");document.body.appendChild(el)}
+ el.innerHTML=`<span>${esc(text)}</span><button type="button" id="undoBtn">Poništi</button>`;el.hidden=false;
+ clearTimeout(undoTimer);undoTimer=setTimeout(()=>{el.hidden=true},7000);
+ el.querySelector("#undoBtn").onclick=()=>{clearTimeout(undoTimer);el.hidden=true;onUndo()};
+}
+function reminderDone(id){
+ const i=S.items.findIndex(x=>Number(x.ID)===Number(id)&&x.Tip==="Podsjetnik");if(i<0)return;
+ const [x]=S.items.splice(i,1);save();render();
+ showUndo(`Odrađeno: ${x.Zadatak}`,()=>{S.items.push(x);save();render()});
+}
+function reminderToAction(id){
+ const x=S.items.find(z=>Number(z.ID)===Number(id)&&z.Tip==="Podsjetnik");if(!x)return;
+ Object.assign(x,{Tip:"Akcija",Odgovoran:"Ivan",Rok:x.Rok||today(),Status:"Otvoreno",Znacaj:"Operativno",Prioritet:"Normalan",Oblast:x.Oblast||"Poslovno",Sistem:"Osiguranje",Izvor:"Ad hoc","Detalj izvora":"","Detalji dogovora":"",Napomena:"",Projekat:"",ProjectID:null,RokIstorija:[],OdgovorniIstorija:[]});
+ save();norm();render();itemDialog(x.ID);
+}
+function reminderDialog(id){
+ const x=S.items.find(z=>Number(z.ID)===Number(id)&&z.Tip==="Podsjetnik");if(!x)return;
+ navOpen(`<div class="row between"><div><h2>Podsjetnik</h2><div class="sm mute">Bez traga: kad ga odradiš, briše se.</div></div><button class="btn" id="remClose">×</button></div>
+  <label class="f"><span class="sm mute">Šta</span><input id="remText" value="${esc(x.Zadatak)}"></label>
+  <label class="f"><span class="sm mute">Dan</span><input type="date" id="remDate" value="${esc(x.Rok||today())}" style="max-width:220px"></label>
+  <div class="btnrow"><button class="btn pri grow" id="remSave">Sačuvaj</button><button class="btn grow" id="remAct">Pretvori u obavezu</button><button class="btn danger" id="remDel">Obriši</button></div>`,`reminder:${id}`);
+ $("#remClose").onclick=navBack;
+ $("#remSave").onclick=()=>{const t=$("#remText").value.trim();if(!t){$("#remText").focus();return}x.Zadatak=t;x.Rok=$("#remDate").value||today();save();render();navBack()};
+ $("#remAct").onclick=()=>{navBack();reminderToAction(x.ID)};
+ $("#remDel").onclick=()=>{navBack();reminderDone(x.ID)};
+}
+function bindReminders(root){
+ root.querySelectorAll("[data-rem-done]").forEach(b=>b.onclick=e=>{e.stopPropagation();reminderDone(b.dataset.remDone)});
+ root.querySelectorAll("[data-rem-act]").forEach(b=>b.onclick=e=>{e.stopPropagation();reminderToAction(b.dataset.remAct)});
+ root.querySelectorAll("[data-rem]").forEach(r=>r.onclick=()=>reminderDialog(Number(r.dataset.rem)));
+}
 function doneFold(arr,fn){return arr.length?`<details class="fuDone wkDoneFold"><summary>✓ ${arr.length} završeno</summary>${arr.map(fn).join("")}</details>`:""}
 function vNedjelja(){
  if(!weekView.start)weekView.start=wkMonday(today());
@@ -5183,7 +5237,7 @@ function vNedjelja(){
  const delegRow=x=>`<div class="wkRow" data-wk-item="${x.ID}"><button class="wkCheck" data-wk-done="${x.ID}" aria-label="Označi kao završeno" title="${esc(x.Odgovoran||"")} je završio/la"></button><span class="wkText"><b>${esc(x.Zadatak)}</b><small><span class="wkOwner">${esc(x.Odgovoran||"")}</span>${src(x)?` · ${src(x)}`:""}${meta(x)?` · ${esc(meta(x))}`:""}</small></span><button class="linkBtn wkToMeet" data-wk-actmeet="${x.ID}" title="Stavi na dnevni red sastanka" aria-label="Stavi na dnevni red sastanka"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17M12 13v4M10 15h4"/></svg></button>${due(x)}</div>`;
  const people=[...new Set(S.people||[])].filter(p=>!isMe(p));
  const ser=recurringSeries().filter(s=>s.Status!=="Završen");
- const kinds=[["mine","Moje"],["deleg","Delegiraj"],["meet","Na sastanak"],["note","Beleška"]];
+ const kinds=[["mine","Moje"],["deleg","Delegiraj"],["meet","Na sastanak"],["note","Beleška"],["remind","Podsjetnik"]];
  const a=wkActivity(st),T=today();
  const dayName=["Nedjelja","Ponedjeljak","Utorak","Srijeda","Četvrtak","Petak","Subota"][new Date(T+"T00:00:00").getDay()];
  const closeDue=!closed&&((cur&&(new Date(T+"T00:00:00").getDay()+6)%7>=4)||st<wkMonday(T));
@@ -5191,10 +5245,11 @@ function vNedjelja(){
  const topicNames=ts=>ts.length?`${ts.length} ${plSr(ts.length,["tema","teme","tema"])} na agendi: ${ts.map(t=>esc(t.Zadatak)).join(", ")}`:"agenda prazna";
  const mtgRow=(day,dayCls,title,status,statusCls,attr,link)=>`<div class="wkMtg" ${attr}><span class="wkMtgDay ${dayCls}">${day}</span><span class="wkText"><b>${title}</b><small class="${statusCls}">${status}</small></span><span class="wkMtgLink">${link}</span></div>`;
  const kindsSeg=`<div class="wkSeg" role="group" aria-label="Kuda ide">${kinds.map(([k,l])=>`<button class="${weekView.kind===k?"on":""}" data-wk-kind="${k}">${l}</button>`).join("")}</div>`;
- const dueChip=weekView.kind==="mine"||weekView.kind==="deleg"?`<label class="wkDueChip">Rok <input type="date" id="wkDue" value="${esc(wkDefaultDue(st))}"></label>`:"";
+ const dueChip=weekView.kind==="mine"||weekView.kind==="deleg"?`<label class="wkDueChip">Rok <input type="date" id="wkDue" value="${esc(wkDefaultDue(st))}"></label>`:weekView.kind==="remind"?`<label class="wkDueChip">Dan <input type="date" id="wkDue" value="${esc(today())}"></label>`:"";
  const extra=weekView.kind==="deleg"?`<label>Ko <input id="wkWho" list="wkPeople" placeholder="ime"></label><datalist id="wkPeople">${people.map(p=>`<option value="${esc(p)}"></option>`).join("")}</datalist>${delegHowHTML("wkHow",weekView.delegHow||"Mail")}<label>Delegirano <input type="date" id="wkDelegDate" value="${esc(today())}"></label>`
   :weekView.kind==="meet"?`<label>Sastanak <select id="wkSeries">${wkMeetTargetsHTML(ser,weekView.series)}</select></label><span>${String(weekView.series).startsWith("m:")?"tema ide u agendu tog sastanka":weekView.series==="new"?"Enter otvara novi ad hoc sastanak sa ovom temom":"tema ide u agendu sljedećeg termina serije"}</span>`
-  :weekView.kind==="note"?`<span>ide u Neobrađene beleške — bez roka, razradiš kasnije</span>`:"";
+  :weekView.kind==="note"?`<span>ide u Neobrađene beleške — bez roka, razradiš kasnije</span>`
+  :weekView.kind==="remind"?`<span>sitnica bez traga — kad je odradiš, briše se</span>`:"";
  $("#view").innerHTML=`<div class="top wkTop"><div><div class="wkDate">${cur?`${dayName} · `:""}${esc(wkLabel(st))}${closed?` · nedjelja zatvorena ${esc(fmtDate(closed.closedAt||""))}`:""}</div><h1>Moja nedjelja</h1></div>
    <div class="wkNav"><button class="btn" id="wkPrev" aria-label="Prethodna nedjelja">‹</button><button class="btn" id="wkNow" ${cur?"disabled":""}>Ova nedjelja</button><button class="btn" id="wkNext" aria-label="Sljedeća nedjelja">›</button></div>
    <button class="btn wkCloseBtn${closeDue?" due":""}" id="wkClose">${closed?"Dopuni zatvaranje":"Zatvori nedjelju"}</button></div>
@@ -5203,9 +5258,10 @@ function vNedjelja(){
   ${closed&&!cur&&!weekView.live?"":`
   ${cur?wkKpiHTML(st,d):""}
   <section class="wkQuick">
-   <div class="wkQuickRow"><svg class="wkPlus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><label for="wkInput" class="srOnly">Nova obaveza</label><input id="wkInput" placeholder="Nova obaveza…">${kindsSeg}${dueChip}</div>
+   <div class="wkQuickRow"><svg class="wkPlus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><label for="wkInput" class="srOnly">Nova obaveza</label><input id="wkInput" placeholder="${weekView.kind==="remind"?"Novi podsjetnik… (npr. pozovi Aleksandru)":weekView.kind==="note"?"Nova beleška…":weekView.kind==="meet"?"Nova tema za sastanak…":"Nova obaveza…"}">${kindsSeg}${dueChip}</div>
    ${extra?`<div class="wkQuickRow wkQuickExtra">${extra}</div>`:""}
   </section>
+  ${cur?remindersBlockHTML(openReminders()):""}
   <div class="wkGrid">
    <section class="wkPanel"><div class="wkHead"><h2>Moje ove nedjelje</h2><span>${d.mineDone.filter(x=>!notDone(x)).length?`${d.mineDone.filter(x=>!notDone(x)).length} realizovano · `:""}${d.mineDone.some(isCancelled)?`${d.mineDone.filter(isCancelled).length} otkazano · `:""}${d.mineDone.some(isMoved)?`${d.mineDone.filter(isMoved).length} prebačeno u temu · `:""}${d.mineOpen.length} otvoreno</span></div>
     ${d.mineOpen.map(mineRow).join("")}${doneFold(d.mineDone,doneRow)}${!d.mineOpen.length&&!d.mineDone.length?`<div class="wkEmpty">Nema obaveza za ovu nedjelju.</div>`:""}
@@ -5241,6 +5297,8 @@ function vNedjelja(){
    const dx=weekView.kind==="deleg"?{DelegNacin:document.querySelector('input[name="wkHow"]:checked')?.value||"",DelegDatum:$("#wkDelegDate")?.value||today(),DelegNapomena:""}:{};
    if(weekView.kind==="deleg")weekView.delegHow=dx.DelegNacin||"Mail";
    S.items.push({ID:++S.lastId,Tip:"Akcija",Zadatak:t,Odgovoran:who,Rok:dueV,...base,...dx});
+  }else if(weekView.kind==="remind"){
+   S.items.push({ID:++S.lastId,Tip:"Podsjetnik",Zadatak:t,Rok:$("#wkDue")?.value||today(),Status:"Otvoreno",Oblast:"Poslovno"});
   }else if(weekView.kind==="meet"){
    const tv=$("#wkSeries")?.value||"";weekView.series=tv;
    if(tv==="new"){$("#wkInput").value="";newAdhocForTopic(t);return}
@@ -5253,6 +5311,7 @@ function vNedjelja(){
   save();norm();vNedjelja();setTimeout(()=>$("#wkInput")?.focus(),0);
  };
  $("#wkInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}};
+ bindReminders($("#view"));
  ["#wkWho","#wkDue"].forEach(sel=>{const el=$(sel);if(el)el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();add()}}});
  $("#view").querySelectorAll("[data-wk-item]").forEach(el=>el.onclick=()=>itemDialog(Number(el.dataset.wkItem)));
  $("#view").querySelectorAll("[data-wk-done]").forEach(b=>b.onclick=e=>{e.stopPropagation();completeActionDialog(Number(b.dataset.wkDone))});
@@ -5427,7 +5486,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261203-143",{updateViaCache:"none"}).then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261203-144",{updateViaCache:"none"}).then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{
