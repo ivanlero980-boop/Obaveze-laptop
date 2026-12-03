@@ -729,10 +729,16 @@ async def one_on_one_series(t: Ctx):
     await t.load(state(items, meets, ser))
     await t.ev("route='sastanci';meetingsView.series=3;meetingsView.tab='upcoming';render()"); await t.wait()
     v = await t.pg.inner_text("#view")
-    for txt in ["Otvoreno sa Sanja Lončar", "Izvještaj za Odbor", "Delegirana ponuda", "1 kasni", "Analiza pada prodaje", "Ti duguješ", "Odobriti budžet obuke", "Hronologija razgovora · 2", "Želi više odgovornosti", "ponuditi kurs"]:
+    for txt in ["Otvoreno sa Sanja Lončar", "Izvještaj za Odbor", "Delegirana ponuda", "1 kasni", "Analiza pada prodaje", "Odobriti budžet obuke", "Hronologija razgovora · 2", "Prodaja pala"]:
         check(txt.lower() in v.lower(), f"1:1 prikaz nema: {txt}")
     check("Markov posao" not in v, "1:1 prikazuje tuđe obaveze")
-    check(v.index("Prodaja pala") < v.index("Želi više odgovornosti"), "hronologija nije od najnovijeg")
+    check(v.index("Prodaja pala") < v.index(await t.ev(f"fmtDate('{d(-14)}')")), "hronologija nije od najnovijeg")
+    check(await t.pg.is_visible("text=Prodaja pala") and not await t.pg.is_visible("text=Želi više odgovornosti"), "stariji razgovori nisu sklopljeni (v147)")
+    check("Tvoje obaveze iz ovih razgovora".lower() in v.lower(), "naslov za moje obaveze nije preciziran")
+    await t.ev("editSeries(null)"); await t.wait()
+    await t.pg.check("#series11"); await t.pg.fill("#series11Person", "sanja  lončar"); await t.wait()
+    await t.pg.click("#seriesSave"); await t.wait()
+    check(await t.ev("S.meetingSeries.filter(x=>x.Osoba==='Sanja Lončar').length") == 2, "ime iz liste nije ujednačeno (v147)")
     await t.ev("editSeries(null)"); await t.wait()
     await t.pg.check("#series11"); await t.pg.fill("#series11Person", "Marko Popović"); await t.wait()
     check(await t.pg.input_value("#seriesName") == "Marko Popović", "naziv serije se ne popuni imenom")
