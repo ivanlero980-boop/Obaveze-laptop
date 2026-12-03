@@ -1340,11 +1340,22 @@ h1{letter-spacing:-.02em}.kpiVal,.kpiHeroVal{letter-spacing:-.02em}
 .mdPtFwd{border:0;background:none;padding:0 2px;font-size:var(--fs-caption);color:var(--mute);cursor:pointer;white-space:nowrap;opacity:0}
 .mdPt:hover .mdPtFwd,.mdPtFwd:focus-visible{opacity:1}.mdPtFwd:hover{color:var(--green-deep)}
 .mdPtFwdTo{margin:-4px 0 4px 38px;font-size:var(--fs-caption);color:var(--green-deep)}
+/* v130: zaključci bez roka */
+.ocIntro{margin:2px 2px 12px}
+.ocHead .linkBtn{font:inherit;color:inherit;padding:0;text-transform:none;letter-spacing:0;font-weight:600}
+.ocRow{display:flex;align-items:flex-start;gap:12px;padding:10px 14px}
+.ocNo{flex:0 0 34px;color:var(--green);font-variant-numeric:tabular-nums;padding-top:2px}
+.ocMain{flex:1;min-width:0}.ocMain small{display:block;color:var(--mute);font-size:var(--fs-caption);margin-top:2px}
+.ocAct{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ocAct .btn{width:auto;height:32px;padding:0 10px;font-size:var(--fs-caption);margin:0}
+.ocAct .ocQuiet{color:var(--mute)}
+.ocMarked{opacity:.6}
+.ocToggle{margin:12px 2px;font-size:var(--fs-caption);color:var(--mute)}
 </style></head><body><main class="app"><div id="view"></div></main>
 <button class="fab" id="fab">+</button>
 <nav><div class="inner coreNav"><div class="navSec">Rad</div><button data-nav="nedjelja"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17"/><path d="m8.5 15 2.2 2.2 4.8-4.7"/></svg></span><span>Moja nedjelja</span><span class="navCount" data-navcount="nedjelja"></span></button><button data-nav="akcije"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></span><span>Akcije</span><span class="navCount" data-navcount="akcije"></span></button><button data-nav="beleske"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V5A1.5 1.5 0 0 1 6.5 3.5z"/><path d="M14.5 3.5V7h3.5M8 11h7M8 15h7"/></svg></span><span>Beleške</span><span class="navCount" data-navcount="beleske"></span></button><button data-nav="projekti"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l1.8 2h9.2v9.5a2 2 0 0 1-2 2h-15z"/><path d="M3.5 7.5V5a2 2 0 0 1 2-2h4l1.8 2h7.2a2 2 0 0 1 2 2v2.5"/></svg></span><span>Projekti</span></button><button data-nav="sastanci"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3v5M16.5 3v5M3.5 10h17M7 14h3M14 14h3M7 17h3"/></svg></span><span>Sastanci</span><span class="navCount" data-navcount="sastanci"></span><span class="navChev" aria-hidden="true">›</span></button><div class="navSub" id="navSubSastanci" hidden></div><div class="navSec">Lično</div><button data-nav="privatno"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5v-5h4v5"/></svg></span><span>Privatno</span><span class="navCount" data-navcount="privatno"></span></button></div><div class="navTools"><button data-tool="history"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5v3.8h3.8"/><path d="M12 8v4.2l2.8 1.8"/></svg></span><span>Istorija i izvještaji</span></button><button data-tool="people"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.6 14.4a4.5 4.5 0 0 1 4.9 5.1"/></svg></span><span>Osobe</span></button><button data-tool="backup"><span class="navIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10.5"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4.5 16.5v3h15v-3"/></svg></span><span>Backup</span><span class="navDot" hidden title="Vrijeme je za backup"></span></button><button data-tool="update" class="navVer" title="Provjeri ažuriranje"><span id="navVerTxt"></span></button></div></nav><dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 <script>
-const APP_VERSION="v129 · 03.12.2026.";
+const APP_VERSION="v130 · 03.12.2026.";
 const KEY="obaveze_laptop_v1";
 try{if(!localStorage.getItem(KEY)&&localStorage.getItem("obaveze_app_v1"))localStorage.setItem(KEY,localStorage.getItem("obaveze_app_v1"))}catch(e){}
 const IMPORTED=[];
@@ -1386,7 +1397,7 @@ function norm(){
   if(x.Tip==="Beleška"&&x.AgendaStavka===true){
    if(typeof x.Zakljucak!=="string")x.Zakljucak="";
    if(!Array.isArray(x.Zakljucci))x.Zakljucci=x.Zakljucak.trim()?[{ID:++S.lastZakljucakId,Tekst:x.Zakljucak.trim()}]:[];
-   x.Zakljucci=x.Zakljucci.filter(c=>c&&String(c.Tekst||"").trim()).map(c=>({ID:Number(c.ID)||++S.lastZakljucakId,Tekst:String(c.Tekst).trim()}));
+   x.Zakljucci=x.Zakljucci.filter(c=>c&&String(c.Tekst||"").trim()).map(c=>({...c,ID:Number(c.ID)||++S.lastZakljucakId,Tekst:String(c.Tekst).trim()}));
    x.Zakljucci.forEach(c=>{S.lastZakljucakId=Math.max(S.lastZakljucakId,c.ID)});
    x.Zakljucak=x.Zakljucci.map(c=>c.Tekst).join("\n");
    if(typeof x.IzDiskusije!=="string")x.IzDiskusije="";
@@ -1961,26 +1972,41 @@ function vSastanci(onlyResults=false){
    :[["Danas",m=>m.Datum===today()],["Narednih 7 dana",m=>daysTo(m.Datum)>=1&&daysTo(m.Datum)<=7],["Kasnije",m=>daysTo(m.Datum)>7]];
   return buckets.map(([t,f])=>{const g=arr.filter(f);return g.length?`<div class="mtgBlockHead">${t} <span>${g.length}</span></div><div class="list">${g.map(card).join("")}</div>`:""}).join("");
  };
- const resultsHTML=meetingsView.tab==="upcoming"
+ const oc=openConclusions(m=>inScope(m)),ocMarked=openConclusions(m=>inScope(m),true).filter(x=>x.c.NePrati);
+ const ocQ=String(meetingsView.search||"").trim().toLocaleLowerCase();
+ const ocShown=(meetingsView.showMarked?[...oc,...ocMarked]:oc).filter(x=>!ocQ||[x.c.Tekst,x.t.Zadatak,meetingLabel(x.m)].join(" ").toLocaleLowerCase().includes(ocQ)).sort((a,b)=>(b.m.Datum||"").localeCompare(a.m.Datum||"")||b.m.ID-a.m.ID);
+ const conclHTML=(()=>{
+  const head=`<div class="ocIntro sm mute">Zaključci bez odgovornog i roka koji nijesu proslijeđeni. Sa liste izlaze kad im dodaš odgovornog i rok, proslijediš ih na sastanak ili označiš „odluka, ne prati se“.</div>`;
+  if(!ocShown.length)return head+`<div class="empty">${oc.length||!ocMarked.length?"Nema zaključaka koji vise.":"Nema zaključaka koji vise."}</div>${ocMarked.length?`<button class="linkBtn ocToggle" id="ocToggle">${meetingsView.showMarked?"Sakrij":"Prikaži"} označene kao odluka (${ocMarked.length})</button>`:""}`;
+  const groups=[];ocShown.forEach(x=>{let g=groups.find(z=>z.m.ID===x.m.ID);if(!g)groups.push(g={m:x.m,rows:[]});g.rows.push(x)});
+  return head+groups.map(g=>`<div class="mtgBlockHead ocHead"><button class="linkBtn" data-meeting="${g.m.ID}">${meetingLabel(g.m)}</button> <span>${g.rows.length}</span></div><div class="list ocList">${g.rows.map(x=>`<div class="card tight ocRow${x.c.NePrati?" ocMarked":""}"><b class="ocNo">${esc(x.no)}</b><div class="ocMain"><div>${esc(x.c.Tekst)}</div><small>${esc(x.t.Zadatak)}${x.c.NePrati?" · odluka, ne prati se":""}</small></div><div class="ocAct">${x.c.NePrati?`<button class="btn" data-oc-unmark="${x.t.ID}:${x.c.ID}">Vrati na listu</button>`:`<button class="btn" data-oc-assign="${x.m.ID}:${x.t.ID}:${x.c.ID}">+ Odgovorni i rok</button><button class="btn" data-oc-fwd="${x.t.ID}:${x.c.ID}">→ Sastanak</button><button class="btn ocQuiet" data-oc-mark="${x.t.ID}:${x.c.ID}" title="Zaključak je odluka koja ne traži praćenje">Odluka, ne prati se</button>`}</div></div>`).join("")}</div>`).join("")
+   +(ocMarked.length?`<button class="linkBtn ocToggle" id="ocToggle">${meetingsView.showMarked?"Sakrij":"Prikaži"} označene kao odluka (${ocMarked.length})</button>`:"");
+ })();
+ const resultsHTML=meetingsView.tab==="conclusions"?conclHTML:meetingsView.tab==="upcoming"
     ?splitList(upcoming,"Nema predstojećih sastanaka.")
     :meetingsView.tab==="held"
      ?splitList(held,"Nema održanih sastanaka.")
      :seriesHTML;
  const tabsHTML=`<button class="btn ${meetingsView.tab==="upcoming"?"on":""}" data-meeting-tab="upcoming">Predstojeći <span class="countBadge">${upcoming.length}</span></button>
    <button class="btn ${meetingsView.tab==="held"?"on":""}" data-meeting-tab="held">Održani <span class="countBadge">${held.length}</span></button>
+   <button class="btn ${meetingsView.tab==="conclusions"?"on":""}" data-meeting-tab="conclusions" title="Zaključci bez odgovornog i roka">Zaključci bez roka <span class="countBadge">${oc.length}</span></button>
    <button class="btn ${meetingsView.tab==="series"?"on":""}" data-meeting-tab="series">Serije <span class="countBadge">${recurringSeries().length}</span></button>`;
  const bindResults=()=>{
   $("#view").querySelectorAll("[data-meeting-tab]").forEach(b=>b.onclick=()=>{meetingsView.tab=b.dataset.meetingTab;meetingsView.search="";vSastanci()});
   $("#view").querySelectorAll("[data-meeting]").forEach(b=>b.onclick=()=>meetingDialog(Number(b.dataset.meeting)));
   $("#view").querySelectorAll("[data-series-main]").forEach(b=>b.onclick=()=>seriesDialog(Number(b.dataset.seriesMain),{fromMeetingsTab:true}));
+  const tc=v=>{const [tid,cid]=v.split(":").map(Number),t=S.items.find(z=>Number(z.ID)===tid);return {t,c:(t?.Zakljucci||[]).find(z=>Number(z.ID)===cid)}};
+  $("#view").querySelectorAll("[data-oc-assign]").forEach(b=>b.onclick=()=>{const [mid,tid,cid]=b.dataset.ocAssign.split(":").map(Number);const t=S.items.find(z=>Number(z.ID)===tid),m=meetingById(mid);if(t&&m)liveAssignDialog(m,t,cid)});
+  $("#view").querySelectorAll("[data-oc-fwd]").forEach(b=>b.onclick=()=>{const [tid,cid]=b.dataset.ocFwd.split(":").map(Number);conclToMeeting(tid,cid)});
+  $("#view").querySelectorAll("[data-oc-mark]").forEach(b=>b.onclick=()=>{const {c}=tc(b.dataset.ocMark);if(!c)return;c.NePrati=true;c.NePratiDatum=today();save();vSastanci()});
+  $("#view").querySelectorAll("[data-oc-unmark]").forEach(b=>b.onclick=()=>{const {c}=tc(b.dataset.ocUnmark);if(!c)return;delete c.NePrati;delete c.NePratiDatum;save();vSastanci()});
+  if($("#ocToggle"))$("#ocToggle").onclick=()=>{meetingsView.showMarked=!meetingsView.showMarked;vSastanci()};
  };
  if(onlyResults&&$("#meetingResults")){$("#meetingTabs").innerHTML=tabsHTML;$("#meetingResults").innerHTML=resultsHTML;bindResults();return}
  const mainHTML=`
   <div class="btnrow" style="margin-bottom:10px"><button class="btn pri grow" id="newMeetingMain">+ Novi sastanak</button>${meetingsView.tab==="series"?`<button class="btn grow" id="newSeriesMain">+ Nova serija</button>`:""}</div>
   <div class="tabs" id="meetingTabs">
-   <button class="btn ${meetingsView.tab==="upcoming"?"on":""}" data-meeting-tab="upcoming">Predstojeći <span class="countBadge">${upcoming.length}</span></button>
-   <button class="btn ${meetingsView.tab==="held"?"on":""}" data-meeting-tab="held">Održani <span class="countBadge">${held.length}</span></button>
-   <button class="btn ${meetingsView.tab==="series"?"on":""}" data-meeting-tab="series">Serije <span class="countBadge">${recurringSeries().length}</span></button>
+   ${tabsHTML}
   </div>
   <label class="actionSearch"><span aria-hidden="true">⌕</span><input id="meetingSearchMain" type="search" placeholder="${meetingsView.tab==="series"?"Pretraži serije":"Pretraži sastanke"}" value="${esc(meetingsView.search)}"></label>
   <div style="margin-top:12px" id="meetingResults">${resultsHTML}</div>`;
@@ -2293,6 +2319,21 @@ function conclForwards(topicId,cid){
   const mm=y.KolegijumID?meetingById(y.KolegijumID):null,s=!mm&&y.SerijaID?seriesById(y.SerijaID):null;
   return mm?meetingLabel(mm).replace(/<[^>]+>/g,""):s?`${seriesFullName(s)} · sljedeći termin`:"sastanak";
  });
+}
+function openConclusions(filterMeeting=()=>true,withMarked=false){
+ const out=[];
+ (S.meetings||[]).filter(filterMeeting).forEach(m=>{
+  const topics=liveTopics(m);
+  topics.forEach((t,i)=>{(t.Zakljucci||[]).forEach(c=>{
+   if(!String(c.Tekst||"").trim())return;
+   if(!withMarked&&c.NePrati)return;
+   if(agendaRelatedItems(t.ID).some(a=>a.Tip==="Akcija"&&Number(a.ZakljucakID)===Number(c.ID)))return;
+   if(conclForwards(t.ID,c.ID).length)return;
+   const p=topicPoints(t,i+1).find(z=>Number(z.cid)===Number(c.ID));
+   out.push({m,t,c,no:p?p.no:""});
+  })});
+ });
+ return out.sort((a,b)=>(b.m.Datum||"").localeCompare(a.m.Datum||"")||b.m.ID-a.m.ID);
 }
 function conclToMeeting(topicId,cid){
  const t=S.items.find(x=>Number(x.ID)===Number(topicId));if(!t)return;
@@ -3791,7 +3832,7 @@ function noteDialog(id){
   <button class="btn pri" style="width:100%;margin-top:12px" id="topicSave">Sačuvaj temu</button>
   <div class="topicSecondary"><button id="noteShare">Podijeli</button>${(!agendaProcessed(n)&&!transferred)?`<button class="danger" id="topicDelete">Ukloni temu</button>`:""}</div>${wsAside?`</div></div>`:""}`, `note:${id}`,{refresh:()=>noteDialog(id)});
  const readConclusions=()=>{
-  const list=[...$("#dlgBody").querySelectorAll(".conclRow")].map(r=>({ID:Number(r.dataset.cid),Tekst:r.querySelector(".conclText").value.trim()})).filter(c=>c.Tekst);
+  const list=[...$("#dlgBody").querySelectorAll(".conclRow")].map(r=>({...((n.Zakljucci||[]).find(z=>Number(z.ID)===Number(r.dataset.cid))||{}),ID:Number(r.dataset.cid),Tekst:r.querySelector(".conclText").value.trim()})).filter(c=>c.Tekst);
   const nv=$("#topicConclusionNew")?.value.trim();if(nv)list.push({ID:++S.lastZakljucakId,Tekst:nv});
   const ids=new Set(list.map(c=>c.ID));
   S.items.forEach(a=>{if(a.Tip==="Akcija"&&a.ZakljucakID&&Number(a.AgendaIzvorID)===Number(n.ID)&&!ids.has(Number(a.ZakljucakID)))a.ZakljucakID=null});
@@ -4447,7 +4488,7 @@ function liveAssignDialog(m,n,cid){
  $("#laaClose").onclick=navBack;setTimeout(()=>$("#laaWho")?.focus(),0);
  $("#laaSave").onclick=()=>{const who=$("#laaWho").value.trim(),due=$("#laaDue").value;if(!who){alert("Unesi odgovornog.");return}if(!due){alert("Unesi rok.");return}
   S.items.push({ID:++S.lastId,Tip:"Akcija",Zadatak:c.Tekst,Odgovoran:who,Rok:due,Status:"Otvoreno",Znacaj:"Operativno",Prioritet:"Normalan",Oblast:"Poslovno",KolegijumID:m.ID,SerijaID:m.SerijaID||null,ProjekatID:n.PovezaniProjekatID||null,AgendaIzvorID:n.ID,ZakljucakID:c.ID,Sistem:meetingSystem(m),Izvor:"","Detalj izvora":"","Detalji dogovora":"",Napomena:"",Projekat:"",ProjectID:null,RokIstorija:[],OdgovorniIstorija:[]});
-  save();norm();navBack();if(route==="uzivo"){renderLiveMain();liveRefreshSide()}};
+  save();norm();navBack();if(route==="uzivo"){renderLiveMain();liveRefreshSide()}else render()};
 }
 function renderLiveMinutes(){
  const m=meetingById(liveView.meetingId),box=$("#liveMinutesPane");if(!m||!box)return;
@@ -4972,7 +5013,7 @@ function bindCards(root=document){
 }
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20261203-129").then(reg=>{
+  navigator.serviceWorker.register("sw.js?v=20261203-130").then(reg=>{
    reg.update();
    let refreshing=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{

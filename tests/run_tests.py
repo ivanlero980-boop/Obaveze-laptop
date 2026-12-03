@@ -640,6 +640,26 @@ async def series_carries_topics_to_next_term(t: Ctx):
     check(await t.ev("S.items.some(x=>x.AgendaStavka&&x.KolegijumID===30&&x.Zadatak==='Nije stiglo')"), "zatvaranje nije prenijelo temu na sljedeći postojeći termin")
 
 @test
+async def conclusions_without_deadline_list(t: Ctx):
+    """v130: 'Zaključci bez roka' lists conclusions that still hang; assigning, forwarding or marking 'odluka, ne prati se' removes them; marked ones can be restored."""
+    topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Visi bez roka"}, {"ID": 2, "Tekst": "Ima zadatak"}, {"ID": 3, "Tekst": "Proslijeđen"}, {"ID": 4, "Tekst": "Odluka bez praćenja", "NePrati": True}, {"ID": 5, "Tekst": "Druga odluka"}])
+    items = [topic, A(20, "Ima zadatak", "Marko", d(3), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=2),
+             dict(TOPIC, ID=11, KolegijumID=2, Zadatak="Proslijeđen", IzvornaTemaID=10, IzvorniZakljucakID=3)]
+    await t.load(state(items, [dict(MEET, Status="Završen", Datum=d(-3)), dict(MEET, ID=2, Naslov="Drugi", Datum=d(4))]))
+    await t.ev("route='sastanci';meetingsView.tab='conclusions';render()"); await t.wait()
+    view = await t.pg.inner_text("#meetingResults")
+    check("Visi bez roka" in view and "Druga odluka" in view and "Ima zadatak" not in view and "Proslijeđen" not in view and "Odluka bez praćenja" not in view, f"lista: {view}")
+    tabs = " ".join((await t.pg.inner_text("#meetingTabs")).split())
+    check("bez roka 2" in tabs.lower(), f"broj u kartici nije tačan: {tabs}")
+    await t.pg.click('[data-oc-assign="1:10:1"]'); await t.wait(); await t.pg.fill("#laaWho", "Sanja Lončar"); await t.pg.click("#laaSave"); await t.wait(300)
+    check("Visi bez roka" not in await t.pg.inner_text("#meetingResults"), "zaključak sa odgovornim je ostao na listi")
+    await t.pg.click('[data-oc-mark="10:5"]'); await t.wait()
+    check("Nema zaključaka koji vise" in await t.pg.inner_text("#meetingResults"), "označena odluka je ostala na listi")
+    await t.pg.click("#ocToggle"); await t.wait(); await t.pg.click('[data-oc-unmark="10:4"]'); await t.wait()
+    await t.pg.click("#ocToggle"); await t.wait()
+    check("Odluka bez praćenja" in await t.pg.inner_text("#meetingResults"), "vraćena odluka nije na listi")
+
+@test
 async def sidebar_series_submenu_toggles(t: Ctx):
     ser = [{"ID": 1, "Naziv": "Uži kolegijum", "Status": "Aktivan", "Ucesnici": []}]
     await t.load(state([], [{"ID": 1, "SerijaID": 1, "Datum": d(1), "Ucesnici": [], "Status": "Aktivan"}], ser))
