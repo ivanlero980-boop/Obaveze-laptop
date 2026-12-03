@@ -716,6 +716,43 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def carried_topic_shows_earlier_terms(t: Ctx):
+    """v142: a carried topic shows its earlier terms (discussion, outcomes, my notes) in a folded 'Ranije' block — not in the minutes; closed minutes are searchable as 'Zapisnici' and open at the topic."""
+    m1 = dict(MEET, ID=1, Naslov="Odbor", Datum=d(-14), Status="Završen")
+    m2 = dict(MEET, ID=2, Naslov="Odbor", Datum=d(-7), Status="Završen")
+    m3 = dict(MEET, ID=3, Naslov="Odbor", Datum=d(0), Status="Aktivan")
+    a1 = dict(TOPIC, ID=30, KolegijumID=1, Zadatak="Reosiguranje flote", IzDiskusije="Prva rasprava o floti", MojeBiljeske="privatno ranije",
+              Zakljucci=[{"ID": 1, "Tekst": "Odluka jedan", "Vrsta": "Odluka"}], PrenesenoNaSastanakID=2)
+    a2 = dict(TOPIC, ID=31, KolegijumID=2, Zadatak="Reosiguranje flote", IzDiskusije="Druga rasprava", PrenesenoIzSastankaID=1,
+              Zakljucci=[{"ID": 2, "Tekst": "Pribaviti ponude", "Vrsta": "Zadatak"}])
+    await t.load(state([a1, a2], [m1, m2, m3]))
+    await t.ev("carryTopicsInto(meetingById(3),[S.items.find(x=>x.ID===31)]);save();true")
+    new_id = await t.ev("S.items.find(x=>x.KolegijumID===3).ID")
+    check(await t.ev(f"S.items.find(x=>x.ID==={new_id}).PrenesenoIzTemeID") == 31, "prenos ne pamti temu iz koje je prenesena")
+    await t.ev("meetingDialog(3)"); await t.wait()
+    summ = await t.pg.inner_text(".histBox summary")
+    check("2 ranija termina" in summ, f"blok Ranije: {summ}")
+    await t.pg.click(".histBox summary"); await t.wait()
+    hist = await t.pg.inner_text(".histBox")
+    for txt in ["Druga rasprava", "Pribaviti ponude", "Prva rasprava o floti", "Odluka jedan", "privatno ranije"]:
+        check(txt in hist, f"u bloku Ranije nema: {txt}")
+    check(hist.index("Druga rasprava") < hist.index("Prva rasprava"), "raniji termini nisu od najnovijeg")
+    await t.ev("closeDlg();meetingMinutesDialog(3)"); await t.wait()
+    mins = await t.pg.inner_text("#dlgBody")
+    check("Prva rasprava" not in mins and "Druga rasprava" not in mins and "privatno" not in mins, "raniji termini su ušli u zapisnik")
+    await t.ev("closeDlg();startLive(3)"); await t.wait(300)
+    check(await t.pg.locator(".lmTop .histBox").count() == 1, "u vođenju uživo nema bloka Ranije")
+    await t.ev("exitLive()"); await t.wait()
+    await t.pg.keyboard.press("Control+k"); await t.wait(); await t.pg.fill("#gsInput", "prva rasprava"); await t.pg.click('[data-gs-k="zapisnici"]'); await t.wait(300)
+    res = await t.pg.inner_text("#gsResults")
+    check("Zapisnik" in res, f"zapisnik nije nađen: {res}")
+    await t.pg.click("#gsResults [data-gs]"); await t.wait(150)
+    check(await t.ev("document.querySelector('[data-min-topic=\"30\"]')?.classList.contains('gsFlash')"), "zapisnik se ne otvara na pronađenoj temi")
+    await t.pg.click(".gsBack"); await t.wait(); await t.pg.fill("#gsInput", "privatno ranije"); await t.wait(300)
+    check(await t.pg.locator("#gsResults [data-gs]").count() == 0, "privatna bilješka se nalazi kao dio zapisnika")
+    check(not t.errors, f"JS greške: {t.errors}")
+
+@test
 async def outcome_decision_or_task(t: Ctx):
     """v141: each outcome is a Decision (a record) or a Task (who and by when); a task may wait for its owner; old untyped conclusions are shown as decisions and stay on the follow-up list until sorted; minutes group them."""
     topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Stari zaključak bez vrste"}])
