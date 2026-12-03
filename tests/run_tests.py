@@ -701,9 +701,10 @@ async def search_rule_and_held_by_month(t: Ctx):
     items = [A(1, "Analiza provizija", "Sanja Lončar", d(3)), A(2, "Đurđevdanski izvještaj", "Ivan", d(-1), Status="Završeno", ZavrsenDatum=d(-1)),
              dict(TOPIC, KolegijumID=1, Zadatak="Strategija", Zakljucci=[{"ID": 1, "Tekst": "Reosiguranje ide na tender"}])]
     await t.load(state(items, meets))
-    await t.nav("akcije"); await t.pg.click('[data-scope-filter="all"]'); await t.wait()
+    await t.nav("akcije"); await t.pg.click('[data-act-scope="followup"]'); await t.wait()
     await t.pg.fill("#actionSearch", "loncar ANALIZA"); await t.wait()
     check("Analiza provizija" in await t.pg.inner_text("#tasks"), "pretraga bez kvačica i obrnutim redom ne nalazi akciju")
+    await t.pg.click('[data-act-scope="mine"]'); await t.wait()
     await t.pg.fill("#actionSearch", "djurdjevdanski"); await t.wait()
     check("Đurđevdanski" not in await t.pg.inner_text("#tasks"), "završena akcija se prikazuje bez 'i završene'")
     await t.pg.check("#actionWithDone"); await t.wait()
@@ -714,6 +715,25 @@ async def search_rule_and_held_by_month(t: Ctx):
     await t.pg.fill("#meetingSearchMain", "tender reosiguranje"); await t.wait(400)
     res = await t.pg.inner_text("#meetingResults")
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
+
+@test
+async def obligations_menu_mine_and_followup(t: Ctx):
+    """v143: 'Akcije' is now 'Obaveze' with a submenu Moje / Follow-up (no 'Sve'); the screens say 'obaveza'."""
+    await t.load(state([A(1, "Moja stvar", "Ivan", d(2)), A(2, "Sanjina stvar", "Sanja Lončar", d(-1))]))
+    nav = await t.pg.inner_text("nav")
+    check("Obaveze" in nav and "Akcije" not in nav, f"meni: {nav[:200]}")
+    await t.nav("akcije")
+    check(await t.pg.is_visible("#navSubObaveze"), "nema podmenija Obaveze")
+    sub = await t.pg.inner_text("#navSubObaveze")
+    check("Moje" in sub and "Follow-up" in sub and "Sve" not in sub and "1 kasni" in sub, f"podmeni: {sub}")
+    view = await t.pg.inner_text("#view")
+    check("Moje obaveze" in view and "Moja stvar" in view and "Sanjina stvar" not in view, "Moje prikazuje i tuđe obaveze")
+    await t.pg.click('[data-act-scope="followup"]'); await t.wait()
+    view = await t.pg.inner_text("#view")
+    check("Follow-up" in view and "Sanjina stvar" in view and "Moja stvar" not in view, "Follow-up ne prikazuje samo tuđe obaveze")
+    check(await t.pg.locator("[data-scope-filter]").count() == 0, "stari izbor Moje/Follow-up/Sve je i dalje na ekranu")
+    await t.nav("nedjelja")
+    check(not await t.pg.is_visible("#navSubObaveze"), "podmeni ostaje otvoren van Obaveza")
 
 @test
 async def carried_topic_shows_earlier_terms(t: Ctx):
@@ -824,7 +844,7 @@ async def close_with_next_step(t: Ctx):
     await t.pg.click("#cadSave"); await t.wait()
     x = await t.ev("S.items.find(z=>z.ID===1)")
     check(x["Status"] == "Otvoreno" and x["Rok"] == d(3) and len(x.get("Dorade", [])) == 1 and x["Dorade"][0]["StariRok"] == d(2), f"dorada nije upisana: {x}")
-    await t.ev("closeDlg()"); await t.nav("akcije"); await t.pg.click('[data-scope-filter="all"]'); await t.wait()
+    await t.ev("closeDlg()"); await t.nav("akcije"); await t.pg.click('[data-act-scope="followup"]'); await t.wait()
     check("dorada 1" in await t.pg.inner_text("#tasks"), "lista ne pokazuje 'dorada 1'")
     # next step
     await t.ev("completeActionDialog(1)"); await t.wait()

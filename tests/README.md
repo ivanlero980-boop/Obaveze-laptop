@@ -60,6 +60,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | global_search | Jedinstvena pretraga (meni i Ctrl+K): obaveze i završene, sastanci, teme, diskusija, zaključci, arhivirane beleške, materijali; grupe, filteri vrste i perioda, Enter i klik otvaraju; pokvaren zapis ne ruši pretragu; filter bez kucanja daje spisak (npr. Zaključci + 7 dana); obaveze: kasne, pa najbliži rok, završene na kraju |
 | search_jumps_to_place_and_back | Rezultat vodi na tačnu temu/zaključak (skrol + zeleno isticanje); „← Nazad na rezultate“ i Esc čuvaju pojam, filtere i izbor; projekat se otvara; „Nedavno otvarano“ |
 | close_with_next_step | Završavanje sa „Šta dalje“: dorada (ostaje otvoreno, novi rok, istorija, oznaka u listi), sljedeći korak (povezana nova obaveza), na sastanak (tema sa ishodom) |
+| obligations_menu_mine_and_followup | „Obaveze“ umjesto „Akcije“, podmeni Moje / Follow-up (bez Sve), broj koje kasne |
 | carried_topic_shows_earlier_terms | Prenesena tema ima sklopljen blok „Ranije“ (diskusija, ishodi, moje bilješke sa ranijih termina), van zapisnika; zatvoreni zapisnici u pretrazi kao „Zapisnici“, otvaraju se na temi |
 | outcome_decision_or_task | Ishod teme je Odluka ili Zadatak; zadatak može čekati odgovornog; stari zaključci kao odluka i na listi dok se ne razvrstaju; zapisnik grupiše Odluke/Zadatke |
 | private_notes_stay_private | „Moje bilješke“ na temi: vidljive na ekranu sastanka, uživo i u pretrazi; nikad u zapisniku, PDF podacima, tekstu, pozivnici ni dijeljenju |
