@@ -771,6 +771,13 @@ async def global_search(t: Ctx):
     await t.pg.click('[data-gs-k="obaveze"]'); await t.wait()
     res = await t.pg.inner_text("#gsResults")
     check("Pripremiti tender" in res and "Stari tender" not in res, "Obaveze + 7 dana ne filtrira po periodu")
+    # v136: obligations list late first, then nearest deadline, finished last
+    await t.ev("closeDlg()"); await t.wait()
+    await t.ev(f"S.items.push({{ID:501,Tip:'Akcija',Zadatak:'Daleki rok u martu',Odgovoran:'Ivan',Rok:'{d(90)}',Status:'Otvoreno',Oblast:'Poslovno'}},{{ID:502,Tip:'Akcija',Zadatak:'Rok sjutra',Odgovoran:'Ivan',Rok:'{d(1)}',Status:'Otvoreno',Oblast:'Poslovno'}});true")
+    await t.pg.click("#navSearch"); await t.wait(); await t.pg.fill("#gsInput", ""); await t.wait(300)
+    await t.pg.click('[data-gs-k="obaveze"]'); await t.wait()
+    order = await t.ev("[...document.querySelectorAll('#gsResults .gsTitle')].map(e=>e.innerText)")
+    check(order[:3] == ["Pripremiti tender za reosiguranje", "Rok sjutra", "Daleki rok u martu"] and order[-1] == "Stari tender reosiguranja", f"pogrešan redoslijed obaveza: {order}")
     await t.ev("closeDlg()"); await t.wait()
     await t.pg.keyboard.press("Control+k"); await t.wait()
     check(await t.pg.is_visible("#gsInput"), "Ctrl+K ne otvara pretragu")
