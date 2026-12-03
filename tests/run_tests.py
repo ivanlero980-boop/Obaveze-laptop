@@ -709,6 +709,40 @@ async def search_rule_and_held_by_month(t: Ctx):
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
 
 @test
+async def private_notes_stay_private(t: Ctx):
+    """v140: 'Moje bilješke' on a topic are shown to me (meeting screen, live, search) and never reach the minutes, PDF data, text, invitation or share text."""
+    tp = dict(TOPIC, IzDiskusije="Javna teza", MojeBiljeske="TAJNO-zapazanje-1")
+    await t.load(state([tp], [dict(MEET, Ucesnici=["Sanja Lončar"])]))
+    await t.ev("meetingDialog(1)"); await t.wait()
+    check("TAJNO-zapazanje-1" in await t.pg.inner_text(".mdPriv"), "privatna bilješka se ne vidi na ekranu sastanka")
+    await t.ev("closeDlg();startLive(1)"); await t.wait(300)
+    check(await t.pg.is_visible("#livePriv"), "nema polja za privatnu bilješku u vođenju uživo")
+    await t.pg.fill("#livePriv", "TAJNO-zapazanje-2 uživo"); await t.wait(900)
+    check(await t.ev(f"S.items.find(x=>x.ID==={TOPIC['ID']}).MojeBiljeske") == "TAJNO-zapazanje-2 uživo", "privatna bilješka se ne čuva")
+    leaks = await t.ev(f"""(()=>{{const m=meetingById(1),d=meetingMinutesData(m),tp=S.items.find(x=>x.ID==={TOPIC['ID']});
+      return {{data:JSON.stringify(d),text:minutesPlainText(d,m.ZapisnikDraft||{{}}),invite:meetingInviteText(m),share:itemShareText(tp)}}}})()""")
+    for k, v in leaks.items():
+        check("TAJNO" not in v, f"privatna bilješka je procurila u: {k}")
+    check("Javna teza" in leaks["text"], "javna diskusija nestala iz zapisnika")
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    check("TAJNO" not in await t.pg.inner_text("#dlgBody"), "privatna bilješka je u prikazu zapisnika")
+    await t.ev("closeDlg()"); await t.wait()
+    await t.pg.keyboard.press("Control+k"); await t.wait(); await t.pg.fill("#gsInput", "tajno zapazanje"); await t.wait(300)
+    check(await t.pg.locator("#gsResults [data-gs]").count() >= 1, "pretraga ne nalazi privatnu bilješku")
+    check(not t.errors, f"JS greške: {t.errors}")
+
+@test
+async def finished_items_folded(t: Ctx):
+    """v140: finished items are not listed crossed out; one '✓ N završeno' line opens them."""
+    items = [A(1, "Otvorena stvar", "Ivan", d(0)), A(2, "Gotova stvar", "Ivan", d(0), Status="Završeno", ZavrsenDatum=d(0))]
+    await t.load(state(items))
+    check(not await t.pg.is_visible("text=Gotova stvar"), "završena stavka se i dalje vidi precrtana")
+    fold = t.pg.locator(".wkDoneFold summary").first
+    check("1 završeno" in await fold.inner_text(), "nema reda '✓ 1 završeno'")
+    await fold.click(); await t.wait()
+    check(await t.pg.is_visible("text=Gotova stvar"), "klik na '✓ 1 završeno' ne otvara završene")
+
+@test
 async def close_with_next_step(t: Ctx):
     """v137: closing asks 'Šta dalje': rework keeps it open with new deadline and history; next step closes and opens a linked obligation; meeting closes and puts the outcome on an agenda."""
     items = [A(1, "Analiza troškova", "Sanja Lončar", d(2)), A(2, "Prikupiti ponude", "Ivan", d(1))]
