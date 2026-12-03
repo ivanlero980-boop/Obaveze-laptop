@@ -312,32 +312,35 @@ async def live_meeting_flow(t: Ctx):
     await t.pg.fill("#liveDisc", "Prva teza\nDruga teza"); await t.wait(700)
     await t.pg.fill("#liveNewConcl", "Plan se radi po novoj formi"); await t.pg.press("#liveNewConcl", "Enter"); await t.wait()
     await t.pg.fill("#liveNewConcl", "Dostaviti premiju po kanalu"); await t.pg.fill("#laWho", "Sanja Lončar")
-    await t.pg.click('[data-live-due="tomorrow"]'); await t.pg.press("#laWho", "Enter"); await t.wait()
+    await t.pg.fill("#laDate", d(1)); await t.pg.press("#laWho", "Enter"); await t.wait()
     pts = await t.ev("topicPoints(S.items.find(x=>x.ID===10),1).map(p=>[p.no,p.owner])")
     check(pts == [["1.1", ""], ["1.2", "Sanja Lončar"]], f"zaključci/zadaci nisu jedna lista: {pts}")
     check(await t.ev("S.items.filter(x=>x.Tip==='Akcija'&&x.ZakljucakID).length") == 1, "zadatak nije vezan za zaključak")
-    await t.pg.click('[data-lc-assign]'); await t.wait(); await t.pg.fill("#laaWho", "Sanja Lončar"); await t.pg.click("#laaSave"); await t.wait()
-    check(await t.ev("S.items.filter(x=>x.Tip==='Akcija').length") == 2, "dodjela odgovornog odluci ne pravi zadatak")
+    check(await t.ev("S.items.find(x=>x.ID===10).Zakljucci.map(c=>c.Vrsta)") == ["Odluka", "Zadatak"], "vrsta ishoda nije upisana")
+    await t.pg.click('[data-lc-totask]'); await t.wait(); await t.pg.fill("#laaWho", "Sanja Lončar"); await t.pg.fill("#laaDue", d(3)); await t.pg.click("#laaSave"); await t.wait()
+    check(await t.ev("S.items.filter(x=>x.Tip==='Akcija').length") == 2, "'→ Zadatak' na odluci ne pravi zadatak")
+    check(await t.ev("S.items.find(x=>x.ID===10).Zakljucci[0].Vrsta") == "Zadatak", "odluka pretvorena u zadatak nema vrstu Zadatak")
     await t.pg.click('[data-lc-del]'); await t.wait()                     # confirm() is auto-accepted
     check(await t.ev("S.items.filter(x=>x.Tip==='Akcija').length") == 1, "uklanjanje zaključka nije obrisalo njegov zadatak")
     check(await t.ev("document.getElementById('liveMinutesPane')") is None, "desni sažetak se i dalje prikazuje")
 
 @test
 async def live_reorder_conclusions(t: Ctx):
-    """v114: conclusions can be reordered in live mode; numbering, linked task and minutes follow."""
-    topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Prvi"}, {"ID": 2, "Tekst": "Drugi"}, {"ID": 3, "Tekst": "Treći"}])
-    await t.load(state([topic, A(20, "Treći", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=3)], [dict(MEET)]))
+    """v114/v141: outcomes can be reordered in live mode within their group (decisions, tasks); numbering, linked task and minutes follow."""
+    topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Prvi"}, {"ID": 2, "Tekst": "Drugi"}, {"ID": 3, "Tekst": "Treći"}, {"ID": 4, "Tekst": "Zadatak X"}])
+    await t.load(state([topic, A(20, "Zadatak X", "Sanja Lončar", d(1), KolegijumID=1, AgendaIzvorID=10, ZakljucakID=4)], [dict(MEET)]))
     await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
     await t.pg.hover('.lcRow:has([data-lc-text="3"]) .lcNoCell')
     await t.pg.click('[data-lc-move="3:-1"]'); await t.wait()
     order = await t.ev("S.items.find(x=>x.ID===10).Zakljucci.map(z=>z.Tekst)")
-    check(order == ["Prvi", "Treći", "Drugi"], f"pomjeranje gore ne radi: {order}")
+    check(order == ["Prvi", "Treći", "Drugi", "Zadatak X"], f"pomjeranje gore ne radi: {order}")
     await t.pg.focus('[data-lc-text="1"]'); await t.pg.keyboard.press("Alt+Shift+ArrowDown"); await t.wait()
     order = await t.ev("S.items.find(x=>x.ID===10).Zakljucci.map(z=>z.Tekst)")
-    check(order == ["Treći", "Prvi", "Drugi"], f"Alt+Shift+↓ ne radi: {order}")
+    check(order == ["Treći", "Prvi", "Drugi", "Zadatak X"], f"Alt+Shift+↓ ne radi: {order}")
+    check(await t.ev("document.querySelector('[data-lc-move=\"4:-1\"]')?.disabled") and await t.ev("document.querySelector('[data-lc-move=\"2:1\"]')?.disabled"), "pomjeranje preko granice odluke/zadaci nije onemogućeno")
     check(await t.ev("liveView.topicId") == 10, "prečica je promijenila temu umjesto zaključka")
     pts = await t.ev("topicPoints(S.items.find(x=>x.ID===10),1).map(p=>[p.no,p.text,p.owner])")
-    check(pts[0] == ["1.1", "Treći", "Sanja Lončar"], f"zadatak nije pratio svoj zaključak: {pts}")
+    check(pts[0] == ["1.1", "Treći", ""] and pts[3] == ["1.4", "Zadatak X", "Sanja Lončar"], f"redoslijed/zadatak: {pts}")
     check("1.1 Treći" in await t.ev("meetingConclusionsText(meetingById(1))"), "zapisnik ne prati novi redoslijed")
 
 @test
@@ -361,11 +364,13 @@ async def live_followup_attendance_finish(t: Ctx):
 
 @test
 async def live_draft_due_is_a_fixed_date(t: Ctx):
-    """v124: choosing 'Sjutra' in a draft stores the concrete date; it does not move the next day."""
+    """v124/v141: the deadline of a draft task is a date picked in the calendar; it is stored as is and does not move the next day."""
     await t.load(state([dict(TOPIC)], [dict(MEET)]))
     await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
-    await t.pg.fill("#liveNewConcl", "Nacrt zaključka"); await t.pg.fill("#laWho", "Sanja Lončar"); await t.pg.click('[data-live-due="tomorrow"]'); await t.wait(700)
-    check(await t.ev("liveDrafts()[10].dueDate") == d(1), "izbor 'Sjutra' nije sačuvan kao datum")
+    await t.pg.fill("#liveNewConcl", "Nacrt zaključka"); await t.pg.fill("#laWho", "Sanja Lončar"); await t.wait()
+    check(await t.pg.input_value("#laDate") == "" and await t.pg.locator("[data-live-due]").count() == 0, "rok ima ponuđene opcije ili unaprijed upisan datum")
+    await t.pg.fill("#laDate", d(1)); await t.pg.dispatch_event("#laDate", "change"); await t.wait(700)
+    check(await t.ev("liveDrafts()[10].dueDate") == d(1), "izabrani datum nije sačuvan")
     await t.ev(f"window.today=()=>'{d(3)}';renderLiveMain()"); await t.wait()
     check(await t.pg.input_value("#laDate") == d(1), "rok nacrta se pomjerio kad se promijenio dan")
 
@@ -678,13 +683,15 @@ async def conclusions_without_deadline_list(t: Ctx):
     check("Visi bez roka" in view and "Druga odluka" in view and "Ima zadatak" not in view and "Proslijeđen" not in view and "Odluka bez praćenja" not in view, f"lista: {view}")
     tabs = " ".join((await t.pg.inner_text("#meetingTabs")).split())
     check("bez roka 2" in tabs.lower(), f"broj u kartici nije tačan: {tabs}")
-    await t.pg.click('[data-oc-assign="1:10:1"]'); await t.wait(); await t.pg.fill("#laaWho", "Sanja Lončar"); await t.pg.click("#laaSave"); await t.wait(300)
+    await t.pg.click('[data-oc-assign="1:10:1"]'); await t.wait(); await t.pg.fill("#laaWho", "Sanja Lončar"); await t.pg.fill("#laaDue", d(5)); await t.pg.click("#laaSave"); await t.wait(300)
     check("Visi bez roka" not in await t.pg.inner_text("#meetingResults"), "zaključak sa odgovornim je ostao na listi")
     await t.pg.click('[data-oc-mark="10:5"]'); await t.wait()
-    check("Nema zaključaka koji vise" in await t.pg.inner_text("#meetingResults"), "označena odluka je ostala na listi")
+    check("Nema zadataka bez odgovornog" in await t.pg.inner_text("#meetingResults"), "označena odluka je ostala na listi")
+    check(await t.ev("S.items.find(x=>x.ID===10).Zakljucci.find(c=>c.ID===5).Vrsta") == "Odluka", "'To je odluka' nije upisalo vrstu")
     await t.pg.click("#ocToggle"); await t.wait(); await t.pg.click('[data-oc-unmark="10:4"]'); await t.wait()
     await t.pg.click("#ocToggle"); await t.wait()
     check("Odluka bez praćenja" in await t.pg.inner_text("#meetingResults"), "vraćena odluka nije na listi")
+    check(await t.ev("S.items.find(x=>x.ID===10).Zakljucci.find(c=>c.ID===4).Vrsta") == "Zadatak", "'To je zadatak' nije upisalo vrstu")
 
 @test
 async def search_rule_and_held_by_month(t: Ctx):
@@ -707,6 +714,31 @@ async def search_rule_and_held_by_month(t: Ctx):
     await t.pg.fill("#meetingSearchMain", "tender reosiguranje"); await t.wait(400)
     res = await t.pg.inner_text("#meetingResults")
     check("Odbor" in res and "Stari" not in res, f"sastanak nije nađen po zaključku: {res}")
+
+@test
+async def outcome_decision_or_task(t: Ctx):
+    """v141: each outcome is a Decision (a record) or a Task (who and by when); a task may wait for its owner; old untyped conclusions are shown as decisions and stay on the follow-up list until sorted; minutes group them."""
+    topic = dict(TOPIC, Zakljucci=[{"ID": 1, "Tekst": "Stari zaključak bez vrste"}])
+    await t.load(state([topic], [dict(MEET)]))
+    await t.ev("startLive(1)"); await t.wait(300); await t.ev("liveSelectTopic(10,true)"); await t.wait()
+    await t.pg.fill("#liveNewConcl", "Kampanja ide u januaru"); await t.pg.press("#liveNewConcl", "Enter"); await t.wait()
+    await t.pg.click('[data-new-kind="Zadatak"]'); await t.pg.fill("#liveNewConcl", "Pripremiti uporednu analizu"); await t.pg.press("#liveNewConcl", "Enter"); await t.wait()
+    c = await t.ev("S.items.find(x=>x.ID===10).Zakljucci.map(z=>[z.Tekst,z.Vrsta||''])")
+    check(c == [["Stari zaključak bez vrste", ""], ["Kampanja ide u januaru", "Odluka"], ["Pripremiti uporednu analizu", "Zadatak"]], f"vrste: {c}")
+    check(await t.ev("S.items.filter(x=>x.Tip==='Akcija').length") == 0, "zadatak bez odgovornog je napravio akciju")
+    groups = await t.ev("[...document.querySelectorAll('.lcGroup')].map(g=>g.innerText)")
+    check([g.upper() for g in groups] == ["ODLUKE", "ZADACI"], f"grupe uživo: {groups}")
+    await t.ev("exitLive()"); await t.wait()
+    await t.ev("closeDlg();route='sastanci';meetingsView.tab='conclusions';render()"); await t.wait()
+    view = await t.pg.inner_text("#meetingResults")
+    check("Pripremiti uporednu analizu" in view and "Stari zaključak bez vrste" in view and "Kampanja ide u januaru" not in view, f"lista zadataka bez roka: {view}")
+    await t.ev("meetingMinutesDialog(1)"); await t.wait()
+    body = await t.pg.inner_text("#dlgBody")
+    check("ODLUKE" in body.upper() and "ZADACI" in body.upper(), "zapisnik nema blokove Odluke i Zadaci")
+    check("Odgovorni i rok još nijesu određeni" in body and "Nije dodijeljeno" in body, "zadatak bez odgovornog nije jasno označen u zapisniku")
+    pts = await t.ev("topicPoints(S.items.find(x=>x.ID===10),1).map(p=>[p.no,p.kind,p.text])")
+    check(pts[-1] == ["1.3", "Zadatak", "Pripremiti uporednu analizu"] and pts[0][1] == "Odluka", f"redoslijed: {pts}")
+    check(not t.errors, f"JS greške: {t.errors}")
 
 @test
 async def private_notes_stay_private(t: Ctx):

@@ -55,11 +55,12 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | calendar_ics_time_zones | Uvoz: UTC, Outlook VTIMEZONE (zima/ljeto), IANA zona; nepoznata zona prijavljena |
 | calendar_ics_recurring_and_moved | Uvoz: sljedeći termin ponavljajuće serije, pomjereni termin ažurira isti sastanak, otkazani prijavljen, nepodržano pravilo prijavljeno |
 | series_carries_topics_to_next_term | Teme „prenosi se“ dolaze na novi termin serije ma kako je napravljen; postojeći termin ih preuzima jednim klikom; zatvaranje ih šalje na već zakazan sljedeći termin |
-| conclusions_without_deadline_list | Kartica „Zaključci bez roka“: samo zaključci koji vise; dodjela odgovornog, prosljeđivanje i „odluka, ne prati se“ ih skidaju sa liste; označene se mogu vratiti |
+| conclusions_without_deadline_list | Kartica „Zadaci bez roka“: samo zaključci koji vise; dodjela odgovornog, prosljeđivanje i „odluka, ne prati se“ ih skidaju sa liste; označene se mogu vratiti |
 | search_rule_and_held_by_month | Pretraga bez obzira na č/ć/š/ž/đ i redoslijed riječi; sastanci po temama i zaključcima; završene akcije na zahtjev; održani po mjesecima |
 | global_search | Jedinstvena pretraga (meni i Ctrl+K): obaveze i završene, sastanci, teme, diskusija, zaključci, arhivirane beleške, materijali; grupe, filteri vrste i perioda, Enter i klik otvaraju; pokvaren zapis ne ruši pretragu; filter bez kucanja daje spisak (npr. Zaključci + 7 dana); obaveze: kasne, pa najbliži rok, završene na kraju |
 | search_jumps_to_place_and_back | Rezultat vodi na tačnu temu/zaključak (skrol + zeleno isticanje); „← Nazad na rezultate“ i Esc čuvaju pojam, filtere i izbor; projekat se otvara; „Nedavno otvarano“ |
 | close_with_next_step | Završavanje sa „Šta dalje“: dorada (ostaje otvoreno, novi rok, istorija, oznaka u listi), sljedeći korak (povezana nova obaveza), na sastanak (tema sa ishodom) |
+| outcome_decision_or_task | Ishod teme je Odluka ili Zadatak; zadatak može čekati odgovornog; stari zaključci kao odluka i na listi dok se ne razvrstaju; zapisnik grupiše Odluke/Zadatke |
 | private_notes_stay_private | „Moje bilješke“ na temi: vidljive na ekranu sastanka, uživo i u pretrazi; nikad u zapisniku, PDF podacima, tekstu, pozivnici ni dijeljenju |
 | finished_items_folded | Završene stavke nisu precrtane u listi; red „✓ N završeno“ ih otvara |
 | sidebar_series_submenu_toggles | Podmeni Sastanci se otvara, sklapa i zatvara na drugom ekranu |
