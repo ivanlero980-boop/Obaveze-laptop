@@ -20,6 +20,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 KEY = "obaveze_laptop_v1"
 
 PROXY = {"stale": False}
+# An old service worker as a company proxy might keep it: network first, wipes every cache.
+OLD_SW = """self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request))});"""
 
 def serve_repo():
     """Serves the repository over http://127.0.0.1 (service worker, PDF canvas and offline mode need http)."""
@@ -28,6 +32,10 @@ def serve_repo():
         def do_GET(self):
             # Simulated company proxy: keeps an old index.html and ignores no-cache headers; only an address it has not seen gets through.
             path, _, query = self.path.partition("?")
+            if PROXY.get("stale_sw") and path.endswith("/sw.js"):
+                body = OLD_SW.encode("utf-8")
+                self.send_response(200); self.send_header("Content-Type", "text/javascript"); self.send_header("Content-Length", str(len(body))); self.end_headers()
+                self.wfile.write(body); return
             if (PROXY["stale"] and path.endswith(("/", "/index.html")) and ("_fresh=" not in query or PROXY.get("ignore_query"))) or (PROXY.get("newer") and path.endswith(("/", "/index.html"))):
                 body = (ROOT / "index.html").read_text(encoding="utf-8")
                 body = re.sub(r'const APP_VERSION="[^"]*"', 'const APP_VERSION="v999 · novo"' if PROXY.get("newer") else 'const APP_VERSION="v001 · staro"', body, count=1).encode("utf-8")
@@ -169,6 +177,16 @@ async def company_proxy_does_not_serve_old_version(t: Ctx):
             check(await t.ev("APP_VERSION") == current, f"proksi koji ignoriše upit vratio je staru verziju: {await t.ev('APP_VERSION')}")
     finally:
         PROXY["stale"] = False; PROXY["ignore_query"] = False
+    # v152: the proxy also keeps an old sw.js (whatever the ?v=): the browser's update check must not bring it back
+    PROXY["stale"] = True; PROXY["ignore_query"] = True; PROXY["stale_sw"] = True
+    try:
+        await t.ev("navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).then(()=>true,()=>true)"); await t.wait(1200)
+        for _ in range(2):
+            await t.pg.reload(); await t.pg.wait_for_load_state("load"); await t.wait(800)
+            ver = await t.pg.evaluate("typeof APP_VERSION==='string'?APP_VERSION:''")
+            check(ver == current, f"stari service worker sa proksija vratio je staru verziju: {ver}")
+    finally:
+        PROXY["stale"] = False; PROXY["ignore_query"] = False; PROXY["stale_sw"] = False
     # a genuinely newer version still replaces the kept one
     PROXY["newer"] = True
     try:
