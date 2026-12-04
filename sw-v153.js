@@ -1,4 +1,4 @@
-const CACHE_NAME = "obaveze-laptop-v20261204-152";
+const CACHE_NAME = "obaveze-laptop-v20261204-153";
 const CORE = [
   "./",
   "./index.html",
@@ -81,6 +81,16 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("message", event => {
   if (event.data === "SKIP_WAITING") self.skipWaiting();
+  // Dijagnostika za „Provjeri ažuriranje“: šta daje mreža, a šta je sačuvano na računaru.
+  if (event.data && event.data.type === "DIAG" && event.ports && event.ports[0]) {
+    event.waitUntil((async () => {
+      const out = { worker: self.location.pathname.split("/").pop(), cache: CACHE_NAME, network: "", kept: "" };
+      try { const r = await fresh(new URL("./index.html", self.location.href).href); out.network = r.ok ? "v" + (versionOf(await r.text()) || "?") : "greška " + r.status; }
+      catch (e) { out.network = "nedostupna"; }
+      try { const k = (await caches.match("./index.html")) || (await caches.match("./")); out.kept = k ? "v" + (versionOf(await k.text()) || "?") : "nema"; } catch (e) { out.kept = "?"; }
+      event.ports[0].postMessage(out);
+    })());
+  }
 });
 
 self.addEventListener("fetch", event => {

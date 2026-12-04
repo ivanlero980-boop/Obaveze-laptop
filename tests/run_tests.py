@@ -187,6 +187,9 @@ async def company_proxy_does_not_serve_old_version(t: Ctx):
             check(ver == current, f"stari service worker sa proksija vratio je staru verziju: {ver}")
     finally:
         PROXY["stale"] = False; PROXY["ignore_query"] = False; PROXY["stale_sw"] = False
+    # v153: the update check shows what the network gives and what is kept
+    d = await t.ev("swDiag()")
+    check(d and d["network"].startswith("v") and d["kept"].startswith("v") and d["worker"].startswith("sw-v"), f"dijagnostika: {d}")
     # a genuinely newer version still replaces the kept one
     PROXY["newer"] = True
     try:
