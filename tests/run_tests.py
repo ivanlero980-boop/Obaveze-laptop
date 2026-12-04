@@ -270,6 +270,10 @@ async def close_week_snapshot_and_report(t: Ctx):
     await t.pg.click("#wkNext"); await t.wait()
     v = await t.pg.inner_text("#view")
     check("Sljedeća" in v and "preneseno iz nedjelje" in v, "prenesena stavka nije označena u novoj nedjelji")
+    # v155: carried items are on top of the panel under their own heading, even ahead of more overdue ones
+    await t.ev("(()=>{S.items.push({ID:7,Tip:'Akcija',Zadatak:'Jako kasni',Odgovoran:'Ivan',Rok:today().slice(0,8)+'01',Status:'Otvoreno',Oblast:'Poslovno'});S.items.find(z=>z.ID===7).Rok=new Date(Date.now()-30*864e5).toISOString().slice(0,10);save();vNedjelja();return true})()")
+    first = await t.ev("(()=>{const p=document.querySelector('.wkPanel');const r=p.querySelector('.wkRow');return [p.querySelector('.wkSubCarry')?.textContent||'',r?.textContent||'',r?.classList.contains('wkCarried')]})()")
+    check(first[0].lower().startswith("preneseno") and "Sljedeća" in first[1] and first[2], f"prenesene stavke nijesu na vrhu panela: {first}")
 
 @test
 async def move_my_obligation_to_meeting(t: Ctx):
