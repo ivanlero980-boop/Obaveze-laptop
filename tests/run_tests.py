@@ -260,8 +260,16 @@ async def close_week_snapshot_and_report(t: Ctx):
     snap = await t.pg.inner_text(".wkSnapStats")
     await t.ev("(()=>{const x=S.items.find(z=>z.ID===2);x.Status='Završeno';x.ZavrsenDatum=today();save();vNedjelja()})()")
     check(await t.pg.inner_text(".wkSnapStats") == snap, "zapis zatvorene nedjelje se mijenja posle kasnijih izmjena")
+    # v154: on the laptop the PDF is downloaded even where the system share sheet exists
+    await t.ev("navigator.share=async()=>{window.__shared=true};navigator.canShare=()=>true;true")
     pdf = await t.pdf_bytes("#wkRep")
     check(pdf[:5] == b"%PDF-" and len(pdf) > 20000, "izvještaj nedjelje nije ispravan PDF")
+    check(not await t.ev("!!window.__shared"), "na laptopu se otvara dijeljenje umjesto preuzimanja PDF-a")
+    # v154: carried items are marked in the week they moved to
+    await t.ev("(()=>{const x=S.items.find(z=>z.ID===2);x.Status='Otvoreno';delete x.ZavrsenDatum;save();true})()")
+    await t.pg.click("#wkNext"); await t.wait()
+    v = await t.pg.inner_text("#view")
+    check("Sljedeća" in v and "preneseno iz nedjelje" in v, "prenesena stavka nije označena u novoj nedjelji")
 
 @test
 async def move_my_obligation_to_meeting(t: Ctx):
