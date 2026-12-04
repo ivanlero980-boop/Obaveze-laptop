@@ -245,6 +245,13 @@ async def pinned_item_stays_visible_next_week(t: Ctx):
     check("ostalo iz nedjelje" in await t.pg.inner_text("#view"), "ručno uzeta nezavršena obaveza nestala je u novoj nedjelji")
 
 @test
+async def week_list_most_overdue_first(t: Ctx):
+    """v156: within My week the most overdue comes first, then by deadline; entry order no longer decides."""
+    await t.load(state([A(1, "Kasni dan", "Ivan", d(-1)), A(2, "Kasni dvanaest", "Ivan", d(-12)), A(3, "Danas", "Ivan", d(0)), A(4, "Kasni pet", "Ivan", d(-5))]))
+    rows = await t.ev("[...document.querySelector('.wkPanel').querySelectorAll('.wkRow b')].map(b=>b.textContent)")
+    check(rows[:4] == ["Kasni dvanaest", "Kasni pet", "Kasni dan", "Danas"], f"redoslijed nije po kašnjenju: {rows}")
+
+@test
 async def close_week_snapshot_and_report(t: Ctx):
     items = [A(1, "Završiti", "Ivan", pw(4)), A(2, "Sljedeća", "Ivan", pw(4)), A(3, "Novi rok", "Ivan", pw(4)),
              A(4, "Otkazati", "Ivan", pw(4)), A(5, "Bez odluke", "Ivan", pw(4)), A(6, "Kod Marka", "Marko", pw(3))]

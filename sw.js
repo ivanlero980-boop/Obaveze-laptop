@@ -1,4 +1,4 @@
-const CACHE_NAME = "obaveze-laptop-v20261204-155";
+const CACHE_NAME = "obaveze-laptop-v20261204-156";
 const CORE = [
   "./",
   "./index.html",
