@@ -28,9 +28,9 @@ def serve_repo():
         def do_GET(self):
             # Simulated company proxy: keeps an old index.html and ignores no-cache headers; only an address it has not seen gets through.
             path, _, query = self.path.partition("?")
-            if PROXY["stale"] and path.endswith(("/", "/index.html")) and "_fresh=" not in query:
+            if (PROXY["stale"] and path.endswith(("/", "/index.html")) and ("_fresh=" not in query or PROXY.get("ignore_query"))) or (PROXY.get("newer") and path.endswith(("/", "/index.html"))):
                 body = (ROOT / "index.html").read_text(encoding="utf-8")
-                body = re.sub(r'const APP_VERSION="[^"]*"', 'const APP_VERSION="v001 · staro"', body).encode("utf-8")
+                body = re.sub(r'const APP_VERSION="[^"]*"', 'const APP_VERSION="v999 · novo"' if PROXY.get("newer") else 'const APP_VERSION="v001 · staro"', body, count=1).encode("utf-8")
                 self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.send_header("Content-Length", str(len(body))); self.end_headers()
                 self.wfile.write(body); return
             return super().do_GET()
@@ -161,6 +161,22 @@ async def company_proxy_does_not_serve_old_version(t: Ctx):
             check(await t.ev("APP_VERSION") == current, f"preko proksija se otvorila stara verzija: {await t.ev('APP_VERSION')}")
     finally:
         PROXY["stale"] = False
+    # v151: a proxy that ignores the query string too — the app must not go back to an older version
+    PROXY["stale"] = True; PROXY["ignore_query"] = True
+    try:
+        for _ in range(2):
+            await t.pg.reload(); await t.wait(500)
+            check(await t.ev("APP_VERSION") == current, f"proksi koji ignoriše upit vratio je staru verziju: {await t.ev('APP_VERSION')}")
+    finally:
+        PROXY["stale"] = False; PROXY["ignore_query"] = False
+    # a genuinely newer version still replaces the kept one
+    PROXY["newer"] = True
+    try:
+        await t.pg.reload(); await t.pg.wait_for_load_state("load"); await t.wait(1500)
+        ver = await t.pg.evaluate("typeof APP_VERSION==='string'?APP_VERSION:''")
+        check(ver.startswith("v999"), f"novija verzija sa mreže ne zamjenjuje sačuvanu: {ver}")
+    finally:
+        PROXY["newer"] = False
 
 # ---------------------------------------------------------------- moja nedjelja
 

@@ -26,7 +26,7 @@ Na kraju se ispisuje „N/N testova prošlo“. Ako bilo koji test padne, izlazn
 | old_data_without_new_fields_loads | Stari zapisi (bez novih polja, stari ključ) se učitavaju; stari zaključak se pretvara u listu |
 | backup_roundtrip | Backup → potvrda → vraćanje daje identične podatke |
 | offline_start_and_use | Aplikacija se pokreće bez interneta (service worker) |
-| company_proxy_does_not_serve_old_version | Proksi na poslovnoj mreži koji drži stari index.html ne vraća staru verziju instalirane aplikacije |
+| company_proxy_does_not_serve_old_version | Proksi na poslovnoj mreži koji drži stari index.html (i kad ignoriše upit u adresi) ne vraća stariju verziju; novija verzija sa mreže i dalje stiže |
 | quick_add_mine_and_complete | Brzi unos pravi moju obavezu sa rokom; kružić završava sa datumom; realizacija se ažurira |
 | delegate_with_channel_and_follow_up | Delegiranje sa načinom (telefon/mail) i datumom; završavanje kružićem |
 | ivan_variants_count_as_mine | „Ivan“ i „Ivan Lero“ su moje obaveze, „Ivan Marković“ je delegirano |

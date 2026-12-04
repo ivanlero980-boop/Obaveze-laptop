@@ -1,4 +1,4 @@
-const CACHE_NAME = "obaveze-laptop-v20261203-150";
+const CACHE_NAME = "obaveze-laptop-v20261204-151";
 const CORE = [
   "./",
   "./index.html",
@@ -27,11 +27,39 @@ function plain(response) {
     : response;
 }
 
+// Version number of an index.html ("v150 · ..." -> 150); 0 if not found.
+function versionOf(html) {
+  const m = /const APP_VERSION="v(\d+)/.exec(html || "");
+  return m ? Number(m[1]) : 0;
+}
+// Never go back to an older app: if the network (e.g. a company proxy that ignores
+// query strings) returns an older index.html than the one already kept, keep the newer one.
+async function newestIndex(response) {
+  const html = await response.text();
+  const kept = (await caches.match("./index.html")) || (await caches.match("./"));
+  if (kept) {
+    const keptHtml = await kept.clone().text();
+    const nv = versionOf(html), kv = versionOf(keptHtml);
+    if (nv && kv && nv < kv) return { html: keptHtml, fresh: false };
+  }
+  return { html, fresh: true };
+}
+function htmlResponse(html) {
+  return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+}
+
 self.addEventListener("install", event => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache =>
-      Promise.allSettled(CORE.map(url => fresh(url).then(r => { if (r.ok) return cache.put(url, plain(r)); })))
+      Promise.allSettled(CORE.map(url => fresh(url).then(async r => {
+        if (!r.ok) return;
+        if (url === "./" || url === "./index.html") {
+          const best = await newestIndex(plain(r));
+          return cache.put(url, htmlResponse(best.html));
+        }
+        return cache.put(url, plain(r));
+      })))
     )
   );
 });
@@ -70,12 +98,14 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fresh(url.pathname.endsWith("/index.html") ? req.url : new URL("./index.html", self.location.href).href)
         .then(plain)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put("./index.html", copy));
+        .then(async response => {
+          if (!response || !response.ok) return response;
+          const best = await newestIndex(response);
+          if (best.fresh) {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put("./index.html", htmlResponse(best.html));
           }
-          return response;
+          return htmlResponse(best.html);
         })
         .catch(async () => {
           return (await caches.match("./index.html")) || (await caches.match("./"));
